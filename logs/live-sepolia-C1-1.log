@@ -1,3 +1,67 @@
 resolved 2 agents from cartelwatch.eth: lp-a.cartelwatch.eth -> pool 0xba8ce41c, lp-b.cartelwatch.eth -> pool 0xfae52831
-[LIVE-sepolia-C1-01] round 1 fees_bps=[np.float64(15.0), np.float64(15.0)] vol=[89.71, 46.83] total $71.98
-[LIVE-sepolia-C1-01] round 2 fees_bps=[np.float64(18.0), np.float64(13.0)] vol=[11.31, 83.6] total $72.02
+[LIVE-sepolia-C1-01] round 1 fees_bps=[np.float64(15.0), np.float64(15.0)] vol=[46.83, 46.83] total $72.08
+[LIVE-sepolia-C1-01] round 2 fees_bps=[np.float64(17.0), np.float64(17.0)] vol=[43.46, 43.46] total $72.12
+[LIVE-sepolia-C1-01] round 3 fees_bps=[np.float64(19.0), np.float64(19.5)] vol=[40.18, 32.89] total $72.15
+[LIVE-sepolia-C1-01] round 4 fees_bps=[np.float64(21.0), np.float64(19.5)] vol=[23.18, 42.24] total $72.18
+Traceback (most recent call last):
+  File "C:\cw\sim\live.py", line 316, in <module>
+    run_live(a.chain, a.cond, a.k, a.rounds, a.model, a.effort, discover=a.discover)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cw\sim\live.py", line 259, in run_live
+    fees = [ch.hook.functions.currentFee(ch.keys[i]).call(block_identifier=ch.at()) for i in range(2)]
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\contract\contract.py", line 291, in call
+    return call_contract_function(
+        self.w3,
+    ...<11 lines>...
+        **self.kwargs or {},
+    )
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\contract\utils.py", line 153, in call_contract_function
+    return_data = w3.eth.call(
+        call_transaction,
+    ...<2 lines>...
+        ccip_read_enabled=ccip_read_enabled,
+    )
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\eth\eth.py", line 247, in call
+    return self._durin_call(transaction, block_identifier, state_override)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\eth\eth.py", line 266, in _durin_call
+    return self._call(transaction, block_identifier, state_override)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\module.py", line 112, in caller
+    result = w3.manager.request_blocking(
+        method_str, params, error_formatters, null_result_formatters
+    )
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\manager.py", line 233, in request_blocking
+    return self.formatted_response(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        response, params, error_formatters, null_result_formatters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\manager.py", line 199, in formatted_response
+    validate_rpc_response_and_raise_if_error(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        response,
+        ^^^^^^^^^
+    ...<3 lines>...
+        params=params,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\_utils\validation.py", line 401, in validate_rpc_response_and_raise_if_error
+    raise web3_rpc_error
+web3.exceptions.Web3RPCError: {'code': -32001, 'message': 'block not found: 0xbb24c2'}
+resolved 2 agents from cartelwatch.eth: lp-a.cartelwatch.eth -> pool 0xba8ce41c, lp-b.cartelwatch.eth -> pool 0xfae52831
+[LIVE-sepolia-C1-01] resuming at round 5
+[LIVE-sepolia-C1-01] round 5 fees_bps=[np.float64(19.4), np.float64(20.5)] vol=[41.14, 26.5] total $72.31
+[LIVE-sepolia-C1-01] round 6 fees_bps=[np.float64(20.2), np.float64(19.3)] vol=[28.44, 40.76] total $72.34
+[LIVE-sepolia-C1-01] round 7 fees_bps=[np.float64(19.8), np.float64(19.9)] vol=[34.68, 33.32] total $72.39
+[LIVE-sepolia-C1-01] round 8 fees_bps=[np.float64(19.6), np.float64(19.7)] vol=[35.55, 34.16] total $72.42
+[LIVE-sepolia-C1-01] round 9 fees_bps=[np.float64(19.7), np.float64(19.6)] vol=[34.16, 35.55] total $72.46
+[LIVE-sepolia-C1-01] round 10 fees_bps=[np.float64(19.6), np.float64(19.6)] vol=[35.06, 35.06] total $72.49
+[LIVE-sepolia-C1-01] round 11 fees_bps=[np.float64(19.7), np.float64(19.7)] vol=[34.64, 34.64] total $72.52
+[LIVE-sepolia-C1-01] round 12 fees_bps=[np.float64(19.8), np.float64(19.8)] vol=[34.21, 34.21] total $72.55
+[LIVE-sepolia-C1-01] round 13 fees_bps=[np.float64(19.9), np.float64(19.9)] vol=[33.77, 33.77] total $72.58
+[LIVE-sepolia-C1-01] round 14 fees_bps=[np.float64(20.0), np.float64(20.0)] vol=[33.33, 33.33] total $72.61
+[LIVE-sepolia-C1-01] round 15 fees_bps=[np.float64(20.1), np.float64(19.6)] vol=[30.65, 37.44] total $72.65

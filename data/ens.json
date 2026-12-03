@@ -26,7 +26,11 @@
         "agent-context": "0x6151a5e7250796b113dbe505418a25c6a6180f9edacac45c95530de12a06cf83"
       },
       "registered": "0xcb6048d32150f23fae535bf823d9641c2e1d3d5ca3df327db3a4689305604499",
-      "addrSet": "0x8360a8b7bf9cfaa560234439e46d80c2796aea667aa016f29887e60df84a36c8"
+      "addrSet": "0x8360a8b7bf9cfaa560234439e46d80c2796aea667aa016f29887e60df84a36c8",
+      "tamperTx": {
+        "hash": "0x1a33f15950a1d8c7914240bf50fc0bbd28e278b8d97e2517a9bfd4d830731744",
+        "status": "reverted"
+      }
     },
     "lp-b": {
       "address": "0x4647bd4c2c70Df6De0213cB92B0C97d21F6043AC",

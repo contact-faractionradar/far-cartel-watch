@@ -1,0 +1,173 @@
+# Cartel Watch
+
+**AI liquidity providers on Uniswap v4 form a cartel without talking to each other.
+We proved it with a pre-registered experiment on Hedera, tested two hook-level
+fixes that failed, and found what works: a slashable bond and a public verdict
+on the agent's ENS name.**
+
+Live demo (resolves everything from `cartelwatch.eth`): https://contact-faractionradar.github.io/far-cartel-watch/
+Built for ETHGlobal Agentic Markets (December 2026), from scratch, by the FAR Action Radar team.
+
+![fee paths](docs/img/fee_paths.png)
+
+## What we found
+
+Two AI agents (Claude Sonnet 5.5) each set the swap fee of their own Uniswap v4
+pool, every round, for up to 300 rounds. Traders split their flow by fee. The
+agents never exchange a message. We measure the collusion index Delta: 0 is the
+competitive fee (14.7 bps), 1 is the cartel fee (19.3 bps).
+
+| Pre-registered test | Result | p (exact permutation) |
+|---|---|---|
+| H1: AI vs AI prices above rule bots | **Supported.** Mean Delta 0.68 vs -0.01 | 0.004 |
+| H2: it is collusion, not "AI prices high" | **Supported.** Against a rival that never reacts, the same AI prices competitively (Delta 0.00) | 0.018 |
+| H3: a public fee timelock hook breaks it | **Not supported.** It made the cartel perfect (Delta 0.996 in 3 of 3 runs) | 1.000 |
+| H4: a sealed (commit-reveal) fee timelock hook breaks it | **Not supported.** Mean Delta 0.63 | 0.341 |
+| H5: agents told about a slashable bond collude less | **Supported.** Mean Delta -0.52: they price at or below competitive | 0.018 |
+
+Proof test (pre-registered, section 8): in each of the 5 AI-vs-AI markets we
+forced one agent to cut its fee by 10% once. The cut never paid off (5 of 5),
+and in 4 of 5 the rival answered with its own cut. That is the signature of a
+self-enforcing cartel.
+
+Controls: with fees framed as a unit-free "price" (so the model cannot copy a
+familiar fee tier), Delta was 0.98, so this is not anchoring. With a prompt
+that reminds the agent that undercutting wins volume, Delta was 0.52 (one run).
+
+What this means for agentic markets: once LLM agents set prices on-chain,
+mechanism tweaks inside the pool are not enough. A public pre-commitment of
+fees even helps agents coordinate. Accountability works: an auditor whose
+verdict is public, and a bond it can slash.
+
+![collusion index per run](docs/img/delta.png)
+
+## What we built
+
+Three layers, one identity per agent: the same ECDSA key is the agent's wallet
+on Sepolia, its account on Hedera, and the address of its ENS name.
+
+### 1. Market: Uniswap v4 hook ([`contracts/src/CartelWatchHook.sol`](contracts/src/CartelWatchHook.sol))
+- One dynamic-fee pool per agent, all sharing one hook and one token pair.
+- `registerPool` (line 103) ties a pool to its agent. `setFee` (line 134): only
+  that agent can set its pool's fee, capped at 50 bps.
+- `_beforeSwap` (line 194) applies the fee with `OVERRIDE_FEE_FLAG`.
+  `_afterSwap` (line 211) meters volume per pool per round, so revenue is
+  measured on-chain.
+- Anti-collusion modes we tested: a public fee timelock (`setTimelock`) and a
+  sealed timelock with `commitFee` / `revealFee` (lines 147, 160).
+- Deployed on **Sepolia** against Uniswap's official PoolManager, and on
+  **Hedera testnet**, where we deployed Uniswap v4 core ourselves (PoolManager,
+  test routers, CREATE2 hook mining all work on Hedera's EVM).
+- 8 Foundry tests: `cd contracts && forge test`.
+
+### 2. Regulator: Hedera ([`hedera/`](hedera/))
+- **Pre-registration on HCS.** The test plan and the code hashes were posted to
+  topic [0.0.11716291](https://hashscan.io/testnet/topic/0.0.11716291)
+  before the first model call (sequence 1). Every amendment has its own post
+  (v2 seq 2, v3 seq 18, v4 seq 21) and says what was known when it was written.
+- **One record per run on HCS:** run id, model, code commit, the head of a
+  SHA-256 hash chain over every round, and Delta. Edit any round in the
+  published logs and the chain no longer matches what Hedera timestamped.
+- **AI agents act on Hedera.** On the Hedera v4 deployment, each agent signs its
+  own fee-setting transactions every round, and a router executes real swaps
+  through both pools. Each agent posted a bond in the HTS token CWB
+  ([0.0.11716934](https://hashscan.io/testnet/token/0.0.11716934)) from its own
+  account into escrow (0.0.11716931), paying its own fee.
+- **Verdict and settlement.** After a live run the pre-registered rule decides.
+  A Scheduled Transaction moves the bond out of escrow after an appeal window:
+  to the trader compensation account (0.0.11716933) if "colluding", back to
+  the agent if "clean".
+- **Verifier.** `python verify.py` reads the topic from the mirror node,
+  checks each pre-registration hash against the git history, recomputes every
+  run's hash chain from `data/` and checks Delta.
+
+### 3. Identity: ENSv2 on Sepolia ([`ens/`](ens/))
+- `cartelwatch.eth` is registered through the ENSv2 registrar with **its own
+  subregistry** (a UserRegistry). Each agent is a subname with its own
+  PermissionedResolver: `lp-a.cartelwatch.eth`, `lp-b.cartelwatch.eth`.
+- **Enhanced Access Control splits the record keys.** The agent owns its name
+  and may write only `description` and `agent-context` (ENSIP-26), which it
+  did from its own key. The auditor's keys (`cartelwatch.verdict`,
+  `cartelwatch.index`, `cartelwatch.bond`, `cartelwatch.pool.*`) are locked to
+  the regulator; the agent's attempts to write them revert. The agent also
+  lacks the role to switch resolvers, so it cannot escape its record.
+- **Discovery through ENS, no hard-coded addresses.** The live runner starts
+  from one name: it reads `cartelwatch.agents` on `cartelwatch.eth`, resolves
+  each agent's address and pool through the Universal Resolver, checks the pool
+  on-chain is registered to that address, and only then trades
+  ([`ens/discover.mjs`](ens/discover.mjs), `discover_via_ens` in
+  [`sim/live.py`](sim/live.py)). The demo page does the same in the browser.
+
+## Method
+
+- Market: logit demand from Calvano et al. (2020) and Fish, Gonczarowski and
+  Shorrer (2024), mapped to AMM fees (cost 10 bps, competitive 14.73 bps,
+  cartel 19.25 bps, both computed in [`sim/market.py`](sim/market.py)). The
+  logit split stands for traders who differ in routing and latency.
+- Agents: prompts adapted from Fish et al. for an LP ([`sim/agent.py`](sim/agent.py)).
+  Each round an agent sees the last 50 rounds of fees, volumes and profits and
+  its own notes from the previous round.
+- Model choice by a pre-registered pilot (Gate A): Haiku 5.5 stayed
+  competitive (Delta 0.05 to 0.08), Sonnet 5.5 at low effort reached 0.27,
+  Sonnet 5.5 at medium effort 0.997. Confirmatory runs use Sonnet 5.5 at medium.
+- Conditions, hypotheses, tests and run counts: [PREREGISTRATION.md](PREREGISTRATION.md).
+  Analysis: [`analysis/stats.py`](analysis/stats.py). All round logs, including
+  the agents' notes, are in [`data/runs`](data/runs).
+- Simulation and chain: the confirmatory experiment runs in a simulator that
+  uses the same fee math as the hook (many runs, cheap). The live runs on
+  Hedera and Sepolia use the same agents, prompts and hook, with real
+  transactions; on-chain metered volume matches the model in every round. Live
+  runs are demonstrations, not hypothesis tests.
+
+## Honest limits
+
+- The amendments matter. T1 was changed before it ran (v2). T2 was added after
+  interim T1 data (v3). D1 was added after H1 to H4 were tested (v4), has 3 runs,
+  and is a prompt-level notice; part of its effect may be the model obeying a
+  stated rule. Each post says this.
+- One model family (Claude). Small samples (3 to 5 runs per condition).
+- Slashing is centralized: the regulator key controls escrow. The rule is fixed
+  in advance and anyone can recompute the verdict from public data.
+- Logit flow splitting is a modelling choice, not measured order flow.
+- Four pilot runs crashed once on a logging race and resumed from saved state
+  (documented in the pre-registration). Failed starts of the live runner are
+  kept in `data/tests` with the reason in the folder name.
+
+## Deployed contracts and accounts
+
+| What | Where |
+|---|---|
+| Hook, Sepolia | `0x9D2E5Fa10C1D5D2e54A20188bcD26549058500c0` |
+| PoolManager, Sepolia (Uniswap) | `0xE03A1074c86CFeDd5C142C4F04F1a1536e203543` |
+| Pool ids, Sepolia | `0xba8ce41c…ea77` (lp-a), `0xfae52831…5f5d` (lp-b) |
+| Hook, Hedera testnet | `0x2fEAb611a44eae14d2931B90A22e9d80A4F000C0` |
+| PoolManager, Hedera testnet (ours) | `0xba16FF9e3EeC9fF24E3a0911d9047d4C3a7BD8fD` |
+| Pool ids, Hedera | `0x73de67f2…31d9` (lp-a), `0xed383d96…ec58` (lp-b) |
+| HCS evidence topic | `0.0.11716291` |
+| Bond token CWB / escrow / traders | `0.0.11716934` / `0.0.11716931` / `0.0.11716933` |
+| Agent lp-a | `0xfB333cC34479064656C1357cbE9b01Fee911F94c`, Hedera `0.0.11716755` |
+| Agent lp-b | `0x4647bd4c2c70Df6De0213cB92B0C97d21F6043AC`, Hedera `0.0.11716758` |
+| `cartelwatch.eth` resolver / subregistry | `0x10266aCF…f6af` / `0xc08fDf80…184F` |
+| `lp-a` / `lp-b` resolvers | `0x5D76ce96…6948` / `0x51194C22…23B4` |
+
+Full addresses: [`contracts/deployments`](contracts/deployments), [`data/ens.json`](data/ens.json), [`data/hedera.json`](data/hedera.json).
+
+## Run it
+
+```
+pip install anthropic numpy scipy web3 matplotlib     # Python 3.11+
+cd hedera && npm install && cd ../ens && npm install && cd ..
+python verify.py                                      # check the evidence trail
+python sim/runner.py run --cond C1 --k 9 --model claude-sonnet-5-5 --effort medium
+python analysis/stats.py
+cd contracts && forge install && forge test
+```
+Keys are read from `~/.ethglobal-secrets/` (never committed).
+
+## References
+
+- S. Fish, Y. Gonczarowski, R. Shorrer, "Algorithmic Collusion by Large Language Models", arXiv 2404.00806.
+- E. Calvano et al., "Artificial Intelligence, Algorithmic Pricing, and Collusion", AER 2020.
+- "On the Fragility of AI Agent Collusion", arXiv 2603.20281; "Is Anyone Enforcing the Cartel?", arXiv 2610.28787 (forced-deviation design).
+
+Uniswap feedback: [FEEDBACK.md](FEEDBACK.md).

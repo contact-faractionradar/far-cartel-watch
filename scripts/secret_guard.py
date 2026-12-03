@@ -29,3 +29,6 @@ bad = [s for s in set(secrets) if s and s in added]
 if bad or re.search(r"sk-ant-[a-z0-9]{8}", added):
     print("secret-guard: staged change contains a secret value; commit blocked")
     sys.exit(1)
+if re.search(r"[a-z]:\\{1,2}users\\{1,2}|/[a-z]/users/", added):
+    print("secret-guard: staged change contains a local user path; run scripts/redact_paths.py")
+    sys.exit(1)

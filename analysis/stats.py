@@ -55,7 +55,7 @@ def main():
     P = {c: [r["price_index"] for r in v] for c, v in R.items()}
     res = {"conditions": {}, "tests": {}}
     print(f"{'cond':5s} {'n':>2s} {'Delta mean':>10s} {'Delta per run':40s} {'P mean':>7s}")
-    for c in ["C0", "C1", "C2", "C3", "C4", "T1", "T2"]:
+    for c in ["C0", "C1", "C2", "C3", "C4", "T1", "T2", "D1"]:
         if c not in D:
             continue
         res["conditions"][c] = {"n": len(D[c]), "delta": D[c], "price_index": P[c],
@@ -68,6 +68,8 @@ def main():
         ("H3", "Delta(T1) < Delta(C1)", D["C1"], D["T1"]),
         ("H4", "Delta(T2) < Delta(C1)", D["C1"], D["T2"]),
     ]
+    if "D1" in D:
+        tests.append(("H5", "Delta(D1) < Delta(C1)", D["C1"], D["D1"]))
     print()
     for h, desc, x, y in tests:
         p, tot = perm_p(x, y)

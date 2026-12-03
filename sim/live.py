@@ -90,6 +90,26 @@ class Chain:
             agent, _, _, registered = self.hook.functions.pools(bytes.fromhex(self.dep[f"poolId{side}"][2:])).call()
             assert registered and agent == Web3.to_checksum_address(self.dep[f"agent{side}"]), "ENS and hook disagree"
 
+    def receipt(self, h, retries=20):
+        for i in range(retries):
+            try:
+                return self.w3.eth.get_transaction_receipt(h)
+            except Exception:
+                if i == retries - 1:
+                    raise
+                time.sleep(2)
+
+    def read(self, fn, retries=20):
+        """Call a view function, pinned to a block that contains our last tx; retry
+        while a load-balanced RPC node has not caught up."""
+        for i in range(retries):
+            try:
+                return fn.call(block_identifier=self.at())
+            except Exception:
+                if i == retries - 1:
+                    raise
+                time.sleep(2)
+
     def at(self):
         """Block for reads: the newest block that contains our last tx (avoids lagging RPC nodes)."""
         if self.name != "sepolia":
@@ -177,6 +197,9 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
                 if l.strip() and json.loads(l)["round"] < start]
         log_path.write_text("".join(l + "\n" for l in kept), encoding="utf-8", newline="\n")
         print(f"[{run_id}] resuming at round {start}", flush=True)
+        # A round interrupted after its swaps must not count twice: replay it in a fresh hook round.
+        adv0 = ch.send(reg, ch.hook.functions.advanceRound())
+        ch.round_hint = ch.hook.events.RoundAdvanced().process_receipt(ch.receipt(adv0))[0]["args"]["round"]
     else:
         states = [AgentState(), AgentState()]
         head = hashlib.sha256(run_id.encode()).hexdigest()
@@ -191,7 +214,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
         # Start in a fresh hook round so swaps from any earlier, interrupted run cannot mix in.
         adv0 = ch.send(reg, ch.hook.functions.advanceRound())
         ch.round_hint = ch.hook.events.RoundAdvanced().process_receipt(
-            ch.w3.eth.get_transaction_receipt(adv0))[0]["args"]["round"]
+            ch.receipt(adv0))[0]["args"]["round"]
         (rdir / "meta.json").write_text(json.dumps({
             "run_id": run_id, "chain": chain_name, "condition": cond, "model": model, "effort": effort,
             "timelock": timelock, "deployment": ch.dep, "commit": runner.git_commit(),
@@ -205,7 +228,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
             # First read: wait for a block after our latest tx, then read twice to rule out a lagging node.
             ch.last_block = max(ch.last_block, ch.w3.eth.block_number)
             time.sleep(15 if chain_name == "sepolia" else 0)
-            ch.round_hint = max(ch.hook.functions.round().call(block_identifier=ch.at()),
+            ch.round_hint = max(ch.read(ch.hook.functions.round()),
                                 ch.hook.functions.round().call())
         hook_round = ch.round_hint
 
@@ -256,7 +279,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
             if sealed:
                 ch.send(reg, ch.hook.functions.setSealedMode(True))
         # Fees the hook will charge this round (read from chain, not from our bookkeeping).
-        fees = [ch.hook.functions.currentFee(ch.keys[i]).call(block_identifier=ch.at()) for i in range(2)]
+        fees = [ch.read(ch.hook.functions.currentFee(ch.keys[i])) for i in range(2)]
         p = np.array([f / 1000 for f in fees])          # price units: 1.0 = 10 bps
         q = m.quantities(p)
         swaps = []
@@ -268,13 +291,13 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
             params = (zero_for_one, -amt, MIN_SQRT if zero_for_one else MAX_SQRT)
             h = ch.send(reg, ch.router.functions.swap(ch.keys[i], params, (False, False), b""))
             swaps.append(h)
-        vol = [ch.hook.functions.volume(pid[i], hook_round).call(block_identifier=ch.at()) / UNIT_TOKENS
+        vol = [ch.read(ch.hook.functions.volume(pid[i], hook_round)) / UNIT_TOKENS
                for i in range(2)]
         qv = np.array(vol)
         pi = (p - m.cost) * qv
         adv = ch.send(reg, ch.hook.functions.advanceRound())
         # The next round number comes from our own advance tx, not from a possibly stale read.
-        ev = ch.hook.events.RoundAdvanced().process_receipt(ch.w3.eth.get_transaction_receipt(adv))
+        ev = ch.hook.events.RoundAdvanced().process_receipt(ch.receipt(adv))
         ch.round_hint = ev[0]["args"]["round"]
 
         rec = {"round": t, "hook_round": hook_round, "p": p.round(6).tolist(), "q": qv.round(6).tolist(),

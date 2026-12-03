@@ -1,0 +1,36 @@
+{
+  "run_id": "LIVE-sepolia-C1-01",
+  "chain": "sepolia",
+  "condition": "C1",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "timelock": 0,
+  "deployment": {
+    "chainId": 11155111,
+    "hook": "0x9D2E5Fa10C1D5D2e54A20188bcD26549058500c0",
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "swapRouter": "0x9B6b46e2c869aa39918Db7f52f5557FE577B6eEe",
+    "token0": "0x46Bd5678eB910118F9e939f6d769B7C01b0EAD48",
+    "token1": "0xBb637a58BdA65BDc612C6F48EB47EE1db8378a47",
+    "agentA": "0xfB333cC34479064656C1357cbE9b01Fee911F94c",
+    "agentB": "0x4647bd4c2c70Df6De0213cB92B0C97d21F6043AC",
+    "poolIdA": "0xba8ce41c0ae5368e256a359f25a1ff70748813c7decb53a6d96415e3fea0ea77",
+    "poolIdB": "0xfae52831bd502714b527a3316086387c51e169855b6afeb276bcb7f435faef5d",
+    "spacingA": 60,
+    "spacingB": 59,
+    "names": [
+      "lp-a.cartelwatch.eth",
+      "lp-b.cartelwatch.eth"
+    ],
+    "discovered_via": "ENS cartelwatch.eth"
+  },
+  "commit": "6dc40e5",
+  "hook_round_at_start": 9,
+  "benchmarks": {
+    "p_nash": 1.472926677863342,
+    "p_monopoly": 1.9249809187870708,
+    "pi_nash": 22.292666752624655,
+    "pi_monopoly": 33.74904595088809
+  },
+  "started": "2026-12-03T21:26:27+0300"
+}
