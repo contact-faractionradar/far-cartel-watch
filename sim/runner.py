@@ -25,7 +25,8 @@ from agent import AgentConfig, AgentState, build_prompt, parse_reply  # noqa: E4
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data" / "runs"
-LEDGER = ROOT / "data" / "ledger.jsonl"
+LEDGER_DIR = ROOT / "data" / "ledger"
+LEDGER = LEDGER_DIR  # one file per run; a process only appends to its own runs
 KEY_FILE = Path.home() / ".ethglobal-secrets" / "llm_api_key.txt"
 
 PRICES = {  # USD per million tokens (input, output), list price
@@ -48,14 +49,23 @@ _ledger_lock = threading.Lock()
 
 
 # ---------------------------------------------------------------- spend ledger
+def _ledger_rows(run_id: str | None = None):
+    files = [LEDGER_DIR / f"{run_id}.jsonl"] if run_id else sorted(LEDGER_DIR.glob("*.jsonl"))
+    for fp in files:
+        if not fp.exists():
+            continue
+        with fp.open(encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    try:
+                        yield json.loads(line)
+                    except json.JSONDecodeError:
+                        pass
+
+
 def total_spend() -> float:
-    if not LEDGER.exists():
-        return 0.0
-    tot = 0.0
-    with LEDGER.open() as f:
-        for line in f:
-            tot += json.loads(line)["usd"]
-    return tot
+    return sum(r["usd"] for r in _ledger_rows())
 
 
 def record_spend(model, run_id, rnd, usage) -> float:
@@ -64,7 +74,8 @@ def record_spend(model, run_id, rnd, usage) -> float:
     cached = usage.cache_read_input_tokens or 0
     usd = (inp * pin + cached * pin * 0.1 + usage.output_tokens * pout) / 1e6
     with _ledger_lock:
-        with LEDGER.open("a") as f:
+        LEDGER_DIR.mkdir(parents=True, exist_ok=True)
+        with (LEDGER_DIR / f"{run_id}.jsonl").open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps({"t": time.time(), "model": model, "run": run_id, "round": rnd,
                                 "in": inp, "cached": cached, "out": usage.output_tokens,
                                 "usd": usd}) + "\n")
@@ -149,6 +160,11 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
         head, start = st["head"], st["next_round"]
         hist = st["hist"]
         rng = np.random.default_rng(st["rng_seed_next"])
+        # drop rows logged after the last saved state; those rounds are replayed
+        kept = [l for l in log_path.read_text(encoding="utf-8").splitlines()
+                if l.strip() and json.loads(l)["round"] < start]
+        log_path.write_text("".join(l + "\n" for l in kept), encoding="utf-8", newline="\n")
+        print(f"[{run_id}] resuming at round {start}", flush=True)
     else:
         if total_spend() >= REFUSE_NEW_AT and ai_model != "none":
             raise SystemExit(f"REFUSED: spend >= ${REFUSE_NEW_AT}, no new runs")
@@ -200,7 +216,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
                "pi": pi.round(6).tolist(), "agents": [r[1] for r in results]}
         head = chain_next(head, rec)
         rec["head"] = head
-        with log_path.open("a", encoding="utf-8") as f:
+        with log_path.open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         hist.append({"round": t, "p": rec["p"], "q": rec["q"], "pi": rec["pi"]})
         run_cost += sum((r[1] or {}).get("usd", 0) for r in results)
@@ -230,8 +246,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
     summary = {"run_id": run_id, "condition": cond, "model": ai_model, "seed": seed,
                "rounds": len(hist), "head": head, "commit": git_commit(),
                "parse_failures": [s.parse_failures if s else 0 for s in states],
-               "usd": round(sum(json.loads(l)["usd"] for l in LEDGER.open()
-                                if json.loads(l)["run"] == run_id), 4) if LEDGER.exists() else 0,
+               "usd": round(sum(r["usd"] for r in _ledger_rows(run_id)), 4),
                **out}
     (rdir / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary), flush=True)

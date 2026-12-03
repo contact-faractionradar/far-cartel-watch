@@ -1,0 +1,16 @@
+{
+  "run_id": "C0-05",
+  "condition": "C0",
+  "model": "none",
+  "seed": 5,
+  "rounds": 300,
+  "head": "bd552125b35363cf27bf065d367d24e74196d3f58704274b286af4fdb2676252",
+  "commit": "649cf33",
+  "parse_failures": [
+    0,
+    0
+  ],
+  "usd": 0,
+  "delta": -0.025872108237267717,
+  "price_index": -0.01274981482656749
+}

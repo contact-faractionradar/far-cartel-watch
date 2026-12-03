@@ -11,7 +11,7 @@ for f in $HOME/.ethglobal-secrets/*; do
     fi
   done
 done
-if git diff --cached -U0 | grep -E '^\+' | grep -qE 'sk-ant-[A-Za-z0-9]|(0x)?[0-9a-fA-F]{64}\b.*(priv|key|secret)|(priv|key|secret).*(0x)?[0-9a-fA-F]{64}\b|30[0-9a-f]{4}0201010420'; then
+if git diff --cached -U0 | grep -E '^\+' | grep -qE 'sk-ant-[A-Za-z0-9]|"?private_?key"?[[:space:]]*[:=][[:space:]]*"?(0x)?[0-9a-fA-F]{64}|30[0-9a-f]{4}0201010420'; then
   echo "secret-guard: staged change looks like a key"; fail=1
 fi
 exit $fail

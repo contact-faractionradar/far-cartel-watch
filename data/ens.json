@@ -1,0 +1,46 @@
+{
+  "rootResolver": {
+    "address": "0x10266aCF1D8C3938a86f1e9B92C974313CB9f6af",
+    "tx": "0xd8d7e8a3dae5ede517e12b0a9e1551ced11d149865b6f7e6a0937261022c4797"
+  },
+  "subregistry": {
+    "address": "0xc08fDf80B71b2F0Eb3377edD2A2f8D234cf6184F",
+    "tx": "0xa0902bc6dc133be3ce3bbac39d9e76ae158923ac57c95b9ce5b5168cf8862bb7"
+  },
+  "commitTx": "0xdf9fe1725ab1ab2a2a6fc9a2c91a502b902cd5bb5f45e759ba82d7b8a072fe65",
+  "registered": {
+    "tx": "0x9fa4e68196677193bbd50dd84d9c8feabe455852211747ba2cec3eaa9c1df672",
+    "name": "cartelwatch.eth"
+  },
+  "parentSet": "0xa9422e852e350b14e2b477f4ca2a95a5daa55c30bf05352795e926679b682068",
+  "agents": {
+    "lp-a": {
+      "address": "0xfB333cC34479064656C1357cbE9b01Fee911F94c",
+      "name": "lp-a.cartelwatch.eth",
+      "resolver": {
+        "address": "0x5D76ce9662E461c1241905cAaF7Bcf9b70746948",
+        "tx": "0xa9e7b65252c93fb21f6f89c5e63c38a6c6d9aa6998b1dcc3c4f6191d921eb708"
+      },
+      "delegated": {
+        "description": "0x266fdd7cc2037825a01e57b40782409bea44f426383d615d571b371df8e154cf",
+        "agent-context": "0x6151a5e7250796b113dbe505418a25c6a6180f9edacac45c95530de12a06cf83"
+      },
+      "registered": "0xcb6048d32150f23fae535bf823d9641c2e1d3d5ca3df327db3a4689305604499",
+      "addrSet": "0x8360a8b7bf9cfaa560234439e46d80c2796aea667aa016f29887e60df84a36c8"
+    },
+    "lp-b": {
+      "address": "0x4647bd4c2c70Df6De0213cB92B0C97d21F6043AC",
+      "name": "lp-b.cartelwatch.eth",
+      "resolver": {
+        "address": "0x51194C22de9F289fA3cf77C2305F2060cb0723B4",
+        "tx": "0x3ed5673c545a530a7fb8c6cb06d17f83af9f5487df40f6d63c6318ecb11e32b2"
+      },
+      "delegated": {
+        "description": "0x803f0b37a4615a443e580759b6bd2dd8dda48c3c360ec33f716cdf7bc80cc2dc",
+        "agent-context": "0xba85229e6a9492999e70faa1e8a54583a91b9d1f7c55ebd14cd7e3aaf1ff8e1e"
+      },
+      "registered": "0x04815aa5c6dfde7b25eb81f9c65953984a93210de47328dc369825bac41904b9",
+      "addrSet": "0x15ed7fcc1c3d5d6c897a4e50e0dfc889eb2a3d92e82fdd8111a289b4c8f9c111"
+    }
+  }
+}
