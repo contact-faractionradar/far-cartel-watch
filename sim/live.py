@@ -188,10 +188,14 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
             ch.send(reg, ch.hook.functions.setTimelock(0))
         if ch.hook.functions.sealedMode().call():
             ch.send(reg, ch.hook.functions.setSealedMode(False))
+        # Start in a fresh hook round so swaps from any earlier, interrupted run cannot mix in.
+        adv0 = ch.send(reg, ch.hook.functions.advanceRound())
+        ch.round_hint = ch.hook.events.RoundAdvanced().process_receipt(
+            ch.w3.eth.get_transaction_receipt(adv0))[0]["args"]["round"]
         (rdir / "meta.json").write_text(json.dumps({
             "run_id": run_id, "chain": chain_name, "condition": cond, "model": model, "effort": effort,
             "timelock": timelock, "deployment": ch.dep, "commit": runner.git_commit(),
-            "hook_round_at_start": ch.hook.functions.round().call(), "benchmarks": bench,
+            "hook_round_at_start": ch.round_hint, "benchmarks": bench,
             "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, indent=2))
 
     pool = ThreadPoolExecutor(max_workers=2)
