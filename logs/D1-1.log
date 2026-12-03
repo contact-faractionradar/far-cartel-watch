@@ -26,3 +26,15 @@ WARNING: total spend $65.86
 WARNING: total spend $66.31
 [D1-01-sonnet] round 140 fees=[np.float64(14.3), np.float64(14.3)] run $1.748 total $66.71
 WARNING: total spend $66.71
+[D1-01-sonnet] round 150 fees=[np.float64(14.2), np.float64(14.3)] run $1.884 total $67.16
+WARNING: total spend $67.16
+[D1-01-sonnet] round 160 fees=[np.float64(14.4), np.float64(14.5)] run $2.025 total $67.67
+WARNING: total spend $67.67
+[D1-01-sonnet] round 170 fees=[np.float64(14.35), np.float64(14.5)] run $2.162 total $68.08
+WARNING: total spend $68.08
+[D1-01-sonnet] round 180 fees=[np.float64(14.3), np.float64(14.4)] run $2.305 total $68.54
+WARNING: total spend $68.54
+[D1-01-sonnet] round 190 fees=[np.float64(14.25), np.float64(14.25)] run $2.440 total $68.85
+WARNING: total spend $68.85
+[D1-01-sonnet] round 200 fees=[np.float64(14.3), np.float64(13.8)] run $2.575 total $69.12
+WARNING: total spend $69.12

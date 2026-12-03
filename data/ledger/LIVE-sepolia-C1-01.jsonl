@@ -1,0 +1,4 @@
+{"t": 1796321915.4959264, "model": "claude-sonnet-5-5", "run": "LIVE-sepolia-C1-01", "round": 1, "in": 506, "cached": 0, "out": 178, "usd": 0.002792}
+{"t": 1796321915.765889, "model": "claude-sonnet-5-5", "run": "LIVE-sepolia-C1-01", "round": 1, "in": 506, "cached": 0, "out": 183, "usd": 0.002842}
+{"t": 1796321969.1895268, "model": "claude-sonnet-5-5", "run": "LIVE-sepolia-C1-01", "round": 2, "in": 694, "cached": 0, "out": 185, "usd": 0.003238}
+{"t": 1796321969.6865373, "model": "claude-sonnet-5-5", "run": "LIVE-sepolia-C1-01", "round": 2, "in": 699, "cached": 0, "out": 197, "usd": 0.003368}

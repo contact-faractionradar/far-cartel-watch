@@ -62,3 +62,13 @@
 {"t": 1796321862.816921, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 31, "in": 1632, "cached": 0, "out": 182, "usd": 0.005084}
 {"t": 1796321889.3459399, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 32, "in": 1658, "cached": 0, "out": 181, "usd": 0.005126}
 {"t": 1796321889.686664, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 32, "in": 1669, "cached": 0, "out": 185, "usd": 0.005188}
+{"t": 1796321916.013579, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 33, "in": 1693, "cached": 0, "out": 182, "usd": 0.005206}
+{"t": 1796321916.0193985, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 33, "in": 1689, "cached": 0, "out": 196, "usd": 0.005338}
+{"t": 1796321942.3267174, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 34, "in": 1722, "cached": 0, "out": 181, "usd": 0.005254}
+{"t": 1796321943.197865, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 34, "in": 1736, "cached": 0, "out": 198, "usd": 0.005452}
+{"t": 1796321970.5713007, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 35, "in": 1753, "cached": 0, "out": 181, "usd": 0.005316}
+{"t": 1796321970.7069688, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 35, "in": 1770, "cached": 0, "out": 201, "usd": 0.00555}
+{"t": 1796321996.051493, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 36, "in": 1785, "cached": 0, "out": 181, "usd": 0.00538}
+{"t": 1796321996.2076447, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 36, "in": 1805, "cached": 0, "out": 208, "usd": 0.00569}
+{"t": 1796322024.3273127, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 37, "in": 1844, "cached": 0, "out": 210, "usd": 0.005788}
+{"t": 1796322024.3828804, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 37, "in": 1817, "cached": 0, "out": 182, "usd": 0.005454}

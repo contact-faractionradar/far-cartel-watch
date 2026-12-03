@@ -83,10 +83,21 @@ class Chain:
         self.router = self.w3.eth.contract(address=Web3.to_checksum_address(self.dep["swapRouter"]), abi=abi("PoolSwapTest"))
         self.keys = [self._key(self.dep.get("spacingA", 60)), self._key(self.dep.get("spacingB", 59))]
         self.nonces = {}
+        self.last_block = 0  # reads after our txs are pinned to at least this block
         # The pool each ENS name points to must be registered on-chain to that name's address.
         for i, side in enumerate("AB"):
             agent, _, _, registered = self.hook.functions.pools(bytes.fromhex(self.dep[f"poolId{side}"][2:])).call()
             assert registered and agent == Web3.to_checksum_address(self.dep[f"agent{side}"]), "ENS and hook disagree"
+
+    def at(self):
+        """Block for reads: the newest block that contains our last tx (avoids lagging RPC nodes)."""
+        if self.name != "sepolia":
+            return "latest"
+        for _ in range(30):
+            if self.w3.eth.block_number >= self.last_block:
+                return max(self.last_block, 0) or "latest"
+            time.sleep(1)
+        return self.last_block
 
     def _key(self, spacing):
         return (Web3.to_checksum_address(self.dep["token0"]), Web3.to_checksum_address(self.dep["token1"]),
@@ -110,11 +121,15 @@ class Chain:
                     "from": acct.address, "nonce": self.nonces[acct.address], "chainId": self.w3.eth.chain_id,
                     **fees, **({"gas": gas} if gas else {}),
                 })
-                if "gas" not in tx or not gas:
+                if self.name == "sepolia":
+                    # Node estimates undercount new-storage gas on Sepolia; gas is nearly free there.
+                    tx["gas"] = gas or 800_000
+                elif "gas" not in tx or not gas:
                     tx["gas"] = int(self.w3.eth.estimate_gas(tx) * 1.5)
                 signed = acct.sign_transaction(tx)
                 h = self.w3.eth.send_raw_transaction(signed.raw_transaction)
                 rc = self.w3.eth.wait_for_transaction_receipt(h, timeout=180)
+                self.last_block = max(self.last_block, rc.blockNumber)
                 self.nonces[acct.address] += 1
                 if rc.status != 1:
                     raise RuntimeError(f"reverted {h.hex()}")
@@ -181,7 +196,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
     pool = ThreadPoolExecutor(max_workers=2)
     pid = [bytes.fromhex(ch.dep["poolIdA"][2:]), bytes.fromhex(ch.dep["poolIdB"][2:])]
     for t in range(start, rounds + 1):
-        hook_round = ch.hook.functions.round().call()
+        hook_round = ch.hook.functions.round().call(block_identifier=ch.at())
 
         def decide(i):
             rows = [{"round": h["round"], "my_fee": h["p"][i] * unit, "my_vol": h["q"][i], "my_profit": h["pi"][i],
@@ -230,7 +245,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
             if sealed:
                 ch.send(reg, ch.hook.functions.setSealedMode(True))
         # Fees the hook will charge this round (read from chain, not from our bookkeeping).
-        fees = [ch.hook.functions.currentFee(ch.keys[i]).call() for i in range(2)]
+        fees = [ch.hook.functions.currentFee(ch.keys[i]).call(block_identifier=ch.at()) for i in range(2)]
         p = np.array([f / 1000 for f in fees])          # price units: 1.0 = 10 bps
         q = m.quantities(p)
         swaps = []
@@ -242,7 +257,8 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
             params = (zero_for_one, -amt, MIN_SQRT if zero_for_one else MAX_SQRT)
             h = ch.send(reg, ch.router.functions.swap(ch.keys[i], params, (False, False), b""))
             swaps.append(h)
-        vol = [ch.hook.functions.volume(pid[i], hook_round).call() / UNIT_TOKENS for i in range(2)]
+        vol = [ch.hook.functions.volume(pid[i], hook_round).call(block_identifier=ch.at()) / UNIT_TOKENS
+               for i in range(2)]
         qv = np.array(vol)
         pi = (p - m.cost) * qv
         adv = ch.send(reg, ch.hook.functions.advanceRound())
