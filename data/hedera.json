@@ -1,0 +1,18 @@
+{
+  "topicId": "0.0.11716291",
+  "topicCreateTx": "0.0.11597756@1796317648.084619095",
+  "preregistrations": [
+    {
+      "type": "cartelwatch.preregistration",
+      "version": 1,
+      "files": {
+        "PREREGISTRATION.md": "95be74d741091f211c69b5a68e62f3e35d248e3e92dbe8d0f6dd7a9059823234",
+        "sim/market.py": "beaf0fbac13b97322f93d546f64fb1bc87aa34987b6e282dcf58a006819b65ad",
+        "sim/agent.py": "b0a410813b08c1ac0827236c4297b810e078381957ba9cc1b4dcb4b06faf512c"
+      },
+      "created": "2026-12-03T17:07:35.582Z",
+      "sequence": "1",
+      "txId": "0.0.11597756@1796317649.126474241"
+    }
+  ]
+}
