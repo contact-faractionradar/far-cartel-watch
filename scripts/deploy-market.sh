@@ -22,7 +22,7 @@ else
   export POOL_MANAGER=0xE03A1074c86CFeDd5C142C4F04F1a1536e203543
   export SWAP_ROUTER=0x9b6b46e2c869aa39918db7f52f5557fe577b6eee
   export LIQ_ROUTER=0x0c478023803a644c94c4ce1c1e7b9a087e411b0a
-  EXTRA="--slow --with-gas-price 2000000000 --priority-gas-price 1000000000"
+  EXTRA="--slow --with-gas-price 200000000 --priority-gas-price 100000000"
 fi
 export OUT=deployments/$NET.json
 ~/.foundry/bin/forge script script/DeployCartelWatch.s.sol --rpc-url $RPC --broadcast $EXTRA $2

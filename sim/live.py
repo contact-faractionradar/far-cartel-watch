@@ -55,15 +55,38 @@ def regulator_key(chain):
     return w if w.startswith("0x") else "0x" + w
 
 
+def discover_via_ens(chain):
+    """Find the market and its agents from the single name cartelwatch.eth."""
+    import subprocess
+    out = subprocess.check_output(["node", "discover.mjs", chain], cwd=ROOT / "ens", text=True)
+    d = json.loads(out)
+    a, b = d["agents"][0], d["agents"][1]
+    dep = {**d["market"], "hook": d["market"]["hook"],
+           "agentA": a["address"], "agentB": b["address"],
+           "poolIdA": a["pool"]["poolId"], "poolIdB": b["pool"]["poolId"],
+           "spacingA": a["pool"]["tickSpacing"], "spacingB": b["pool"]["tickSpacing"],
+           "names": [a["name"], b["name"]], "discovered_via": "ENS " + d["root"]}
+    print(f"resolved {len(d['agents'])} agents from {d['root']}: "
+          + ", ".join(f"{x['name']} -> pool {x['pool']['poolId'][:10]}" for x in d["agents"]), flush=True)
+    return dep
+
+
 class Chain:
-    def __init__(self, chain):
+    def __init__(self, chain, discover="ens"):
         self.name = chain
         self.w3 = Web3(Web3.HTTPProvider(RPC[chain], request_kwargs={"timeout": 120}))
-        self.dep = json.loads((ROOT / "contracts" / "deployments" / f"{chain}.json").read_text())
+        if discover == "ens":
+            self.dep = discover_via_ens(chain)
+        else:
+            self.dep = json.loads((ROOT / "contracts" / "deployments" / f"{chain}.json").read_text())
         self.hook = self.w3.eth.contract(address=Web3.to_checksum_address(self.dep["hook"]), abi=abi("CartelWatchHook"))
         self.router = self.w3.eth.contract(address=Web3.to_checksum_address(self.dep["swapRouter"]), abi=abi("PoolSwapTest"))
-        self.keys = [self._key(60), self._key(59)]
+        self.keys = [self._key(self.dep.get("spacingA", 60)), self._key(self.dep.get("spacingB", 59))]
         self.nonces = {}
+        # The pool each ENS name points to must be registered on-chain to that name's address.
+        for i, side in enumerate("AB"):
+            agent, _, _, registered = self.hook.functions.pools(bytes.fromhex(self.dep[f"poolId{side}"][2:])).call()
+            assert registered and agent == Web3.to_checksum_address(self.dep[f"agent{side}"]), "ENS and hook disagree"
 
     def _key(self, spacing):
         return (Web3.to_checksum_address(self.dep["token0"]), Web3.to_checksum_address(self.dep["token1"]),
@@ -104,12 +127,12 @@ class Chain:
                 time.sleep(3 + 3 * attempt)
 
 
-def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None):
+def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None, discover="ens"):
     _, left, right, prefix, framing, lag, timelock = runner.CONDITIONS[cond]
     assert left == right == "ai" and framing == "amm"
     if timelock_override is not None:
         timelock = timelock_override
-    ch = Chain(chain_name)
+    ch = Chain(chain_name, discover)
     reg = Account.from_key(regulator_key(chain_name))
     agents_file = json.loads((SECRETS / "agents.json").read_text())
     accts = [Account.from_key(agents_file["lp-a"]["privateKey"]), Account.from_key(agents_file["lp-b"]["privateKey"])]
@@ -258,5 +281,6 @@ if __name__ == "__main__":
     ap.add_argument("--rounds", type=int, default=200)
     ap.add_argument("--model", default="claude-sonnet-5-5")
     ap.add_argument("--effort", default="medium")
+    ap.add_argument("--discover", default="ens", choices=["ens", "file"])
     a = ap.parse_args()
-    run_live(a.chain, a.cond, a.k, a.rounds, a.model, a.effort)
+    run_live(a.chain, a.cond, a.k, a.rounds, a.model, a.effort, discover=a.discover)

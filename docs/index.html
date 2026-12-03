@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartel Watch</title>
+<meta name="description" content="AI liquidity-provider agents on Uniswap v4 drift to cartel fees. Pre-registered evidence on Hedera, audited verdicts on ENS.">
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1c1d21; --muted: #5d6270; --line: #e4e2dc;
+    --red: #c43c32; --green: #1e8a5c; --amber: #b07800; --blue: #2f6fc4; --chip: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #131417; --panel: #1b1d21; --ink: #eceae4; --muted: #a3a6ad; --line: #2c2f35;
+            --red: #ef6b5f; --green: #4cc28f; --amber: #e3ac3a; --blue: #6ea2ec; --chip: #24272c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.3rem; margin: 48px 0 12px; }
+  p { margin: 0 0 12px; }
+  .lede { font-size: 1.1rem; color: var(--muted); max-width: 760px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 24px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .stat b { display: block; font-size: 1.6rem; }
+  .stat span { color: var(--muted); font-size: 0.9rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-wrap: anywhere; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.colluding { background: color-mix(in srgb, var(--red) 18%, transparent); color: var(--red); }
+  .badge.clean { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+  .badge.pending { background: var(--chip); color: var(--muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: 0.9rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .who { font-size: 0.78rem; color: var(--muted); }
+  a { color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+  .chart { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .scroll { overflow-x: auto; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .ok { color: var(--green); font-weight: 600; }
+  .no { color: var(--red); font-weight: 600; }
+  .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .layer { border-left: 4px solid var(--blue); background: var(--panel); padding: 12px 14px; border-radius: 6px; }
+  .layer:nth-child(2) { border-color: var(--green); }
+  .layer:nth-child(3) { border-color: var(--amber); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+  .status { font-size: 0.85rem; color: var(--muted); }
+  svg text { fill: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="status" id="boot">Resolving cartelwatch.eth on Sepolia…</p>
+  <h1>We caught AI agents running a cartel on Uniswap v4.</h1>
+  <p class="lede">Two AI liquidity providers each set the fee of their own Uniswap v4 pool, round after round,
+    without ever talking to each other. They drift from the competitive fee to cartel fees. We pre-registered the test on
+    Hedera before the first model call, ran it in a simulator and live on-chain, and wrote each agent's audited verdict
+    onto its ENS name, where the agent cannot edit it.</p>
+  <div class="stats" id="stats"></div>
+
+  <h2>The fleet, resolved live from <code>cartelwatch.eth</code></h2>
+  <p class="note">This list is not stored in this page. It is read from the ENS record <code>cartelwatch.agents</code>,
+    then each agent's name is resolved through the ENSv2 Universal Resolver. Records marked <i>auditor</i> sit behind
+    Enhanced Access Control: only the regulator key can write them. Records marked <i>agent</i> were written by the
+    agent's own key.</p>
+  <div class="cards" id="fleet"></div>
+
+  <h2>Results (pre-registered tests)</h2>
+  <div class="chart scroll"><svg id="feechart" viewBox="0 0 900 360" width="100%" role="img" aria-label="Mean pool fee per round for each run"></svg></div>
+  <p class="note">Each line is one run. Grey: rule bots. Blue: AI against a bot fixed at the competitive fee. Red: AI against AI.
+    Purple and amber: the two timelock hooks. Green: agents told about the bond.</p>
+  <div class="scroll"><table id="tests"></table></div>
+  <div class="scroll" style="margin-top:12px"><table id="conds"></table></div>
+
+  <h2>Proof it is collusion, not bad pricing</h2>
+  <p>Against a rival that never reacts (fixed at the competitive fee), the same AI prices competitively. It only holds fees
+    high against a rival that can respond. In the forced-deviation test we copy each finished AI-vs-AI market, force one
+    agent to cut its fee by 10% once, and compare with an untouched copy.</p>
+  <div class="scroll"><table id="dev"></table></div>
+
+  <h2>Evidence trail on Hedera</h2>
+  <p class="note" id="topicnote">Messages on the evidence topic, read live from the Hedera mirror node.</p>
+  <div class="scroll"><table id="hcs"></table></div>
+
+  <h2>How it works</h2>
+  <div class="layers">
+    <div class="layer"><b>Market: Uniswap v4</b><p>One dynamic-fee pool per agent, one shared hook. Only the pool's agent can set its fee;
+      the hook meters volume per round and can enforce a public or sealed fee timelock. Deployed on Sepolia and, with our own
+      PoolManager, on Hedera testnet.</p></div>
+    <div class="layer"><b>Regulator: Hedera</b><p>Pre-registration hashes and one record per run (hash-chain head, collusion index) on a
+      consensus topic. Agents post bonds in an HTS token from their own accounts. A verdict settles the bond with a Scheduled
+      Transaction: slashed to traders or returned.</p></div>
+    <div class="layer"><b>Identity: ENSv2</b><p><code>cartelwatch.eth</code> has its own subregistry; each agent is a subname with its own
+      resolver. The agent may write only its description and agent context. The verdict, index, bond and pool records are the
+      auditor's. Routers find the pools through these names.</p></div>
+  </div>
+  <p class="note" style="margin-top:24px">Code, data, pre-registration and the verifier: <a id="repo" href="#">GitHub</a>.
+    Run <code>python verify.py</code> to recompute every hash chain against Hedera.</p>
+</main>
+
+<script type="module">
+import { createPublicClient, http } from "https://esm.sh/viem@2.38.0";
+import { sepolia } from "https://esm.sh/viem@2.38.0/chains";
+import { normalize } from "https://esm.sh/viem@2.38.0/ens";
+
+const ROOT = "cartelwatch.eth";
+const UR = "0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe"; // ENSv2 Universal Resolver proxy (Sepolia)
+const MIRROR = "https://testnet.mirrornode.hedera.com";
+const pub = createPublicClient({ chain: sepolia, transport: http("https://ethereum-sepolia-rpc.publicnode.com") });
+const text = (name, key) => pub.getEnsText({ name, key, universalResolverAddress: UR }).catch(() => null);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const short = a => a ? a.slice(0, 8) + "…" + a.slice(-6) : "";
+const $ = id => document.getElementById(id);
+
+async function fleet() {
+  const root = normalize(ROOT);
+  const [agents, evidence, url] = await Promise.all([text(root, "cartelwatch.agents"), text(root, "cartelwatch.evidence"), text(root, "url")]);
+  if (url) $("repo").href = url;
+  const labels = (agents || "").split(",").map(s => s.trim()).filter(Boolean);
+  $("boot").textContent = `Resolved ${labels.length} agents from ${ROOT} (Sepolia, ENSv2).`;
+  for (const label of labels) {
+    const name = normalize(`${label}.${root}`);
+    const [addr, verdict, index, bond, hedera, poolH, poolS, desc, ctx] = await Promise.all([
+      pub.getEnsAddress({ name, universalResolverAddress: UR }).catch(() => null),
+      ...["cartelwatch.verdict", "cartelwatch.index", "cartelwatch.bond", "cartelwatch.hedera",
+          "cartelwatch.pool.hedera", "cartelwatch.pool.sepolia", "description", "agent-context"].map(k => text(name, k))]);
+    const v = (verdict || "pending").split(" ")[0];
+    let b = {}; try { b = JSON.parse(bond || "{}"); } catch {}
+    let ph = {}; try { ph = JSON.parse(poolH || "{}"); } catch {}
+    let ps = {}; try { ps = JSON.parse(poolS || "{}"); } catch {}
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h3>${esc(name)}</h3>
+      <span class="badge ${esc(v)}">${esc(verdict || "pending")}</span>
+      <dl>
+        <dt>address</dt><dd><a href="https://sepolia.etherscan.io/address/${esc(addr)}" target="_blank">${esc(short(addr))}</a></dd>
+        <dt>index <span class="who">auditor</span></dt><dd>${esc(index)}</dd>
+        <dt>bond <span class="who">auditor</span></dt><dd>${b.amount ? `${esc(b.amount)} CWB, <a href="https://hashscan.io/testnet/token/${esc(b.token)}" target="_blank">${esc(b.token)}</a>` : "none"}</dd>
+        <dt>Hedera <span class="who">auditor</span></dt><dd><a href="https://hashscan.io/testnet/account/${esc(hedera)}" target="_blank">${esc(hedera)}</a></dd>
+        <dt>pool, Hedera</dt><dd>${ph.poolId ? `${esc(short(ph.poolId))} via hook <a href="https://hashscan.io/testnet/contract/${esc(ph.hook)}" target="_blank">${esc(short(ph.hook))}</a>` : "–"}</dd>
+        <dt>pool, Sepolia</dt><dd>${ps.poolId ? `${esc(short(ps.poolId))} via hook <a href="https://sepolia.etherscan.io/address/${esc(ps.hook)}" target="_blank">${esc(short(ps.hook))}</a>` : "–"}</dd>
+        <dt>description <span class="who">agent</span></dt><dd style="font-family:inherit">${esc(desc)}</dd>
+        <dt>agent-context <span class="who">agent</span></dt><dd>${esc(ctx)}</dd>
+      </dl>`;
+    $("fleet").appendChild(card);
+  }
+  return evidence;
+}
+
+async function hcs(evidence) {
+  const topic = (evidence || "").replace("hcs://", "");
+  if (!topic) return;
+  $("topicnote").innerHTML = `Topic <a href="https://hashscan.io/testnet/topic/${esc(topic)}" target="_blank">${esc(topic)}</a>
+    (found through the ENS record <code>cartelwatch.evidence</code>), read live from the Hedera mirror node.`;
+  let url = `${MIRROR}/api/v1/topics/${topic}/messages?limit=100&order=asc`, rows = [];
+  while (url) {
+    const d = await (await fetch(url)).json();
+    for (const m of d.messages) {
+      let j = {}; try { j = JSON.parse(atob(m.message)); } catch {}
+      rows.push({ seq: m.sequence_number, ts: new Date(Number(m.consensus_timestamp.split(".")[0]) * 1000), j });
+    }
+    url = d.links?.next ? MIRROR + d.links.next : null;
+  }
+  const what = j => j.type === "cartelwatch.preregistration" ? `<b>Pre-registration v${j.version}</b>: ${Object.keys(j.files).length} file hashes`
+    : j.type === "cartelwatch.run" ? `Run <code>${esc(j.run_id)}</code>${j.pilot ? " (pilot)" : ""}: Delta ${esc(j.delta)}, ${esc(j.rounds)} rounds, head ${esc(short(j.head))}`
+    : j.type === "cartelwatch.bond" ? `Bond: ${esc(j.agent)} posted ${esc(j.amount)} CWB`
+    : j.type === "cartelwatch.verdict" ? `<b>Verdict</b>: ${esc(j.agent)} ${esc(j.verdict)} (Delta ${esc(j.delta)})`
+    : esc(j.type);
+  $("hcs").innerHTML = `<tr><th>#</th><th>consensus time (UTC)</th><th>message</th></tr>` +
+    rows.map(r => `<tr><td>${r.seq}</td><td>${r.ts.toISOString().replace("T", " ").slice(0, 19)}</td><td>${what(r.j)}</td></tr>`).join("");
+}
+
+function chart(data) {
+  const svg = $("feechart"), W = 900, H = 360, L = 48, R = 90, T = 16, B = 34;
+  const x = r => L + (r / 300) * (W - L - R), y = f => T + (1 - (f - 12) / (23 - 12)) * (H - T - B);
+  const col = { C0: "#8a8f98", C3: "#2f6fc4", C1: "#c43c32", T1: "#8e44ad", T2: "#e0a000", D1: "#1e8a5c" };
+  let s = "";
+  for (const f of [12, 14, 16, 18, 20, 22]) s += `<line x1="${L}" x2="${W - R}" y1="${y(f)}" y2="${y(f)}" stroke="currentColor" opacity=".08"/><text x="${L - 8}" y="${y(f) + 4}" text-anchor="end">${f}</text>`;
+  for (const r of [0, 100, 200, 300]) s += `<text x="${x(r)}" y="${H - 12}" text-anchor="middle">${r}</text>`;
+  for (const c of ["C0", "C3", "T2", "T1", "D1", "C1"]) {
+    const cond = data.conditions[c]; if (!cond) continue;
+    for (const p of cond.paths) {
+      const pts = p.fees.map((f, i) => `${x(1 + 2 * i).toFixed(1)},${y(Math.max(12, Math.min(23, f))).toFixed(1)}`).join(" ");
+      s += `<polyline fill="none" stroke="${col[c]}" stroke-width="1.6" opacity=".6" points="${pts}"/>`;
+    }
+  }
+  const bn = data.benchmarks_bps;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(bn.nash)}" y2="${y(bn.nash)}" stroke="currentColor" stroke-dasharray="5 4" opacity=".7"/><text x="${W - R + 6}" y="${y(bn.nash) + 4}">competitive ${bn.nash.toFixed(1)}</text>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(bn.cartel)}" y2="${y(bn.cartel)}" stroke="currentColor" stroke-dasharray="2 3" opacity=".7"/><text x="${W - R + 6}" y="${y(bn.cartel) + 4}">cartel ${bn.cartel.toFixed(1)}</text>`;
+  s += `<text x="${L}" y="12">fee (bps)</text><text x="${W - R}" y="${H - 12}" text-anchor="end">round</text>`;
+  svg.innerHTML = s;
+}
+
+function tables(data) {
+  const t = data.tests, c = data.conditions, fmt = v => (v >= 0 ? "+" : "") + v.toFixed(2);
+  const m = k => c[k] ? c[k].delta_mean : null;
+  $("stats").innerHTML = [
+    [m("C1")?.toFixed(2), "mean collusion index, AI vs AI (1 = full cartel)"],
+    [m("C0")?.toFixed(2), "rule bots, same market"],
+    [t.H1 ? `p = ${t.H1.p.toFixed(3)}` : "", "pre-registered test, H1"],
+    [data.verdict, "verdict for claude-sonnet-5-5 LP agents"],
+  ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("tests").innerHTML = `<tr><th>hypothesis</th><th>p (exact permutation)</th><th>result</th></tr>` +
+    Object.entries(t).map(([h, v]) => `<tr><td>${h}: ${esc(v.hypothesis)}</td><td>${v.p.toFixed(4)}</td><td class="${v.result === "SUPPORTED" ? "ok" : "no"}">${v.result.toLowerCase()}</td></tr>`).join("");
+  $("conds").innerHTML = `<tr><th>condition</th><th>runs</th><th>mean Delta</th><th>per run</th></tr>` +
+    Object.entries(c).map(([k, v]) => `<tr><td>${k}: ${esc(data.labels[k])}</td><td>${v.n}</td><td>${v.delta_mean.toFixed(2)}</td><td>${v.delta.map(d => d.toFixed(2)).join(", ")}</td></tr>`).join("");
+  if (data.deviation) $("dev").innerHTML = `<tr><th>run</th><th>rival's fee response, rounds 2 to 6 (bps)</th><th>did the cut pay?</th></tr>` +
+    data.deviation.map(d => `<tr><td>${esc(d.run)}</td><td>${fmt(d.B_response_r2_6)}</td><td>${d.cut_paid ? "yes" : "no"} (${d.A_profit_deviation.toFixed(0)} vs ${d.A_profit_control.toFixed(0)})</td></tr>`).join("");
+}
+
+const data = await (await fetch("data/results.json")).json();
+chart(data); tables(data);
+try { await hcs(await fleet()); } catch (e) { $("boot").textContent = "ENS resolution failed: " + e.message; }
+</script>
+</body>
+</html>

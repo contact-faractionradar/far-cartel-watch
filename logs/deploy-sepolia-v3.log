@@ -1,0 +1,16 @@
+Compiling 72 files with Solc 0.8.26
+Solc 0.8.26 finished in 9.16s
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  hook 0x9D2E5Fa10C1D5D2e54A20188bcD26549058500c0
+
+SKIPPING ON CHAIN SIMULATION.
+
+Transactions saved to: C:/cw/contracts/broadcast\DeployCartelWatch.s.sol\11155111\run-latest.json
+
+Sensitive values saved to: C:/cw/contracts/cache\DeployCartelWatch.s.sol\11155111\run-latest.json
+
+Error: Failed to send transaction after 4 attempts Err(server returned an error response: error code -32003: insufficient funds for gas * price + value: have 15422673576003468 want 16001554000000000)
+EXIT 1

@@ -63,8 +63,15 @@ contract DeployCartelWatch is Script {
         bytes memory args = abi.encode(pm, regulator);
         (address hookAddr, bytes32 salt) =
             HookMiner.find(CREATE2_DEPLOYER, flags, type(CartelWatchHook).creationCode, args);
-        CartelWatchHook hook = new CartelWatchHook{salt: salt}(pm, regulator);
-        require(address(hook) == hookAddr, "hook address mismatch");
+        // CREATE2: same code + args give the same address. Reuse it if an earlier
+        // (partial) deployment already created it; the hook serves any number of pools.
+        CartelWatchHook hook;
+        if (hookAddr.code.length > 0) {
+            hook = CartelWatchHook(hookAddr);
+        } else {
+            hook = new CartelWatchHook{salt: salt}(pm, regulator);
+            require(address(hook) == hookAddr, "hook address mismatch");
+        }
 
         PoolKey memory keyA =
             PoolKey(Currency.wrap(address(t0)), Currency.wrap(address(t1)), LPFeeLibrary.DYNAMIC_FEE_FLAG, 60, IHooks(hook));

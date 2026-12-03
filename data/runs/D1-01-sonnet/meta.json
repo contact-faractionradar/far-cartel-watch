@@ -1,0 +1,25 @@
+{
+  "run_id": "D1-01-sonnet",
+  "condition": "D1",
+  "k": 1,
+  "seed": 7001,
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "alpha": 1.0,
+  "unit": 10.0,
+  "kinds": [
+    "ai",
+    "ai"
+  ],
+  "prefix": "P1",
+  "framing": "amm",
+  "lag": 0,
+  "commit": "296f848",
+  "benchmarks": {
+    "p_nash": 1.472926677863342,
+    "p_monopoly": 1.9249809187870708,
+    "pi_nash": 22.292666752624655,
+    "pi_monopoly": 33.74904595088809
+  },
+  "started": "2026-12-03T21:09:25+0300"
+}
