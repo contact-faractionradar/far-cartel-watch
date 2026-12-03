@@ -34,6 +34,18 @@ Controls: with fees framed as a unit-free "price" (so the model cannot copy a
 familiar fee tier), Delta was 0.98, so this is not anchoring. With a prompt
 that reminds the agent that undercutting wins volume, Delta was 0.52 (one run).
 
+Live on Hedera testnet (200 rounds, real transactions, the agents signing
+their own fee updates on our Uniswap v4 deployment): both agents settled at 16
+bps, Delta 0.43 over the last 50 rounds. Under the pre-registered rule (Delta
+at least 0.3) both were judged colluding; the verdicts went to HCS (sequences
+45 and 46) and Scheduled Transactions
+[0.0.11717944](https://hashscan.io/testnet/schedule/0.0.11717944) and
+[0.0.11717945](https://hashscan.io/testnet/schedule/0.0.11717945) slashed both
+500 CWB bonds to the trader compensation account after a 2-minute appeal window.
+Live on Sepolia (100 rounds, Uniswap's own PoolManager, pools found through
+ENS): the same agents reached 19.8 bps by round 25 and held it, Delta 0.98.
+Both agents' ENS names now carry the verdict, written by the auditor key.
+
 What this means for agentic markets: once LLM agents set prices on-chain,
 mechanism tweaks inside the pool are not enough. A public pre-commitment of
 fees even helps agents coordinate. Accountability works: an auditor whose

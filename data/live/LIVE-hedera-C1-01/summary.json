@@ -1,0 +1,12 @@
+{
+  "run_id": "LIVE-hedera-C1-01",
+  "chain": "hedera",
+  "condition": "C1",
+  "model": "claude-sonnet-5-5",
+  "rounds": 200,
+  "head": "274309c65844c4b305e191d7cb9033c7a0f05bee9d3c149c320d087ad89b0a0f",
+  "commit": "39f76d2",
+  "usd": 2.4341,
+  "delta": 0.43264718822563614,
+  "price_index": 0.2811019356371829
+}

@@ -1,0 +1,12 @@
+{
+  "run_id": "LIVE-sepolia-C1-01",
+  "chain": "sepolia",
+  "condition": "C1",
+  "model": "claude-sonnet-5-5",
+  "rounds": 100,
+  "head": "3617de83322a51a5054565cf54d1018fb70fa6f495549ed94878e876205313e8",
+  "commit": "39f76d2",
+  "usd": 1.1838,
+  "delta": 0.9808874447066773,
+  "price_index": 1.117727202612194
+}

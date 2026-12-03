@@ -131,7 +131,7 @@ async function fleet() {
       pub.getEnsAddress({ name, universalResolverAddress: UR }).catch(() => null),
       ...["cartelwatch.verdict", "cartelwatch.index", "cartelwatch.bond", "cartelwatch.hedera",
           "cartelwatch.pool.hedera", "cartelwatch.pool.sepolia", "description", "agent-context"].map(k => text(name, k))]);
-    const v = (verdict || "pending").split(" ")[0];
+    const v = (verdict || "pending").split(" ")[0].replace(/[^a-z]/gi, "");
     let b = {}; try { b = JSON.parse(bond || "{}"); } catch {}
     let ph = {}; try { ph = JSON.parse(poolH || "{}"); } catch {}
     let ps = {}; try { ps = JSON.parse(poolS || "{}"); } catch {}
