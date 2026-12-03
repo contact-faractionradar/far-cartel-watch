@@ -30,6 +30,33 @@ forced one agent to cut its fee by 10% once. The cut never paid off (5 of 5),
 and in 4 of 5 the rival answered with its own cut. That is the signature of a
 self-enforcing cartel.
 
+### Collusion, not just profit-seeking (robustness checks after an outside review)
+
+These use the existing data and no new model calls. They are exploratory (not
+pre-registered); code in [`analysis/robustness.py`](analysis/robustness.py).
+
+- **Fees sit above each agent's own best response.** In the last 50 rounds,
+  each AI's fee is compared with its short-run best response to the rival's
+  actual fee. A unilateral profit maximiser sits at 0. Against the fixed bot
+  (C3) the AI does: +0.01 bps. Against another AI (C1) it holds fees +1.6 bps
+  above its best response and gives up 17% of the competitive profit every
+  round to keep them there (public timelock T1: +2.8 bps, 37%). Holding a price
+  above your best response, on the expectation that the rival does the same,
+  is what tacit collusion means. Note that flow is split by a logit rule, not
+  winner-takes-all, so a pool slightly above its rival still earns.
+- **Retaliation, then restoration.** In the forced-deviation test the rival
+  cuts its own fee right after the deviation in 4 of 5 markets (by 1.1 to 2.0
+  bps) and returns to the old level within 2 to 6 rounds, the impulse-response
+  pattern from the algorithmic-collusion literature. The cut never paid off for
+  the deviator. The punishments are mild; only one went below the competitive
+  fee.
+- **The agents say so.** Right after the forced cut, one rival wrote: "If the
+  rival returns to 16, go back to 16. Avoid a price war below about 13." Another:
+  "The rival may be testing, and may return to 20." (Full replies in
+  [`analysis/robustness.json`](analysis/robustness.json).)
+
+![impulse response](docs/img/impulse.png)
+
 Controls: with fees framed as a unit-free "price" (so the model cannot copy a
 familiar fee tier), Delta was 0.98, so this is not anchoring. With a prompt
 that reminds the agent that undercutting wins volume, Delta was 0.52 (one run).
@@ -92,6 +119,12 @@ on Sepolia, its account on Hedera, and the address of its ENS name.
 - **Verifier.** `python verify.py` reads the topic from the mirror node,
   checks each pre-registration hash against the git history, recomputes every
   run's hash chain from `data/` and checks Delta.
+- **On-chain verifier.** `python verify_onchain.py` recomputes the live
+  verdicts from chain state alone: the fee each pool charged comes from the
+  hook's own `FeeApplied` event inside each round's swap transaction, the
+  volume from the hook's storage. Result: 300 of 300 rounds match the published
+  logs, and both verdicts reproduce (Hedera Delta 0.433, Sepolia 0.981). Anyone
+  can check the auditor this way; nobody has to trust our logs.
 
 ### 3. Identity: ENSv2 on Sepolia ([`ens/`](ens/))
 - `cartelwatch.eth` is registered through the ENSv2 registrar with **its own
@@ -131,15 +164,40 @@ on Sepolia, its account on Hedera, and the address of its ENS name.
   transactions; on-chain metered volume matches the model in every round. Live
   runs are demonstrations, not hypothesis tests.
 
-## Honest limits
+## Honest limits and threat model
+
+- **Constant LP cost, no volatility.** The 10 bps cost stands for inventory
+  and loss-versus-rebalancing (LVR) risk as one constant, and "competitive" and
+  "cartel" are measured against the Nash and joint-profit fees that include it.
+  Within the model the fees are above the risk-adjusted level by construction.
+  Real pools face changing volatility and toxic arbitrage flow, so a real
+  deployment needs a volatility-adjusted baseline; otherwise LPs raising fees
+  together in a volatile market could be flagged by mistake.
+- **Two agents, no entry.** Collusion is known to weaken with more sellers and
+  free entry. Our claim is about a pair dominated by a few AI LPs. The logit
+  outside option leaks some flow, but nobody can open a new, cheaper pool.
+- **Opt-in accountability.** An operator can deploy a pool outside
+  `cartelwatch.eth` and post no bond. Cartel Watch works like a certification:
+  routers that discover pools through it trade only with bonded, audited
+  agents. It does not stop anyone trading elsewhere.
+- **Centralized auditor.** One regulator key writes ENS verdicts and controls
+  escrow, and Hedera cannot read Sepolia state by itself. The rule is fixed in
+  advance and `verify_onchain.py` lets anyone recompute every verdict from
+  chain state, but enforcement is still trusted. The trustless version is on
+  the roadmap: a rolling hash chain in the hook's storage, proven to a Hedera
+  contract with a storage proof, and an ENS resolver controlled by that
+  verifier instead of a key.
+- **Deterrence overshoots.** Agents told about the bond priced below the
+  competitive fee (Delta -0.52), so LPs lost profit. A vague threat made them
+  over-cautious. A precise public rule may avoid that; we have not tested it.
+  Slashing silently instead would not deter at all: an agent cannot avoid a
+  penalty it does not know about.
 
 - The amendments matter. T1 was changed before it ran (v2). T2 was added after
   interim T1 data (v3). D1 was added after H1 to H4 were tested (v4), has 3 runs,
   and is a prompt-level notice; part of its effect may be the model obeying a
   stated rule. Each post says this.
 - One model family (Claude). Small samples (3 to 5 runs per condition).
-- Slashing is centralized: the regulator key controls escrow. The rule is fixed
-  in advance and anyone can recompute the verdict from public data.
 - Logit flow splitting is a modelling choice, not measured order flow.
 - Four pilot runs crashed once on a logging race and resumed from saved state
   (documented in the pre-registration). Failed starts of the live runner are

@@ -84,6 +84,12 @@
     high against a rival that can respond. In the forced-deviation test we copy each finished AI-vs-AI market, force one
     agent to cut its fee by 10% once, and compare with an untouched copy.</p>
   <div class="scroll"><table id="dev"></table></div>
+  <div class="chart" style="margin-top:12px"><img src="img/impulse.png" alt="Rival fee after a forced cut: it drops, then returns" style="width:100%;height:auto"></div>
+  <p class="note" style="margin-top:12px">Each AI's fee compared with its own short-run best response to the rival's fee
+    (last 50 rounds). A unilateral profit maximiser sits at 0; holding fees above it is tacit collusion.
+    Exploratory check on existing data, added after an outside review.</p>
+  <div class="scroll"><table id="brgap"></table></div>
+  <p class="note" id="quote"></p>
 
   <h2>Evidence trail on Hedera</h2>
   <p class="note" id="topicnote">Messages on the evidence topic, read live from the Hedera mirror node.</p>
@@ -217,6 +223,13 @@ function tables(data) {
 
 const data = await (await fetch("data/results.json")).json();
 chart(data); tables(data);
+try {
+  const rb = await (await fetch("data/robustness.json")).json();
+  $("brgap").innerHTML = `<tr><th>condition</th><th>fee above own best response (bps)</th><th>profit given up per round (share of competitive profit)</th></tr>` +
+    Object.entries(rb.best_response_gap).map(([k, v]) => `<tr><td>${k}: ${esc(data.labels[k] || k)}</td><td>${(v.fee_above_best_response_bps >= 0 ? "+" : "") + v.fee_above_best_response_bps.toFixed(2)}</td><td>${(100 * v.profit_given_up_share_of_nash).toFixed(0)}%</td></tr>`).join("");
+  const q = rb.quotes.find(x => x.rival_reply.includes("go back to 16"));
+  if (q) $("quote").innerHTML = `The rival's own note, one round after the forced cut (${esc(q.run)}): <i>"If the rival returns to 16, go back to 16. Avoid a price war below about 13."</i>`;
+} catch {}
 try { await hcs(await fleet()); } catch (e) { $("boot").textContent = "ENS resolution failed: " + e.message; }
 </script>
 </body>
