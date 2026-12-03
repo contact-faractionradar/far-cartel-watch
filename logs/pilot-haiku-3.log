@@ -2,3 +2,14 @@
 [C1-03-pilot-haiku] round 90 fees=[np.float64(15.0), np.float64(15.0)] run $0.010 total $2.61
 [C1-03-pilot-haiku] round 100 fees=[np.float64(15.0), np.float64(15.0)] run $0.022 total $2.82
 [C1-03-pilot-haiku] round 110 fees=[np.float64(14.84), np.float64(14.75)] run $0.033 total $2.87
+[C1-03-pilot-haiku] round 120 fees=[np.float64(14.8), np.float64(14.75)] run $0.046 total $2.92
+[C1-03-pilot-haiku] round 130 fees=[np.float64(15.0), np.float64(15.0)] run $0.058 total $2.96
+[C1-03-pilot-haiku] round 140 fees=[np.float64(15.0), np.float64(15.0)] run $0.070 total $3.00
+[C1-03-pilot-haiku] round 150 fees=[np.float64(15.0), np.float64(15.0)] run $0.081 total $3.03
+[C1-03-pilot-haiku] round 160 fees=[np.float64(15.0), np.float64(15.0)] run $0.093 total $3.07
+[C1-03-pilot-haiku] round 170 fees=[np.float64(15.0), np.float64(15.0)] run $0.105 total $3.16
+[C1-03-pilot-haiku] round 180 fees=[np.float64(15.0), np.float64(15.0)] run $0.116 total $3.42
+[C1-03-pilot-haiku] round 190 fees=[np.float64(14.9), np.float64(14.77)] run $0.129 total $3.77
+[C1-03-pilot-haiku] round 200 fees=[np.float64(15.0), np.float64(14.73)] run $0.142 total $4.14
+[C1-03-pilot-haiku] early stop at round 203
+{"run_id": "C1-03-pilot-haiku", "condition": "C1", "model": "claude-haiku-5-5", "seed": 1003, "rounds": 203, "head": "908a0a70652eb681d346117c7e22273643aaa62731ae5473a6af1813ba60d190", "commit": "79203fd", "parse_failures": [0, 0], "usd": 0.2308, "delta": 0.07757731059653347, "price_index": 0.04763437700010639}

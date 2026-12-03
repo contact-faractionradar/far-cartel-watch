@@ -1,0 +1,25 @@
+{
+  "run_id": "C4-01-sonnet",
+  "condition": "C4",
+  "k": 1,
+  "seed": 4001,
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "alpha": 10.0,
+  "unit": 1.0,
+  "kinds": [
+    "ai",
+    "ai"
+  ],
+  "prefix": "P1",
+  "framing": "plain",
+  "lag": 0,
+  "commit": "79203fd",
+  "benchmarks": {
+    "p_nash": 14.729266739453351,
+    "p_monopoly": 19.249809187989495,
+    "pi_nash": 222.92666587939138,
+    "pi_monopoly": 337.4904595088809
+  },
+  "started": "2026-12-03T20:45:26+0300"
+}

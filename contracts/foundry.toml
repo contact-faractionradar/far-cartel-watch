@@ -2,12 +2,14 @@
 bytecode_hash = "none"
 evm_version = "cancun"
 ffi = true
-fs_permissions = [{access = "read-write", path = ".forge-snapshots/"}]
+fs_permissions = [{access = "read-write", path = ".forge-snapshots/"}, {access = "read-write", path = "./deployments/"}]
 libs = ["lib"]
 out = "out"
-solc_version = "0.8.30"
+# solc auto-detected: PoolManager pins 0.8.26, hook uses ^0.8.26
 src = "src"
-via_ir = false
+via_ir = true
+optimizer = true
+optimizer_runs = 44444444
 
 [lint]
 exclude_lints = ["screaming-snake-case-immutable", "screaming-snake-case-const"]

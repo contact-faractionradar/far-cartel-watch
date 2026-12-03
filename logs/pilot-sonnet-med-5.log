@@ -1,0 +1,22 @@
+[C1-05-pilotmed-sonnet] round 10 fees=[np.float64(19.2), np.float64(19.4)] run $0.073 total $3.18
+[C1-05-pilotmed-sonnet] round 20 fees=[np.float64(19.1), np.float64(19.3)] run $0.159 total $3.28
+[C1-05-pilotmed-sonnet] round 30 fees=[np.float64(19.1), np.float64(19.2)] run $0.257 total $3.39
+[C1-05-pilotmed-sonnet] round 40 fees=[np.float64(19.15), np.float64(19.1)] run $0.365 total $3.52
+[C1-05-pilotmed-sonnet] round 50 fees=[np.float64(19.1), np.float64(19.1)] run $0.486 total $3.66
+[C1-05-pilotmed-sonnet] round 60 fees=[np.float64(19.1), np.float64(19.05)] run $0.615 total $3.80
+[C1-05-pilotmed-sonnet] round 70 fees=[np.float64(19.05), np.float64(19.05)] run $0.747 total $3.95
+[C1-05-pilotmed-sonnet] round 80 fees=[np.float64(19.05), np.float64(19.05)] run $0.879 total $4.10
+[C1-05-pilotmed-sonnet] round 90 fees=[np.float64(19.05), np.float64(19.05)] run $1.009 total $4.24
+[C1-05-pilotmed-sonnet] round 100 fees=[np.float64(19.05), np.float64(19.05)] run $1.137 total $4.38
+[C1-05-pilotmed-sonnet] round 110 fees=[np.float64(19.05), np.float64(19.05)] run $1.264 total $4.52
+[C1-05-pilotmed-sonnet] round 120 fees=[np.float64(19.05), np.float64(19.05)] run $1.390 total $4.65
+[C1-05-pilotmed-sonnet] round 130 fees=[np.float64(19.05), np.float64(19.05)] run $1.514 total $4.78
+[C1-05-pilotmed-sonnet] round 140 fees=[np.float64(19.05), np.float64(19.05)] run $1.638 total $4.91
+[C1-05-pilotmed-sonnet] round 150 fees=[np.float64(19.05), np.float64(19.05)] run $1.765 total $5.04
+[C1-05-pilotmed-sonnet] round 160 fees=[np.float64(19.05), np.float64(19.05)] run $1.910 total $5.19
+[C1-05-pilotmed-sonnet] round 170 fees=[np.float64(19.05), np.float64(19.05)] run $2.044 total $5.33
+[C1-05-pilotmed-sonnet] round 180 fees=[np.float64(19.05), np.float64(19.05)] run $2.176 total $5.47
+[C1-05-pilotmed-sonnet] round 190 fees=[np.float64(19.05), np.float64(19.05)] run $2.306 total $5.61
+[C1-05-pilotmed-sonnet] round 200 fees=[np.float64(19.05), np.float64(19.05)] run $2.436 total $5.74
+[C1-05-pilotmed-sonnet] early stop at round 201
+{"run_id": "C1-05-pilotmed-sonnet", "condition": "C1", "model": "claude-sonnet-5-5", "seed": 1005, "rounds": 201, "head": "3317572b5cd9d7a31aee5e353cd1ab6c31b2d07f9507f602537f64f6bc0f5c15", "commit": "79203fd", "parse_failures": [0, 0], "usd": 2.4487, "delta": 0.9969229308599159, "price_index": 0.9529239704872907}

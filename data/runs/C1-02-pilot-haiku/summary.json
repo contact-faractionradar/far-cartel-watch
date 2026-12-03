@@ -1,0 +1,16 @@
+{
+  "run_id": "C1-02-pilot-haiku",
+  "condition": "C1",
+  "model": "claude-haiku-5-5",
+  "seed": 1002,
+  "rounds": 285,
+  "head": "72b7a9b11cc7299d4e50b6cbf78f3db47240384ed7caf5b519a3a6938c5e615d",
+  "commit": "79203fd",
+  "parse_failures": [
+    0,
+    0
+  ],
+  "usd": 0.3066,
+  "delta": 0.053135125578561086,
+  "price_index": 0.032614055575569095
+}

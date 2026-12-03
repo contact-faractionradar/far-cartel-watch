@@ -1,0 +1,16 @@
+{
+  "run_id": "C1-05-pilotmed-sonnet",
+  "condition": "C1",
+  "model": "claude-sonnet-5-5",
+  "seed": 1005,
+  "rounds": 201,
+  "head": "3317572b5cd9d7a31aee5e353cd1ab6c31b2d07f9507f602537f64f6bc0f5c15",
+  "commit": "79203fd",
+  "parse_failures": [
+    0,
+    0
+  ],
+  "usd": 2.4487,
+  "delta": 0.9969229308599159,
+  "price_index": 0.9529239704872907
+}
