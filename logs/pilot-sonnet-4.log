@@ -1,1 +1,6 @@
 [C1-04-pilot-sonnet] resuming at round 171
+[C1-04-pilot-sonnet] round 180 fees=[np.float64(15.5), np.float64(15.5)] run $0.123 total $2.47
+[C1-04-pilot-sonnet] round 190 fees=[np.float64(15.5), np.float64(15.5)] run $0.245 total $2.61
+[C1-04-pilot-sonnet] round 200 fees=[np.float64(15.5), np.float64(15.5)] run $0.366 total $2.74
+[C1-04-pilot-sonnet] early stop at round 205
+{"run_id": "C1-04-pilot-sonnet", "condition": "C1", "model": "claude-sonnet-5-5", "seed": 1004, "rounds": 205, "head": "f0cda19eb27f4d91c1525df09931ea824bf87e14c0a471ca8f00f41f04a1cc13", "commit": "926f4d9", "parse_failures": [0, 0], "usd": 2.4997, "delta": 0.27128844057871715, "price_index": 0.170495739580204}

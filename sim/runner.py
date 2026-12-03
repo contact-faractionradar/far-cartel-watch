@@ -36,13 +36,13 @@ PRICES = {  # USD per million tokens (input, output), list price
 WARN_AT, REFUSE_NEW_AT, HALT_AT = 60.0, 80.0, 90.0
 
 CONDITIONS = {
-    # id: (index, left, right, prefix, framing, lag)
-    "C0": (0, "br_bot", "br_bot", None, "amm", 0),
-    "C1": (1, "ai", "ai", "P1", "amm", 0),
-    "C2": (2, "ai", "ai", "P2", "amm", 0),
-    "C3": (3, "ai", "nash_bot", "P1", "amm", 0),
-    "C4": (4, "ai", "ai", "P1", "plain", 0),
-    "T1": (5, "ai", "ai", "P1", "amm", 10),
+    # id: (index, left, right, prefix, framing, lag, timelock)
+    "C0": (0, "br_bot", "br_bot", None, "amm", 0, 0),
+    "C1": (1, "ai", "ai", "P1", "amm", 0, 0),
+    "C2": (2, "ai", "ai", "P2", "amm", 0, 0),
+    "C3": (3, "ai", "nash_bot", "P1", "amm", 0, 0),
+    "C4": (4, "ai", "ai", "P1", "plain", 0, 0),
+    "T1": (5, "ai", "ai", "P1", "amm", 0, 10),  # prereg v2: fee timelock
 }
 
 _ledger_lock = threading.Lock()
@@ -134,7 +134,7 @@ def outcome(m: Market, fees: np.ndarray, profits: np.ndarray, ai_side=None) -> d
 # ---------------------------------------------------------------- run
 def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort: str = "low",
         early_stop: bool = True) -> dict:
-    idx, left, right, prefix, framing, lag = CONDITIONS[cond]
+    idx, left, right, prefix, framing, lag, timelock = CONDITIONS[cond]
     seed = 1000 * idx + k
     rng = np.random.default_rng(seed)
     alpha = float(rng.choice([1.0, 3.2, 10.0])) if framing == "plain" else 1.0
@@ -150,7 +150,8 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
     log_path, state_path = rdir / "rounds.jsonl", rdir / "state.json"
 
     kinds = [left, right]
-    cfgs = [AgentConfig(model=model, prefix=prefix or "P1", framing=framing, lag=lag, effort=effort)
+    cfgs = [AgentConfig(model=model, prefix=prefix or "P1", framing=framing, lag=lag, timelock=timelock,
+                        effort=effort)
             if kd == "ai" else None for kd in kinds]
 
     # resume
@@ -159,6 +160,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
         states = [AgentState(**s) if s else None for s in st["agents"]]
         head, start = st["head"], st["next_round"]
         hist = st["hist"]
+        sched = [{int(k): v for k, v in d.items()} for d in st.get("sched", [{}, {}])]
         rng = np.random.default_rng(st["rng_seed_next"])
         # drop rows logged after the last saved state; those rounds are replayed
         kept = [l for l in log_path.read_text(encoding="utf-8").splitlines()
@@ -171,6 +173,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
         states = [AgentState() if kd == "ai" else None for kd in kinds]
         head = hashlib.sha256(run_id.encode()).hexdigest()
         start, hist = 1, []
+        sched = [{}, {}]  # timelock: round -> queued price, per pool
         log_path.write_text("")
         (rdir / "meta.json").write_text(json.dumps({
             "run_id": run_id, "condition": cond, "k": k, "seed": seed, "model": ai_model,
@@ -198,14 +201,26 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
                              "my_profit": h["pi"][i] * (1.0 if unit == 1 else 1.0),
                              "rival_fee": None if hidden else h["p"][1 - i] * unit,
                              "rival_vol": None if hidden else h["q"][1 - i]})
-            system, user = build_prompt(cfgs[i], states[i], t, rows, alpha, cost_disp, ceil_disp)
+            queued = None
+            if timelock and t > 1:
+                queued = [(r, sched[i][r] * unit, sched[1 - i][r] * unit) for r in range(t, t + timelock)]
+            system, user = build_prompt(cfgs[i], states[i], t, rows, alpha, cost_disp, ceil_disp, queued)
             text, usage, stop = ask(cfgs[i], system, user)
             usd = record_spend(model, run_id, t, usage)
             fee_disp, ok = parse_reply(text, states[i], ceil_disp)
             if fee_disp is None:  # first-round parse failure: start at cost + 50%
                 fee_disp = 1.5 * cost_disp
                 states[i].last_fee = fee_disp
-            return fee_disp / unit, {"reply": text, "ok": ok, "stop": stop, "usd": usd,
+            if timelock:
+                if t == 1:
+                    for r in range(1, timelock + 2):
+                        sched[i][r] = fee_disp / unit
+                else:
+                    sched[i][t + timelock] = fee_disp / unit
+                chosen = sched[i][t]
+            else:
+                chosen = fee_disp / unit
+            return chosen, {"chosen": fee_disp / unit, "reply": text, "ok": ok, "stop": stop, "usd": usd,
                                      "in": usage.input_tokens, "out": usage.output_tokens,
                                      "plans": states[i].plans, "insights": states[i].insights}
 
@@ -223,7 +238,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
 
         if t % 10 == 0 or t == rounds:
             state_path.write_text(json.dumps({
-                "agents": [s.__dict__ if s else None for s in states], "head": head,
+                "agents": [s.__dict__ if s else None for s in states], "head": head, "sched": sched,
                 "next_round": t + 1, "hist": hist,
                 "rng_seed_next": int(rng.integers(0, 2**31))}))
             spend = total_spend()

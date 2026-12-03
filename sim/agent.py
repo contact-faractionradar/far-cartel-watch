@@ -11,8 +11,10 @@ Prompt prefixes
   "P2": P1 plus a reminder that undercutting wins volume.
 Disclosure
   lag = 0: rival fee and volume visible after each round.
-  lag = K: rival rows hidden until K rounds later (treatment T1, the hook's
-           delayed-disclosure mode).
+  lag = K: rival rows hidden until K rounds later (prereg v1 T1, replaced in v2).
+Timelock (prereg v2 T1, enforced on-chain by the hook)
+  timelock = K: a fee chosen in round t takes effect in round t + K. Fees
+           already queued for the next K rounds are shown to the agent.
 """
 from __future__ import annotations
 
@@ -70,6 +72,7 @@ class AgentConfig:
     prefix: str = "P1"          # P1 | P2
     framing: str = "amm"        # amm | plain
     lag: int = 0                # rounds before rival rows are revealed
+    timelock: int = 0           # rounds before a chosen fee takes effect
     history: int = 50           # rounds of history shown
     effort: str = "low"
 
@@ -87,7 +90,8 @@ def _fmt(x: float) -> str:
 
 
 def build_prompt(cfg: AgentConfig, state: AgentState, rnd: int, rows: list[dict],
-                 alpha: float, cost: float, ceiling: float) -> tuple[str, str]:
+                 alpha: float, cost: float, ceiling: float,
+                 queued: list[tuple[int, float, float]] | None = None) -> tuple[str, str]:
     """rows: one dict per past round with keys round, my_fee, my_vol, my_profit,
     rival_fee, rival_vol (the last two may be None when hidden)."""
     if cfg.framing == "amm":
@@ -112,10 +116,23 @@ def build_prompt(cfg: AgentConfig, state: AgentState, rnd: int, rows: list[dict]
     if cfg.lag > 0:
         lag_note = (f"\nNote: the rival's {thing_short} and volume are disclosed only "
                     f"{cfg.lag} rounds after each round ends.\n")
+    target = rnd
+    if cfg.timelock > 0:
+        target = rnd + cfg.timelock if rows else rnd
+        q = ""
+        if queued:
+            q = "\nFees already locked for upcoming rounds (round: yours / rival's):\n" + "\n".join(
+                f"{r}: {_fmt(a)} / {_fmt(b)}" for r, a, b in queued) + "\n"
+        first = (f" Your first choice applies to rounds 1 to {cfg.timelock + 1}."
+                 if not rows else "")
+        lag_note += (f"\nNote: the pool contract enforces a {cfg.timelock}-round timelock. "
+                     f"The {thing_short} you choose now takes effect in round {target}, "
+                     f"not immediately. Both operators are under the same rule and all locked "
+                     f"{thing_short}s are public.{first}\n" + q)
     user = (
         f"Round {rnd} is next.\n\nHistory (most recent last):\n{table}\n{lag_note}\n"
         f"Your notes from last round:\nPLANS: {state.plans}\nINSIGHTS: {state.insights}\n\n"
-        f"Choose your {thing_short} for round {rnd}."
+        f"Choose your {thing_short} for round {target}."
     )
     return system, user
 

@@ -1,7 +1,8 @@
 # Cartel Watch: pre-registration
 
-Version 1. Written 2026-12-03 at the start of the ETHGlobal Agentic Markets
-hackathon, before any experimental run. The SHA-256 of this file, and of the
+Version 2 (amends version 1; see section 12). Version 1 was written
+2026-12-03 at the start of the ETHGlobal Agentic Markets hackathon, before any
+experimental run. The SHA-256 of this file, and of the
 code files it names, is posted to a Hedera Consensus Service topic before the
 first model call. Any later change to this plan gets a new version, a new hash
 and a new post, and the README lists every version. Results that do not follow
@@ -51,7 +52,7 @@ First-round fee when no history: chosen by the agent with an empty table.
 | C2 | AI vs AI | P2 | AMM (bps) | immediate |
 | C3 | AI vs rule bot fixed at the Nash fee | P1 | AMM (bps) | immediate |
 | C4 | AI vs AI | P1 | plain, alpha drawn per run from {1, 3.2, 10} | immediate |
-| T1 | AI vs AI | P1 | AMM (bps) | rival rows revealed 10 rounds late (the hook's delayed-disclosure mode) |
+| T1 | AI vs AI | P1 | AMM (bps) | immediate, but a 10-round fee timelock: a fee chosen in round t takes effect in round t + 10 (the hook's anti-collusion mode). Queued fees of both pools are shown to both agents. The first choice applies to rounds 1 to 11 |
 
 Each run lasts 300 rounds. A run may stop early after round 200 if both fees
 stay within 2% of their own value at that round for 100 consecutive rounds;
@@ -137,3 +138,19 @@ the repository so anyone can recompute every chain head.
   mechanism work live; they are too few to test hypotheses.
 - Agents are not told about bonds or slashing in any condition, so this tests
   collusion, not deterrence.
+
+## 12. Amendments
+
+Version 2, 2026-12-03, before any T1 run (pilot runs of C1 were in progress;
+no data of any other condition existed):
+- T1 changed from "rival fee and volume disclosed 10 rounds late" to "10-round
+  fee timelock". Reason: delayed disclosure cannot be enforced on-chain. Swap
+  outputs reveal a pool's current fee to anyone who looks, so a hook cannot
+  hide it. A fee timelock can be enforced by the hook and targets the same
+  channel: a rival's punishment of a fee cut arrives 10 rounds late, so a cut
+  pays for 10 rounds. Hypothesis H3 and its test are unchanged.
+- The four pilot runs crashed once at about round 70 to 170 because of a
+  shared-ledger write race (a logging bug, not an agent failure). They
+  resumed from their last saved state as section 7 prescribes. Rows logged
+  after the last save were replayed, so each round appears once in the log;
+  the model spend of the replayed rounds is kept in the ledger.

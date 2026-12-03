@@ -1,0 +1,16 @@
+{
+  "run_id": "T1-99-tltest-haiku",
+  "condition": "T1",
+  "model": "claude-haiku-5-5",
+  "seed": 5099,
+  "rounds": 14,
+  "head": "d6be59399ffdb05ad40b5c7b9d1cf5ef8c364d7c133942094930be56e563b95a",
+  "commit": "926f4d9",
+  "parse_failures": [
+    0,
+    0
+  ],
+  "usd": 0.0128,
+  "delta": -0.08886522515461857,
+  "price_index": -0.03412572312521524
+}
