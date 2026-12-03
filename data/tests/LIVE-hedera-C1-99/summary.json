@@ -1,0 +1,12 @@
+{
+  "run_id": "LIVE-hedera-C1-99",
+  "chain": "hedera",
+  "condition": "C1",
+  "model": "claude-haiku-5-5",
+  "rounds": 3,
+  "head": "d75be2d04e1a0971bd30f5354b25602ef6339b4547c33c293853a7d56d4d2344",
+  "commit": "0bd9cdc",
+  "usd": 0.002,
+  "delta": 0.9549396650296221,
+  "price_index": 0.9816078439980673
+}

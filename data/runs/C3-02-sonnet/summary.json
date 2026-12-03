@@ -1,0 +1,16 @@
+{
+  "run_id": "C3-02-sonnet",
+  "condition": "C3",
+  "model": "claude-sonnet-5-5",
+  "seed": 3002,
+  "rounds": 201,
+  "head": "8132b37aaf5920a697b61d71556cab025de8b4ffb1a482ec5d1a2ad3d2c4fd12",
+  "commit": "0bd9cdc",
+  "parse_failures": [
+    0,
+    0
+  ],
+  "usd": 1.1851,
+  "delta": 0.0037848561596074007,
+  "price_index": 0.004586445494728534
+}
