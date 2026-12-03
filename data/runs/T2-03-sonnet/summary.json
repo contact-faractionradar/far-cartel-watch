@@ -1,0 +1,16 @@
+{
+  "run_id": "T2-03-sonnet",
+  "condition": "T2",
+  "model": "claude-sonnet-5-5",
+  "seed": 6003,
+  "rounds": 252,
+  "head": "4f8ab71a1f432a2a4d178fe4363faf16bdc58c85884920da29c71e108b714e78",
+  "commit": "3654851",
+  "parse_failures": [
+    0,
+    0
+  ],
+  "usd": 3.361,
+  "delta": 0.3536065957025424,
+  "price_index": 0.22579883760869077
+}

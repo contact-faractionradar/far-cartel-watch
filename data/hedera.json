@@ -26,6 +26,19 @@
       "created": "2026-12-03T17:21:52.116Z",
       "sequence": "2",
       "txId": "0.0.11597756@1796318509.035105427"
+    },
+    {
+      "type": "cartelwatch.preregistration",
+      "version": 3,
+      "files": {
+        "PREREGISTRATION.md": "5278d69d55921c6e00c91651e3e9e381323d71fe72a4cb279229de6d61d6e4f8",
+        "sim/market.py": "beaf0fbac13b97322f93d546f64fb1bc87aa34987b6e282dcf58a006819b65ad",
+        "sim/agent.py": "7a4a4895aed6d529500199951c3ee870b7472661fa6cffb0030d86bcdb965fc2",
+        "sim/runner.py": "8e048cf1989bf5a6b64e71e4f903107fe6971042676fa160deded60eb26e8b7c"
+      },
+      "created": "2026-12-03T17:52:30.873Z",
+      "sequence": "18",
+      "txId": "0.0.11597756@1796320347.643826149"
     }
   ],
   "agents": {
@@ -115,6 +128,38 @@
       "sequence": "17",
       "txId": "0.0.11597756@1796320215.439015114",
       "head": "3317572b5cd9d7a31aee5e353cd1ab6c31b2d07f9507f602537f64f6bc0f5c15"
+    }
+  },
+  "bond": {
+    "escrow": {
+      "accountId": "0.0.11716931",
+      "evm": "0xf59ba7f3506d97245e5f9efacdead44b3d65b7d2",
+      "createTx": "0.0.11597756@1796321031.498386480"
+    },
+    "traders": {
+      "accountId": "0.0.11716933",
+      "evm": "0x2f0ef86077fec2752a0bbeb41d940ac7b17e6c05",
+      "createTx": "0.0.11597756@1796321028.369270851"
+    },
+    "token": {
+      "tokenId": "0.0.11716934",
+      "createTx": "0.0.11597756@1796321030.188135378"
+    },
+    "agents": {
+      "lp-a": {
+        "accountId": "0.0.11716755",
+        "fundTx": "0.0.11597756@1796321031.209588088",
+        "bondTx": "0.0.11716755@1796321033.303653518",
+        "bond": 500,
+        "seq": "19"
+      },
+      "lp-b": {
+        "accountId": "0.0.11716758",
+        "fundTx": "0.0.11597756@1796321033.222804569",
+        "bondTx": "0.0.11716758@1796321038.218835926",
+        "bond": 500,
+        "seq": "20"
+      }
     }
   }
 }

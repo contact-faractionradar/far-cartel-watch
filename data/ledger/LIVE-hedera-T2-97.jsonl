@@ -1,0 +1,10 @@
+{"t": 1796320784.0712507, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 1, "in": 637, "cached": 0, "out": 338, "usd": 0.0002327}
+{"t": 1796320784.2794645, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 1, "in": 637, "cached": 0, "out": 361, "usd": 0.00024419999999999997}
+{"t": 1796320819.970547, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 2, "in": 858, "cached": 0, "out": 572, "usd": 0.00037180000000000004}
+{"t": 1796320821.294173, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 2, "in": 879, "cached": 0, "out": 736, "usd": 0.00045589999999999997}
+{"t": 1796320849.4633248, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 3, "in": 904, "cached": 0, "out": 690, "usd": 0.00043539999999999996}
+{"t": 1796320849.885278, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 3, "in": 943, "cached": 0, "out": 744, "usd": 0.0004663}
+{"t": 1796320886.9353082, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 4, "in": 958, "cached": 0, "out": 570, "usd": 0.0003808}
+{"t": 1796320887.6636825, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 4, "in": 954, "cached": 0, "out": 776, "usd": 0.0004834}
+{"t": 1796320926.7457507, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 5, "in": 976, "cached": 0, "out": 628, "usd": 0.00041160000000000003}
+{"t": 1796320926.9394903, "model": "claude-haiku-5-5", "run": "LIVE-hedera-T2-97", "round": 5, "in": 991, "cached": 0, "out": 703, "usd": 0.0004506}

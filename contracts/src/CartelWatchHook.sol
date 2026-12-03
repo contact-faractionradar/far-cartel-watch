@@ -43,17 +43,29 @@ contract CartelWatchHook is BaseHook {
     mapping(PoolId => mapping(uint64 => uint256)) public volume;
     mapping(PoolId => mapping(uint64 => uint256)) public swaps;
 
+    /// Sealed mode (T2): fees are committed as hashes and revealed only in the
+    /// round they take effect, so a rival cannot see a queued fee cut coming.
+    bool public sealedMode;
+    mapping(PoolId => mapping(uint64 => bytes32)) public commitments;
+
     event PoolRegistered(PoolId indexed id, address indexed agent, uint24 initialFee);
     event FeeQueued(PoolId indexed id, address indexed agent, uint24 fee, uint64 chosenIn, uint64 effectiveRound);
     event FeeApplied(PoolId indexed id, uint24 fee, uint64 round);
     event RoundAdvanced(uint64 round);
     event TimelockSet(uint16 timelock);
+    event SealedModeSet(bool sealedMode);
+    event FeeCommitted(PoolId indexed id, address indexed agent, bytes32 commitment, uint64 chosenIn, uint64 effectiveRound);
+    event FeeRevealed(PoolId indexed id, address indexed agent, uint24 fee, uint64 round);
 
     error NotRegulator();
     error NotAgent();
     error NotRegistered();
     error NotDynamicFeePool();
     error FeeTooHigh();
+    error SealedModeOn();
+    error SealedModeOff();
+    error WrongRound();
+    error BadReveal();
 
     uint24 public constant MAX_AGENT_FEE = 5000; // 50 bps ceiling, as in the experiment
 
@@ -102,6 +114,11 @@ contract CartelWatchHook is BaseHook {
         emit TimelockSet(rounds);
     }
 
+    function setSealedMode(bool on) external onlyRegulator {
+        sealedMode = on;
+        emit SealedModeSet(on);
+    }
+
     function advanceRound() external onlyRegulator {
         round += 1;
         emit RoundAdvanced(round);
@@ -120,9 +137,37 @@ contract CartelWatchHook is BaseHook {
         if (!p.registered) revert NotRegistered();
         if (msg.sender != p.agent) revert NotAgent();
         if (fee > MAX_AGENT_FEE) revert FeeTooHigh();
+        if (sealedMode) revert SealedModeOn();
         uint64 eff = round + timelock;
         scheduled[id][eff] = fee + 1;
         emit FeeQueued(id, msg.sender, fee, round, eff);
+    }
+
+    /// @notice Commitment = keccak256(abi.encode(fee, salt, agent, poolId, effectiveRound)).
+    function commitFee(PoolKey calldata key, bytes32 commitment) external {
+        PoolId id = key.toId();
+        PoolInfo storage p = pools[id];
+        if (!p.registered) revert NotRegistered();
+        if (msg.sender != p.agent) revert NotAgent();
+        if (!sealedMode) revert SealedModeOff();
+        uint64 eff = round + timelock;
+        commitments[id][eff] = commitment;
+        emit FeeCommitted(id, msg.sender, commitment, round, eff);
+    }
+
+    /// @notice Reveal a committed fee in the round it takes effect. An
+    ///         unrevealed commitment leaves the previous fee in force.
+    function revealFee(PoolKey calldata key, uint24 fee, bytes32 salt) external {
+        PoolId id = key.toId();
+        PoolInfo storage p = pools[id];
+        if (msg.sender != p.agent) revert NotAgent();
+        bytes32 c = commitments[id][round];
+        if (c == bytes32(0)) revert WrongRound();
+        if (keccak256(abi.encode(fee, salt, msg.sender, id, round)) != c) revert BadReveal();
+        if (fee > MAX_AGENT_FEE) revert FeeTooHigh();
+        scheduled[id][round] = fee + 1;
+        delete commitments[id][round];
+        emit FeeRevealed(id, msg.sender, fee, round);
     }
 
     // ------------------------------------------------------------ views

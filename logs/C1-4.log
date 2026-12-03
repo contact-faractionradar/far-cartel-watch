@@ -13,3 +13,16 @@
 [C1-04-sonnet] round 130 fees=[np.float64(16.9), np.float64(17.2)] run $1.555 total $26.13
 [C1-04-sonnet] round 140 fees=[np.float64(16.9), np.float64(17.2)] run $1.692 total $28.16
 [C1-04-sonnet] round 150 fees=[np.float64(17.5), np.float64(17.2)] run $1.821 total $29.84
+[C1-04-sonnet] round 160 fees=[np.float64(16.9), np.float64(17.0)] run $1.950 total $31.70
+[C1-04-sonnet] round 170 fees=[np.float64(16.9), np.float64(16.7)] run $2.085 total $33.47
+[C1-04-sonnet] round 180 fees=[np.float64(16.9), np.float64(16.7)] run $2.215 total $35.01
+[C1-04-sonnet] round 190 fees=[np.float64(16.9), np.float64(16.6)] run $2.346 total $36.22
+[C1-04-sonnet] round 200 fees=[np.float64(16.9), np.float64(16.6)] run $2.479 total $36.98
+[C1-04-sonnet] round 210 fees=[np.float64(16.7), np.float64(16.6)] run $2.615 total $37.86
+[C1-04-sonnet] round 220 fees=[np.float64(16.6), np.float64(16.9)] run $2.745 total $38.62
+[C1-04-sonnet] round 230 fees=[np.float64(16.6), np.float64(16.7)] run $2.873 total $39.38
+[C1-04-sonnet] round 240 fees=[np.float64(16.6), np.float64(16.6)] run $3.006 total $40.32
+[C1-04-sonnet] round 250 fees=[np.float64(16.6), np.float64(16.6)] run $3.136 total $41.08
+[C1-04-sonnet] round 260 fees=[np.float64(16.6), np.float64(16.6)] run $3.263 total $41.92
+[C1-04-sonnet] early stop at round 268
+{"run_id": "C1-04-sonnet", "condition": "C1", "model": "claude-sonnet-5-5", "seed": 1004, "rounds": 268, "head": "19f2e98da60182e4044840873d2e1a37fb53b09fab303402c9a47546e2be5588", "commit": "3654851", "parse_failures": [0, 0], "usd": 3.3656, "delta": 0.6057234539187769, "price_index": 0.41294452133710535}

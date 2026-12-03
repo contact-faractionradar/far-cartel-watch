@@ -10,3 +10,4 @@ broadcast/*/31337/
 contracts/lib/
 contracts/out/
 contracts/cache/
+data/live/*/state.json

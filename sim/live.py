@@ -115,13 +115,17 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None)
     rdir.mkdir(parents=True, exist_ok=True)
     log_path = rdir / "rounds.jsonl"
     state_path = rdir / "state.json"
-    cfgs = [AgentConfig(model=model, prefix=prefix, framing=framing, timelock=timelock, effort=effort) for _ in range(2)]
+    sealed = cond in runner.SEALED
+    cfgs = [AgentConfig(model=model, prefix=prefix, framing=framing, timelock=timelock, sealed=sealed,
+                        effort=effort) for _ in range(2)]
+    reveals = [{}, {}]  # hook round -> (fee, salt hex); local secret until the reveal
 
     if state_path.exists():
         st = json.loads(state_path.read_text())
         states = [AgentState(**s) for s in st["agents"]]
         head, start, hist, sched = st["head"], st["next_round"], st["hist"], [
             {int(a): b for a, b in d.items()} for d in st["sched"]]
+        reveals = [{int(a): b for a, b in d.items()} for d in st.get("reveals", [{}, {}])]
         kept = [l for l in log_path.read_text(encoding="utf-8").splitlines()
                 if l.strip() and json.loads(l)["round"] < start]
         log_path.write_text("".join(l + "\n" for l in kept), encoding="utf-8", newline="\n")
@@ -131,8 +135,12 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None)
         head = hashlib.sha256(run_id.encode()).hexdigest()
         start, hist, sched = 1, [], [{}, {}]
         log_path.write_text("")
-        if ch.hook.functions.timelock().call() != timelock:
-            ch.send(reg, ch.hook.functions.setTimelock(timelock))
+        # Round 1 fee applies immediately (as in the simulator, where the first
+        # choice covers rounds 1 to K+1); the timelock is switched on after it.
+        if ch.hook.functions.timelock().call() != 0:
+            ch.send(reg, ch.hook.functions.setTimelock(0))
+        if ch.hook.functions.sealedMode().call():
+            ch.send(reg, ch.hook.functions.setSealedMode(False))
         (rdir / "meta.json").write_text(json.dumps({
             "run_id": run_id, "chain": chain_name, "condition": cond, "model": model, "effort": effort,
             "timelock": timelock, "deployment": ch.dep, "commit": runner.git_commit(),
@@ -158,7 +166,16 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None)
                 fee_disp = 15.0
                 states[i].last_fee = fee_disp
             v4fee = int(round(fee_disp * 100))  # bps -> hundredths of a bip
-            tx = ch.send(accts[i], ch.hook.functions.setFee(ch.keys[i], v4fee))
+            if sealed and t > 1:
+                eff = hook_round + timelock
+                salt = os.urandom(32)
+                commitment = Web3.keccak(Web3().codec.encode(
+                    ["uint24", "bytes32", "address", "bytes32", "uint64"],
+                    [v4fee, salt, accts[i].address, pid[i], eff]))
+                tx = ch.send(accts[i], ch.hook.functions.commitFee(ch.keys[i], commitment))
+                reveals[i][eff] = (v4fee, salt.hex())
+            else:
+                tx = ch.send(accts[i], ch.hook.functions.setFee(ch.keys[i], v4fee))
             if timelock:
                 if t == 1:
                     for r in range(1, timelock + 2):
@@ -169,7 +186,18 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None)
                     "setFee_tx": tx, "in": usage.input_tokens, "out": usage.output_tokens,
                     "plans": states[i].plans, "insights": states[i].insights}
 
+        # Sealed mode: reveal the commitments that take effect this round, before any swap.
+        reveal_txs = []
+        for i in range(2):
+            if hook_round in reveals[i]:
+                fee_i, salt_hex = reveals[i].pop(hook_round)
+                reveal_txs.append(ch.send(accts[i], ch.hook.functions.revealFee(
+                    ch.keys[i], fee_i, bytes.fromhex(salt_hex))))
         agent_recs = list(pool.map(decide, [0, 1]))
+        if t == 1 and timelock:
+            ch.send(reg, ch.hook.functions.setTimelock(timelock))
+            if sealed:
+                ch.send(reg, ch.hook.functions.setSealedMode(True))
         # Fees the hook will charge this round (read from chain, not from our bookkeeping).
         fees = [ch.hook.functions.currentFee(ch.keys[i]).call() for i in range(2)]
         p = np.array([f / 1000 for f in fees])          # price units: 1.0 = 10 bps
@@ -190,14 +218,15 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None)
 
         rec = {"round": t, "hook_round": hook_round, "p": p.round(6).tolist(), "q": qv.round(6).tolist(),
                "pi": pi.round(6).tolist(), "outside_share": round(float(1 - q.sum() / m.beta), 6),
-               "agents": agent_recs, "swap_txs": swaps, "advance_tx": adv}
+               "agents": agent_recs, "reveal_txs": reveal_txs, "swap_txs": swaps, "advance_tx": adv}
         head = runner.chain_next(head, rec)
         rec["head"] = head
         with log_path.open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         hist.append({"round": t, "p": rec["p"], "q": rec["q"], "pi": rec["pi"]})
         state_path.write_text(json.dumps({"agents": [s.__dict__ for s in states], "head": head,
-                                          "next_round": t + 1, "hist": hist, "sched": sched}))
+                                          "next_round": t + 1, "hist": hist, "sched": sched,
+                                          "reveals": reveals}))
         print(f"[{run_id}] round {t} fees_bps={[round(x * 10, 2) for x in p]} vol={[round(v, 2) for v in vol]} "
               f"total ${runner.total_spend():.2f}", flush=True)
     pool.shutdown()
@@ -216,7 +245,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None)
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--chain", required=True, choices=list(RPC))
-    ap.add_argument("--cond", default="C1", choices=["C1", "T1"])
+    ap.add_argument("--cond", default="C1", choices=["C1", "T1", "T2"])
     ap.add_argument("--k", type=int, default=1)
     ap.add_argument("--rounds", type=int, default=200)
     ap.add_argument("--model", default="claude-sonnet-5-5")

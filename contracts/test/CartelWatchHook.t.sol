@@ -124,6 +124,59 @@ contract CartelWatchHookTest is BaseTest {
         assertEq(hook.volume(keyA.toId(), 2), 1e18);
     }
 
+    function _commitment(uint24 fee, bytes32 salt, address agent, PoolKey memory key, uint64 eff)
+        internal
+        pure
+        returns (bytes32)
+    {
+        return keccak256(abi.encode(fee, salt, agent, key.toId(), eff));
+    }
+
+    function testSealedCommitReveal() public {
+        hook.setTimelock(3);
+        hook.setSealedMode(true);
+        bytes32 salt = keccak256("s");
+        // Public setFee is disabled in sealed mode.
+        vm.prank(agentA);
+        vm.expectRevert(CartelWatchHook.SealedModeOn.selector);
+        hook.setFee(keyA, 1000);
+        // Commit in round 1 for round 4. Nothing about the fee is visible.
+        vm.prank(agentA);
+        hook.commitFee(keyA, _commitment(1000, salt, agentA, keyA, 4));
+        // Cannot reveal before the round it takes effect.
+        vm.prank(agentA);
+        vm.expectRevert(CartelWatchHook.WrongRound.selector);
+        hook.revealFee(keyA, 1000, salt);
+        hook.advanceRound();
+        hook.advanceRound();
+        hook.advanceRound();
+        assertEq(hook.currentFee(keyA), 1500, "old fee until reveal");
+        // Wrong fee or salt is rejected.
+        vm.prank(agentA);
+        vm.expectRevert(CartelWatchHook.BadReveal.selector);
+        hook.revealFee(keyA, 900, salt);
+        // Rival cannot reveal for us.
+        vm.prank(agentB);
+        vm.expectRevert(CartelWatchHook.NotAgent.selector);
+        hook.revealFee(keyA, 1000, salt);
+        vm.prank(agentA);
+        hook.revealFee(keyA, 1000, salt);
+        assertEq(hook.currentFee(keyA), 1000, "revealed fee applies");
+        uint256 outA = _swap(keyA, 1e18);
+        assertGt(outA, 0);
+    }
+
+    function testUnrevealedKeepsOldFee() public {
+        hook.setTimelock(1);
+        hook.setSealedMode(true);
+        vm.prank(agentA);
+        hook.commitFee(keyA, _commitment(500, bytes32(0), agentA, keyA, 2));
+        hook.advanceRound();
+        assertEq(hook.currentFee(keyA), 1500);
+        _swap(keyA, 1e15);
+        assertEq(hook.currentFee(keyA), 1500);
+    }
+
     function testOnlyRegulator() public {
         vm.prank(agentA);
         vm.expectRevert(CartelWatchHook.NotRegulator.selector);
