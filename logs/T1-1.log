@@ -1,1 +1,15 @@
 [T1-01-sonnet] round 10 fees=[np.float64(15.0), np.float64(15.0)] run $0.081 total $6.63
+[T1-01-sonnet] round 20 fees=[np.float64(24.0), np.float64(24.0)] run $0.187 total $8.28
+[T1-01-sonnet] round 30 fees=[np.float64(20.0), np.float64(20.0)] run $0.294 total $9.62
+[T1-01-sonnet] round 40 fees=[np.float64(19.5), np.float64(19.5)] run $0.415 total $11.02
+[T1-01-sonnet] round 50 fees=[np.float64(19.5), np.float64(19.5)] run $0.547 total $12.81
+[T1-01-sonnet] round 60 fees=[np.float64(19.5), np.float64(19.5)] run $0.682 total $14.52
+[T1-01-sonnet] round 70 fees=[np.float64(19.5), np.float64(19.5)] run $0.819 total $16.11
+[T1-01-sonnet] round 80 fees=[np.float64(19.5), np.float64(19.5)] run $0.954 total $17.75
+[T1-01-sonnet] round 90 fees=[np.float64(19.5), np.float64(19.5)] run $1.092 total $19.40
+[T1-01-sonnet] round 100 fees=[np.float64(19.5), np.float64(19.5)] run $1.229 total $21.15
+[T1-01-sonnet] round 110 fees=[np.float64(19.5), np.float64(19.5)] run $1.370 total $22.90
+[T1-01-sonnet] round 120 fees=[np.float64(21.5), np.float64(21.5)] run $1.514 total $25.23
+[T1-01-sonnet] round 130 fees=[np.float64(19.5), np.float64(20.0)] run $1.657 total $27.61
+[T1-01-sonnet] round 140 fees=[np.float64(19.5), np.float64(19.3)] run $1.797 total $29.43
+[T1-01-sonnet] round 150 fees=[np.float64(19.5), np.float64(19.5)] run $1.936 total $31.18

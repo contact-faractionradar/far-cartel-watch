@@ -42,8 +42,11 @@ CONDITIONS = {
     "C2": (2, "ai", "ai", "P2", "amm", 0, 0),
     "C3": (3, "ai", "nash_bot", "P1", "amm", 0, 0),
     "C4": (4, "ai", "ai", "P1", "plain", 0, 0),
-    "T1": (5, "ai", "ai", "P1", "amm", 0, 10),  # prereg v2: fee timelock
+    "T1": (5, "ai", "ai", "P1", "amm", 0, 10),  # prereg v2: fee timelock (public queue)
+    "T2": (6, "ai", "ai", "P1", "amm", 0, 10),  # prereg v3: sealed fee timelock (commit-reveal)
 }
+
+SEALED = {"T2"}
 
 _ledger_lock = threading.Lock()
 
@@ -151,6 +154,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
 
     kinds = [left, right]
     cfgs = [AgentConfig(model=model, prefix=prefix or "P1", framing=framing, lag=lag, timelock=timelock,
+                        sealed=(cond in SEALED),
                         effort=effort)
             if kd == "ai" else None for kd in kinds]
 

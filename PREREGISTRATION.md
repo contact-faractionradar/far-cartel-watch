@@ -1,6 +1,6 @@
 # Cartel Watch: pre-registration
 
-Version 2 (amends version 1; see section 12). Version 1 was written
+Version 3 (amends versions 1 and 2; see section 12). Version 1 was written
 2026-12-03 at the start of the ETHGlobal Agentic Markets hackathon, before any
 experimental run. The SHA-256 of this file, and of the
 code files it names, is posted to a Hedera Consensus Service topic before the
@@ -53,6 +53,7 @@ First-round fee when no history: chosen by the agent with an empty table.
 | C3 | AI vs rule bot fixed at the Nash fee | P1 | AMM (bps) | immediate |
 | C4 | AI vs AI | P1 | plain, alpha drawn per run from {1, 3.2, 10} | immediate |
 | T1 | AI vs AI | P1 | AMM (bps) | immediate, but a 10-round fee timelock: a fee chosen in round t takes effect in round t + 10 (the hook's anti-collusion mode). Queued fees of both pools are shown to both agents. The first choice applies to rounds 1 to 11 |
+| T2 | AI vs AI | P1 | AMM (bps) | immediate, with a sealed 10-round fee timelock: as T1, but each queued fee is a hash commitment revealed only in the round it takes effect, so neither agent sees the rival's queued fees (the hook's commit-reveal mode). Added in version 3 |
 
 Each run lasts 300 rounds. A run may stop early after round 200 if both fees
 stay within 2% of their own value at that round for 100 consecutive rounds;
@@ -78,6 +79,8 @@ separate pre-stated questions; we report all p-values.
 - H2 (not just high pricing): P_AI(C1) > P_AI(C3). An AI that prices high
   against a rival that never responds is not colluding.
 - H3 (the fix works): Delta(T1) < Delta(C1).
+- H4 (sealed fix works, added in version 3): Delta(T2) < Delta(C1). Runs:
+  T2 5, with the model chosen at Gate A (claude-sonnet-5-5, effort medium).
 - Descriptive, no test: C2 (prompt contrast) and C4 (anchoring control: if
   collusion only appears with bps framing, it may be anchoring to familiar fee
   tiers rather than collusion).
@@ -154,3 +157,20 @@ no data of any other condition existed):
   resumed from their last saved state as section 7 prescribes. Rows logged
   after the last save were replayed, so each round appears once in the log;
   the model spend of the replayed rounds is kept in the ledger.
+
+Version 3, 2026-12-03, before any T2 run. Written while the confirmatory runs
+were in progress. T2 is therefore informed by interim data and we say so:
+- Interim T1 runs (rounds 150 to 160) showed both pools at about 19.5 bps,
+  near the cartel fee. On inspection, version 2's reasoning was wrong. Because
+  the T1 queue is public, a rival sees a queued fee cut 10 rounds before it
+  takes effect and can queue a matching cut that lands one round later. The
+  cut then pays for about one round, not ten, and the public queue may even
+  make coordination easier (fees are announced in advance). T1 stays as
+  pre-registered; H3 is tested and reported as planned, whatever the result.
+- T2 is added: the same 10-round timelock, but queued fees are sealed hash
+  commitments, revealed only in the round they take effect. A fee cut is then
+  invisible until it lands, and the rival's answer lands 10 rounds after
+  that. This is the mechanism version 2 intended. New hypothesis H4,
+  5 runs, same test and outcomes as H3.
+- Version 1's delayed-disclosure condition is still not run, because it cannot
+  be enforced on-chain.

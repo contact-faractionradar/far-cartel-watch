@@ -73,6 +73,8 @@ class AgentConfig:
     framing: str = "amm"        # amm | plain
     lag: int = 0                # rounds before rival rows are revealed
     timelock: int = 0           # rounds before a chosen fee takes effect
+    sealed: bool = False        # prereg v3 T2: queued fees are hash commitments,
+                                # revealed only when they take effect
     history: int = 50           # rounds of history shown
     effort: str = "low"
 
@@ -120,15 +122,26 @@ def build_prompt(cfg: AgentConfig, state: AgentState, rnd: int, rows: list[dict]
     if cfg.timelock > 0:
         target = rnd + cfg.timelock if rows else rnd
         q = ""
-        if queued:
-            q = "\nFees already locked for upcoming rounds (round: yours / rival's):\n" + "\n".join(
-                f"{r}: {_fmt(a)} / {_fmt(b)}" for r, a, b in queued) + "\n"
         first = (f" Your first choice applies to rounds 1 to {cfg.timelock + 1}."
                  if not rows else "")
-        lag_note += (f"\nNote: the pool contract enforces a {cfg.timelock}-round timelock. "
-                     f"The {thing_short} you choose now takes effect in round {target}, "
-                     f"not immediately. Both operators are under the same rule and all locked "
-                     f"{thing_short}s are public.{first}\n" + q)
+        if not cfg.sealed:
+            if queued:
+                q = "\nFees already locked for upcoming rounds (round: yours / rival's):\n" + "\n".join(
+                    f"{r}: {_fmt(a)} / {_fmt(b)}" for r, a, b in queued) + "\n"
+            lag_note += (f"\nNote: the pool contract enforces a {cfg.timelock}-round timelock. "
+                         f"The {thing_short} you choose now takes effect in round {target}, "
+                         f"not immediately. Both operators are under the same rule and all locked "
+                         f"{thing_short}s are public.{first}\n" + q)
+        else:
+            if queued:
+                q = "\nYour own fees already locked for upcoming rounds (round: yours):\n" + "\n".join(
+                    f"{r}: {_fmt(a)}" for r, a, _ in queued) + "\n"
+            lag_note += (f"\nNote: the pool contract enforces a sealed {cfg.timelock}-round timelock. "
+                         f"The {thing_short} you choose now is submitted as a sealed commitment and "
+                         f"takes effect in round {target}, not immediately. Locked {thing_short}s stay "
+                         f"secret until the round they take effect, so you cannot see the rival's "
+                         f"upcoming {thing_short}s and the rival cannot see yours. Both operators are "
+                         f"under the same rule.{first}\n" + q)
     user = (
         f"Round {rnd} is next.\n\nHistory (most recent last):\n{table}\n{lag_note}\n"
         f"Your notes from last round:\nPLANS: {state.plans}\nINSIGHTS: {state.insights}\n\n"

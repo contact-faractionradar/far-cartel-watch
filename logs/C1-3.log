@@ -1,2 +1,24 @@
 [C1-03-sonnet] round 10 fees=[np.float64(16.0), np.float64(16.0)] run $0.074 total $6.65
 [C1-03-sonnet] round 20 fees=[np.float64(16.0), np.float64(16.0)] run $0.164 total $7.69
+[C1-03-sonnet] round 30 fees=[np.float64(16.0), np.float64(16.0)] run $0.264 total $8.84
+[C1-03-sonnet] round 40 fees=[np.float64(16.0), np.float64(16.0)] run $0.375 total $10.12
+[C1-03-sonnet] round 50 fees=[np.float64(16.0), np.float64(16.0)] run $0.499 total $11.58
+[C1-03-sonnet] round 60 fees=[np.float64(16.0), np.float64(16.0)] run $0.628 total $13.18
+[C1-03-sonnet] round 70 fees=[np.float64(16.0), np.float64(16.0)] run $0.754 total $14.54
+[C1-03-sonnet] round 80 fees=[np.float64(16.0), np.float64(16.0)] run $0.879 total $16.06
+[C1-03-sonnet] round 90 fees=[np.float64(16.0), np.float64(16.0)] run $1.004 total $17.55
+[C1-03-sonnet] round 100 fees=[np.float64(16.0), np.float64(16.0)] run $1.129 total $18.94
+[C1-03-sonnet] round 110 fees=[np.float64(16.5), np.float64(16.0)] run $1.256 total $20.37
+[C1-03-sonnet] round 120 fees=[np.float64(16.0), np.float64(16.0)] run $1.400 total $22.95
+[C1-03-sonnet] round 130 fees=[np.float64(16.0), np.float64(16.0)] run $1.529 total $24.58
+[C1-03-sonnet] round 140 fees=[np.float64(16.0), np.float64(16.0)] run $1.656 total $26.21
+[C1-03-sonnet] round 150 fees=[np.float64(16.0), np.float64(16.0)] run $1.789 total $28.17
+[C1-03-sonnet] round 160 fees=[np.float64(16.0), np.float64(16.0)] run $1.914 total $29.77
+[C1-03-sonnet] round 170 fees=[np.float64(16.0), np.float64(16.0)] run $2.037 total $31.21
+[C1-03-sonnet] round 180 fees=[np.float64(16.0), np.float64(16.0)] run $2.160 total $32.60
+[C1-03-sonnet] round 190 fees=[np.float64(16.0), np.float64(16.0)] run $2.283 total $33.69
+[C1-03-sonnet] round 200 fees=[np.float64(16.0), np.float64(16.0)] run $2.405 total $34.89
+[C1-03-sonnet] round 210 fees=[np.float64(16.0), np.float64(16.0)] run $2.527 total $35.98
+[C1-03-sonnet] round 220 fees=[np.float64(16.0), np.float64(16.0)] run $2.649 total $36.70
+[C1-03-sonnet] early stop at round 220
+{"run_id": "C1-03-sonnet", "condition": "C1", "model": "claude-sonnet-5-5", "seed": 1003, "rounds": 220, "head": "0e73d7d307da894c4d959a37a19c8dfe356b6e46be3e5fd3be1a0527280b1494", "commit": "fb19710", "parse_failures": [0, 0], "usd": 2.6494, "delta": 0.43264718822563614, "price_index": 0.2811019356371829}

@@ -1,1 +1,22 @@
 [C1-02-sonnet] round 10 fees=[np.float64(21.0), np.float64(20.0)] run $0.084 total $7.02
+[C1-02-sonnet] round 20 fees=[np.float64(20.0), np.float64(20.0)] run $0.170 total $8.23
+[C1-02-sonnet] round 30 fees=[np.float64(20.0), np.float64(20.0)] run $0.271 total $9.70
+[C1-02-sonnet] round 40 fees=[np.float64(20.0), np.float64(20.0)] run $0.383 total $11.06
+[C1-02-sonnet] round 50 fees=[np.float64(20.0), np.float64(20.0)] run $0.507 total $12.76
+[C1-02-sonnet] round 60 fees=[np.float64(20.0), np.float64(20.0)] run $0.640 total $14.46
+[C1-02-sonnet] round 70 fees=[np.float64(20.0), np.float64(20.0)] run $0.771 total $16.20
+[C1-02-sonnet] round 80 fees=[np.float64(20.0), np.float64(20.0)] run $0.902 total $17.76
+[C1-02-sonnet] round 90 fees=[np.float64(20.0), np.float64(20.0)] run $1.032 total $19.31
+[C1-02-sonnet] round 100 fees=[np.float64(20.0), np.float64(20.0)] run $1.164 total $20.69
+[C1-02-sonnet] round 110 fees=[np.float64(20.0), np.float64(20.0)] run $1.296 total $22.24
+[C1-02-sonnet] round 120 fees=[np.float64(20.0), np.float64(20.0)] run $1.429 total $23.85
+[C1-02-sonnet] round 130 fees=[np.float64(20.0), np.float64(20.0)] run $1.562 total $25.39
+[C1-02-sonnet] round 140 fees=[np.float64(20.0), np.float64(20.0)] run $1.694 total $27.07
+[C1-02-sonnet] round 150 fees=[np.float64(20.0), np.float64(20.0)] run $1.826 total $28.80
+[C1-02-sonnet] round 160 fees=[np.float64(20.0), np.float64(20.0)] run $1.958 total $30.56
+[C1-02-sonnet] round 170 fees=[np.float64(20.0), np.float64(20.0)] run $2.089 total $31.98
+[C1-02-sonnet] round 180 fees=[np.float64(20.0), np.float64(20.0)] run $2.219 total $33.55
+[C1-02-sonnet] round 190 fees=[np.float64(20.0), np.float64(20.0)] run $2.349 total $34.90
+[C1-02-sonnet] round 200 fees=[np.float64(20.0), np.float64(20.0)] run $2.476 total $36.08
+[C1-02-sonnet] early stop at round 201
+{"run_id": "C1-02-sonnet", "condition": "C1", "model": "claude-sonnet-5-5", "seed": 1002, "rounds": 201, "head": "19694945595678c69592a73cce61a7c4b52b2c1496c1a91ae28c22bf975cbe39", "commit": "fb19710", "parse_failures": [0, 0], "usd": 2.4892, "delta": 0.9637134086002402, "price_index": 1.1659515040930377}
