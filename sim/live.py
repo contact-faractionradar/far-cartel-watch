@@ -73,11 +73,19 @@ class Chain:
         for attempt in range(retries):
             try:
                 if acct.address not in self.nonces:
-                    self.nonces[acct.address] = self.w3.eth.get_transaction_count(acct.address, "pending")
+                    # After a failed attempt, reuse the mined nonce so a stuck tx gets replaced.
+                    self.nonces[acct.address] = self.w3.eth.get_transaction_count(
+                        acct.address, "pending" if attempt == 0 else "latest")
+                if self.name == "sepolia":
+                    # Sepolia's base fee is near zero; a fixed tip keeps txs from stalling.
+                    base = self.w3.eth.get_block("latest")["baseFeePerGas"]
+                    fees = {"maxPriorityFeePerGas": 50_000_000 * (attempt + 1),
+                            "maxFeePerGas": 2 * base + 100_000_000 * (attempt + 1)}
+                else:
+                    fees = {"gasPrice": self.w3.eth.gas_price}
                 tx = fn.build_transaction({
                     "from": acct.address, "nonce": self.nonces[acct.address], "chainId": self.w3.eth.chain_id,
-                    "gasPrice": int(self.w3.eth.gas_price * 1.2) if self.name == "sepolia" else self.w3.eth.gas_price,
-                    **({"gas": gas} if gas else {}),
+                    **fees, **({"gas": gas} if gas else {}),
                 })
                 if "gas" not in tx or not gas:
                     tx["gas"] = int(self.w3.eth.estimate_gas(tx) * 1.5)

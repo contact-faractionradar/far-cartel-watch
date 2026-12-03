@@ -1,0 +1,31 @@
+{
+  "run_id": "LIVE-hedera-C1-01",
+  "chain": "hedera",
+  "condition": "C1",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "timelock": 0,
+  "deployment": {
+    "agentA": "0xfB333cC34479064656C1357cbE9b01Fee911F94c",
+    "agentB": "0x4647bd4c2c70Df6De0213cB92B0C97d21F6043AC",
+    "chainId": 296,
+    "hook": "0x2fEAb611a44eae14d2931B90A22e9d80A4F000C0",
+    "liqRouter": "0x99918B0D120a23F47eA8FE58F43E16CE36c04dd4",
+    "poolIdA": "0x73de67f242f7bcc59151111c7defca01db2685667f73d7c0912bc3c818f031d9",
+    "poolIdB": "0xed383d961dba4aa1f28f24587bf6635ca634f128ae5fa0e3007c7f6340abec58",
+    "poolManager": "0xba16FF9e3EeC9fF24E3a0911d9047d4C3a7BD8fD",
+    "regulator": "0x4f390a701bAfE4d582a45c84f3A4be40Bf19A274",
+    "swapRouter": "0xFA78515e2D825A40878Db58d7140d38032e09422",
+    "token0": "0x6F64C27e917320E4904463B31894F2f5bA78EbdC",
+    "token1": "0xa495BCE4114610f94D613E76c3D47FFfED86Ac6a"
+  },
+  "commit": "034816f",
+  "hook_round_at_start": 10,
+  "benchmarks": {
+    "p_nash": 1.472926677863342,
+    "p_monopoly": 1.9249809187870708,
+    "pi_nash": 22.292666752624655,
+    "pi_monopoly": 33.74904595088809
+  },
+  "started": "2026-12-03T21:04:28+0300"
+}

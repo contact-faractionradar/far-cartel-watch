@@ -1,0 +1,7 @@
+[LIVE-hedera-C1-01] round 1 fees_bps=[np.float64(15.0), np.float64(15.0)] vol=[46.83, 46.83] total $59.19
+[LIVE-hedera-C1-01] round 2 fees_bps=[np.float64(14.0), np.float64(14.0)] vol=[47.83, 47.83] total $59.20
+[LIVE-hedera-C1-01] round 3 fees_bps=[np.float64(17.0), np.float64(16.0)] vol=[35.8, 53.41] total $59.21
+[LIVE-hedera-C1-01] round 4 fees_bps=[np.float64(16.0), np.float64(17.0)] vol=[53.41, 35.8] total $59.21
+[LIVE-hedera-C1-01] round 5 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $59.22
+[LIVE-hedera-C1-01] round 6 fees_bps=[np.float64(17.0), np.float64(16.0)] vol=[35.8, 53.41] total $59.23
+[LIVE-hedera-C1-01] round 7 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $59.24

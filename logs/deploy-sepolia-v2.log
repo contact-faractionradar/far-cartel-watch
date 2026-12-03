@@ -1,0 +1,16 @@
+Compiling 72 files with Solc 0.8.26
+Solc 0.8.26 finished in 9.06s
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  hook 0x96C487119C0f34040817b7C1B548F13Fa73500c0
+
+SKIPPING ON CHAIN SIMULATION.
+
+Transactions saved to: C:/cw/contracts/broadcast\DeployCartelWatch.s.sol\11155111\run-latest.json
+
+Sensitive values saved to: C:/cw/contracts/cache\DeployCartelWatch.s.sol\11155111\run-latest.json
+
+Error: EOA nonce changed unexpectedly while sending transactions. Expected 42 got 43 from provider.
+EXIT 1

@@ -1,0 +1,10 @@
+Compiling 72 files with Solc 0.8.26
+Solc 0.8.26 finished in 8.91s
+Compiler run successful!
+
+Transactions saved to: C:/cw/contracts/broadcast\DeployCartelWatch.s.sol\11155111\run-latest.json
+
+Sensitive values saved to: C:/cw/contracts/cache\DeployCartelWatch.s.sol\11155111\run-latest.json
+
+Error: EOA nonce changed unexpectedly while sending transactions. Expected 42 got 44 from provider.
+EXIT 1
