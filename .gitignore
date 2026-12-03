@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.key
+secrets/
+__pycache__/
+data/runs/*/state.json
+cache/
+out/
+broadcast/*/31337/
