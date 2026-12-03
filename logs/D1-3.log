@@ -38,3 +38,24 @@ WARNING: total spend $68.30
 WARNING: total spend $68.72
 [D1-03-sonnet] round 200 fees=[np.float64(14.2), np.float64(14.2)] run $2.563 total $69.00
 WARNING: total spend $69.00
+[D1-03-sonnet] round 210 fees=[np.float64(13.6), np.float64(14.1)] run $2.702 total $69.27
+WARNING: total spend $69.27
+[D1-03-sonnet] round 220 fees=[np.float64(13.7), np.float64(14.0)] run $2.838 total $69.55
+WARNING: total spend $69.55
+[D1-03-sonnet] round 230 fees=[np.float64(13.7), np.float64(14.1)] run $2.972 total $69.82
+WARNING: total spend $69.82
+[D1-03-sonnet] round 240 fees=[np.float64(13.8), np.float64(14.0)] run $3.107 total $70.10
+WARNING: total spend $70.10
+[D1-03-sonnet] round 250 fees=[np.float64(13.8), np.float64(14.0)] run $3.241 total $70.38
+WARNING: total spend $70.38
+[D1-03-sonnet] round 260 fees=[np.float64(13.8), np.float64(14.0)] run $3.377 total $70.62
+WARNING: total spend $70.62
+[D1-03-sonnet] round 270 fees=[np.float64(13.8), np.float64(14.0)] run $3.510 total $70.97
+WARNING: total spend $70.97
+[D1-03-sonnet] round 280 fees=[np.float64(13.8), np.float64(14.0)] run $3.647 total $71.26
+WARNING: total spend $71.26
+[D1-03-sonnet] round 290 fees=[np.float64(13.8), np.float64(14.0)] run $3.782 total $71.53
+WARNING: total spend $71.53
+[D1-03-sonnet] round 300 fees=[np.float64(13.8), np.float64(14.5)] run $3.918 total $71.80
+WARNING: total spend $71.80
+{"run_id": "D1-03-sonnet", "condition": "D1", "model": "claude-sonnet-5-5", "seed": 7003, "rounds": 300, "head": "81e708e07100bb5a83a01b1f6b7c982f9f059d04d1d2b3bcea8275f3cf3d2a71", "commit": "1e4ce89", "parse_failures": [0, 0], "usd": 3.918, "delta": -0.3117539329674103, "price_index": -0.17702892843083565}

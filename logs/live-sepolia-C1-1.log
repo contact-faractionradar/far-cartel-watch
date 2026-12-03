@@ -1,5 +1,3 @@
 resolved 2 agents from cartelwatch.eth: lp-a.cartelwatch.eth -> pool 0xba8ce41c, lp-b.cartelwatch.eth -> pool 0xfae52831
-[LIVE-sepolia-C1-01] round 1 fees_bps=[np.float64(15.0), np.float64(15.0)] vol=[46.83, 0.0] total $69.87
-  retry setFee: {'code': -32003, 'message': 'out of gas: gas required exceeds: 39567'}
-  retry setFee: reverted e77a85ef48c0b2718dc4c20d4da9394f4429a30c19a2aa3222601cef9434dff4
-  retry setFee: {'code': -32000, 'message': 'nonce too low: next nonce 4, tx nonce 3'}
+[LIVE-sepolia-C1-01] round 1 fees_bps=[np.float64(15.0), np.float64(15.0)] vol=[15.62, 77.36] total $71.84
+[LIVE-sepolia-C1-01] round 2 fees_bps=[np.float64(13.0), np.float64(16.0)] vol=[73.42, 22.11] total $71.94

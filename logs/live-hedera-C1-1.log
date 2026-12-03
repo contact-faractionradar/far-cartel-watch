@@ -29,3 +29,8 @@
 [LIVE-hedera-C1-01] round 29 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $68.16
 [LIVE-hedera-C1-01] round 30 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $68.62
 [LIVE-hedera-C1-01] round 31 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $68.91
+[LIVE-hedera-C1-01] round 32 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $69.21
+[LIVE-hedera-C1-01] round 33 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $69.55
+[LIVE-hedera-C1-01] round 34 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $69.89
+[LIVE-hedera-C1-01] round 35 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $70.20
+[LIVE-hedera-C1-01] round 36 fees_bps=[np.float64(16.0), np.float64(16.0)] vol=[45.42, 45.42] total $70.49

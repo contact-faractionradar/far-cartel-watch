@@ -72,3 +72,16 @@
 {"t": 1796321996.2076447, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 36, "in": 1805, "cached": 0, "out": 208, "usd": 0.00569}
 {"t": 1796322024.3273127, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 37, "in": 1844, "cached": 0, "out": 210, "usd": 0.005788}
 {"t": 1796322024.3828804, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 37, "in": 1817, "cached": 0, "out": 182, "usd": 0.005454}
+{"t": 1796322048.5072513, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 38, "in": 1876, "cached": 0, "out": 208, "usd": 0.005832}
+{"t": 1796322048.513244, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 38, "in": 1850, "cached": 0, "out": 186, "usd": 0.00556}
+{"t": 1796322073.095329, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 39, "in": 1886, "cached": 0, "out": 174, "usd": 0.005512}
+{"t": 1796322073.8380315, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 39, "in": 1908, "cached": 0, "out": 198, "usd": 0.005796}
+{"t": 1796322101.5424721, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 40, "in": 1930, "cached": 0, "out": 195, "usd": 0.00581}
+{"t": 1796322102.7223935, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 40, "in": 1906, "cached": 0, "out": 191, "usd": 0.005722}
+{"t": 1796322129.239522, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 41, "in": 1955, "cached": 0, "out": 176, "usd": 0.00567}
+{"t": 1796322129.6111076, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 41, "in": 1959, "cached": 0, "out": 192, "usd": 0.005838}
+{"t": 1796322153.016465, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 42, "in": 1972, "cached": 0, "out": 186, "usd": 0.005804}
+{"t": 1796322153.1086178, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 42, "in": 1988, "cached": 0, "out": 184, "usd": 0.005816}
+{"t": 1796322179.151306, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 43, "in": 2012, "cached": 0, "out": 177, "usd": 0.005794}
+{"t": 1796322179.8403134, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 43, "in": 2014, "cached": 0, "out": 174, "usd": 0.005768}
+{"t": 1796322207.81765, "model": "claude-sonnet-5-5", "run": "LIVE-hedera-C1-01", "round": 44, "in": 2034, "cached": 0, "out": 174, "usd": 0.005808}

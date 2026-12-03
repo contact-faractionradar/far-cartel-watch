@@ -84,6 +84,7 @@ class Chain:
         self.keys = [self._key(self.dep.get("spacingA", 60)), self._key(self.dep.get("spacingB", 59))]
         self.nonces = {}
         self.last_block = 0  # reads after our txs are pinned to at least this block
+        self.round_hint = None
         # The pool each ENS name points to must be registered on-chain to that name's address.
         for i, side in enumerate("AB"):
             agent, _, _, registered = self.hook.functions.pools(bytes.fromhex(self.dep[f"poolId{side}"][2:])).call()
@@ -196,7 +197,13 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
     pool = ThreadPoolExecutor(max_workers=2)
     pid = [bytes.fromhex(ch.dep["poolIdA"][2:]), bytes.fromhex(ch.dep["poolIdB"][2:])]
     for t in range(start, rounds + 1):
-        hook_round = ch.hook.functions.round().call(block_identifier=ch.at())
+        if ch.round_hint is None:
+            # First read: wait for a block after our latest tx, then read twice to rule out a lagging node.
+            ch.last_block = max(ch.last_block, ch.w3.eth.block_number)
+            time.sleep(15 if chain_name == "sepolia" else 0)
+            ch.round_hint = max(ch.hook.functions.round().call(block_identifier=ch.at()),
+                                ch.hook.functions.round().call())
+        hook_round = ch.round_hint
 
         def decide(i):
             rows = [{"round": h["round"], "my_fee": h["p"][i] * unit, "my_vol": h["q"][i], "my_profit": h["pi"][i],
@@ -262,6 +269,9 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
         qv = np.array(vol)
         pi = (p - m.cost) * qv
         adv = ch.send(reg, ch.hook.functions.advanceRound())
+        # The next round number comes from our own advance tx, not from a possibly stale read.
+        ev = ch.hook.events.RoundAdvanced().process_receipt(ch.w3.eth.get_transaction_receipt(adv))
+        ch.round_hint = ev[0]["args"]["round"]
 
         rec = {"round": t, "hook_round": hook_round, "p": p.round(6).tolist(), "q": qv.round(6).tolist(),
                "pi": pi.round(6).tolist(), "outside_share": round(float(1 - q.sum() / m.beta), 6),
