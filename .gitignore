@@ -7,3 +7,6 @@ data/runs/*/state.json
 cache/
 out/
 broadcast/*/31337/
+contracts/lib/
+contracts/out/
+contracts/cache/

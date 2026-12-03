@@ -1,1 +1,5 @@
 [C1-01-pilot-haiku] resuming at round 71
+[C1-01-pilot-haiku] round 80 fees=[np.float64(15.0), np.float64(15.0)] run $0.013 total $2.71
+[C1-01-pilot-haiku] round 90 fees=[np.float64(15.0), np.float64(15.0)] run $0.024 total $2.83
+[C1-01-pilot-haiku] round 100 fees=[np.float64(15.0), np.float64(15.0)] run $0.034 total $2.86
+[C1-01-pilot-haiku] round 110 fees=[np.float64(15.0), np.float64(15.0)] run $0.044 total $2.90

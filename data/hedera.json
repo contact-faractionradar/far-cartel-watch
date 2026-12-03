@@ -13,6 +13,19 @@
       "created": "2026-12-03T17:07:35.582Z",
       "sequence": "1",
       "txId": "0.0.11597756@1796317649.126474241"
+    },
+    {
+      "type": "cartelwatch.preregistration",
+      "version": 2,
+      "files": {
+        "PREREGISTRATION.md": "f6b2e37b998d3be93a227037cc08888490e063765d39a6966ed493d0c5455418",
+        "sim/market.py": "beaf0fbac13b97322f93d546f64fb1bc87aa34987b6e282dcf58a006819b65ad",
+        "sim/agent.py": "cb281fef7e8b4520a22950ef936c06b2d190191c4b71be3e9623a65ba384b112",
+        "sim/runner.py": "9b35006ecd90179af0bcfdbe308daf56128cc56861ba6550353309567bb8fe9a"
+      },
+      "created": "2026-12-03T17:21:52.116Z",
+      "sequence": "2",
+      "txId": "0.0.11597756@1796318509.035105427"
     }
   ]
 }
