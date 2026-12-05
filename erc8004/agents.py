@@ -185,8 +185,11 @@ def cmd_check():
             good = value == want and t2 == f["run_id"] and not revoked
             ok &= good
             print(f"  feedback {f['agent']} {t1:20s} {t2:20s} value {value}/10^{dec}  {'OK' if good else 'FAIL'}")
-        n, s, d = reputation.functions.getSummary(f["agentId"], [f["auditor"]], "cartelwatch-verdict", "").call()
-        print(f"  summary {f['agent']}: {n} verdicts from the auditor, average {s / 10 ** d:.0f} (100 = clean)")
+    for label, a in st["agents"].items():
+        aud = next((f["auditor"] for f in st["feedback"]), None)
+        if aud:
+            n, s, d = reputation.functions.getSummary(a["agentId"], [aud], "cartelwatch-verdict", "").call()
+            print(f"summary {label}: {n} verdicts from the auditor, average {s / 10 ** d:.0f} (100 = clean, 0 = colluding)")
     print("ALL ERC-8004 CHECKS PASS" if ok else "SOME ERC-8004 CHECKS FAILED")
     return ok
 

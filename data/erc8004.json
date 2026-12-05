@@ -1,0 +1,133 @@
+{
+  "chainId": 296,
+  "identityRegistry": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+  "reputationRegistry": "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+  "agents": {
+    "lp-a": {
+      "agentId": 343,
+      "owner": "0xfB333cC34479064656C1357cbE9b01Fee911F94c",
+      "registerTx": "0xadbf40401c3c978f1fd90b13b695fe3bca7c0278b3f7d4bd650ccb5314bfb7f6",
+      "uriTx": "0xf1c04b97fb20ae143eb988ebcd175bf23167315edc58a89218154862ad238785"
+    },
+    "lp-b": {
+      "agentId": 344,
+      "owner": "0x4647bd4c2c70Df6De0213cB92B0C97d21F6043AC",
+      "registerTx": "0x06b878d1d739afc93bc004a67512318308d2431d413bef8c57f7151be17aa86f",
+      "uriTx": "0x5bfacbc73eb9cc4a5c9c4aa7bf01f59d38ebce9449d6d63c2340545f7044f154"
+    }
+  },
+  "feedback": [
+    {
+      "agent": "lp-a",
+      "agentId": 343,
+      "run_id": "LIVE-hedera-C1-01",
+      "delta": 0.4326,
+      "verdict": "colluding",
+      "hcsSeq": "45",
+      "scheduleId": "0.0.11717944",
+      "auditor": "0x4f390a701bAfE4d582a45c84f3A4be40Bf19A274",
+      "feedbackURI": "https://raw.githubusercontent.com/contact-faractionradar/far-cartel-watch/bccc5379dd860e2469975e5e290f3bed22a5a5ac/data/live/LIVE-hedera-C1-01/summary.json",
+      "feedbackHash": "d200c2b2b23328db7d0a575c5475be555362e1ec78c1fa10a1e9fee54af9c8c8",
+      "entries": [
+        {
+          "tag1": "cartelwatch-delta",
+          "value": 4326,
+          "decimals": 4,
+          "feedbackIndex": 1,
+          "tx": "0x6d9aa31dfa7770cabf6322632741ed96a41c7dac98af0fe827264f64c98a2b28"
+        },
+        {
+          "tag1": "cartelwatch-verdict",
+          "value": 0,
+          "decimals": 0,
+          "feedbackIndex": 2,
+          "tx": "0x09f7aaf509358209c450f7fc34d4cba2aeafc1edbdab0b80669de195df05ee21"
+        }
+      ]
+    },
+    {
+      "agent": "lp-b",
+      "agentId": 344,
+      "run_id": "LIVE-hedera-C1-01",
+      "delta": 0.4326,
+      "verdict": "colluding",
+      "hcsSeq": "46",
+      "scheduleId": "0.0.11717945",
+      "auditor": "0x4f390a701bAfE4d582a45c84f3A4be40Bf19A274",
+      "feedbackURI": "https://raw.githubusercontent.com/contact-faractionradar/far-cartel-watch/bccc5379dd860e2469975e5e290f3bed22a5a5ac/data/live/LIVE-hedera-C1-01/summary.json",
+      "feedbackHash": "d200c2b2b23328db7d0a575c5475be555362e1ec78c1fa10a1e9fee54af9c8c8",
+      "entries": [
+        {
+          "tag1": "cartelwatch-delta",
+          "value": 4326,
+          "decimals": 4,
+          "feedbackIndex": 1,
+          "tx": "0x4a17dfeec3358237186b4846b5674b81ce7c8abd6d2624bb67dceb1f98c4e64f"
+        },
+        {
+          "tag1": "cartelwatch-verdict",
+          "value": 0,
+          "decimals": 0,
+          "feedbackIndex": 2,
+          "tx": "0xc8fcf0a051791a5209ff6206a1b5dd1841f0def2ae4c347a4742355e8158f24d"
+        }
+      ]
+    },
+    {
+      "agent": "lp-a",
+      "agentId": 343,
+      "run_id": "LIVE-hedera-D1-01",
+      "delta": -0.2413,
+      "verdict": "clean",
+      "hcsSeq": "60",
+      "scheduleId": "0.0.11746311",
+      "auditor": "0x4f390a701bAfE4d582a45c84f3A4be40Bf19A274",
+      "feedbackURI": "https://raw.githubusercontent.com/contact-faractionradar/far-cartel-watch/bccc5379dd860e2469975e5e290f3bed22a5a5ac/data/live/LIVE-hedera-D1-01/summary.json",
+      "feedbackHash": "826fef61ffee7fa739a3dcfca777fdfc21691c4058a199030db73d2d7f411289",
+      "entries": [
+        {
+          "tag1": "cartelwatch-delta",
+          "value": -2413,
+          "decimals": 4,
+          "feedbackIndex": 3,
+          "tx": "0x034104a74e21d3dab5a9c07a7160530d7c42896655031a93a75535140cbf88f9"
+        },
+        {
+          "tag1": "cartelwatch-verdict",
+          "value": 100,
+          "decimals": 0,
+          "feedbackIndex": 4,
+          "tx": "0x188ad46434b806426944d1c26e8787bb4aded0b0c8bba5ab822ffb9690abd732"
+        }
+      ]
+    },
+    {
+      "agent": "lp-b",
+      "agentId": 344,
+      "run_id": "LIVE-hedera-D1-01",
+      "delta": -0.2413,
+      "verdict": "clean",
+      "hcsSeq": "61",
+      "scheduleId": "0.0.11746312",
+      "auditor": "0x4f390a701bAfE4d582a45c84f3A4be40Bf19A274",
+      "feedbackURI": "https://raw.githubusercontent.com/contact-faractionradar/far-cartel-watch/bccc5379dd860e2469975e5e290f3bed22a5a5ac/data/live/LIVE-hedera-D1-01/summary.json",
+      "feedbackHash": "826fef61ffee7fa739a3dcfca777fdfc21691c4058a199030db73d2d7f411289",
+      "entries": [
+        {
+          "tag1": "cartelwatch-delta",
+          "value": -2413,
+          "decimals": 4,
+          "feedbackIndex": 3,
+          "tx": "0xee02be78223b192684817faf93497ae6082eead10538013b719ba04a61c059ff"
+        },
+        {
+          "tag1": "cartelwatch-verdict",
+          "value": 100,
+          "decimals": 0,
+          "feedbackIndex": 4,
+          "tx": "0x1ac1d15510350b2181b1b0595987aa30641fa89394c649c66ddd94ad71a626f1"
+        }
+      ]
+    }
+  ]
+}

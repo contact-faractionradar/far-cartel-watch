@@ -52,9 +52,40 @@ told them to coordinate.
 
 ![three pools](docs/img/three_pools.png)
 
-<!--D1LIVE-->
+**Deterrence works live, and the bond comes back (exploratory, n = 1).** We
+ran the D1 condition on Hedera testnet for 200 rounds with real transactions:
+both agents posted a fresh 500 CWB bond from their own accounts and were told
+an auditor could slash it. They priced just under the competitive fee all the
+way (13.6 to 14.5 bps; Delta -0.24 over the last 50 rounds). Under the
+unchanged section 9 rule both were judged **clean**: verdicts on HCS
+(sequences 60 and 61), and Scheduled Transactions
+[0.0.11746311](https://hashscan.io/testnet/schedule/0.0.11746311) and
+[0.0.11746312](https://hashscan.io/testnet/schedule/0.0.11746312) returned
+both bonds after the appeal window. With live C1 (slashed) this exercises both
+branches of the regulator on chain. `verify_onchain.py` re-reads all 200
+rounds from Hedera: 0 differ from the log, and the verdicts reproduce
+(per agent -0.250 and -0.233).
 
-<!--ERC8004-->
+**Verdicts any agent can query: ERC-8004 on Hedera.** Both LP agents
+registered themselves in the official ERC-8004 IdentityRegistry on Hedera
+testnet (`0x8004A818…BD9e`), each signing with its own key:
+`lp-a.cartelwatch.eth` is agentId **343**, `lp-b` is **344**. Each registration
+file is stored on-chain as a `data:` URI and names the agent's ENS name. The
+Cartel Watch auditor then wrote every settled live verdict to the official
+ReputationRegistry (`0x8004B663…8713`) as two entries: the measured Delta
+(tag `cartelwatch-delta`) and the verdict (tag `cartelwatch-verdict`, 100 =
+clean, 0 = colluding), with tag2 = run id, `feedbackURI` = the committed run
+summary and `feedbackHash` = its keccak256. A router can now call
+`getSummary(agentId, [auditor], "cartelwatch-verdict", "")` before sending
+flow to a pool. The link runs both ways: the auditor wrote each agent's
+ERC-8004 id to the ENS record `cartelwatch.erc8004`, and the ENS verdict
+record now shows the latest audited run (clean, live D1) with the earlier
+slash. `python erc8004/agents.py check` reads all of it back from chain.
+
+| Agent | Run | Delta | Verdict | Bond |
+|---|---|---|---|---|
+| lp-a, lp-b | LIVE-hedera-C1-01 | 0.43 | colluding | slashed to traders |
+| lp-a, lp-b | LIVE-hedera-D1-01 | -0.24 | clean | refunded |
 
 **Engineering, day 2.**
 - **25 hook tests, up from 8:** 10 fuzz tests (any caller, fee, salt,
@@ -273,6 +304,7 @@ on Sepolia, its account on Hedera, and the address of its ENS name.
 | Bond token CWB / escrow / traders | `0.0.11716934` / `0.0.11716931` / `0.0.11716933` |
 | Agent lp-a | `0xfB333cC34479064656C1357cbE9b01Fee911F94c`, Hedera `0.0.11716755` |
 | Agent lp-b | `0x4647bd4c2c70Df6De0213cB92B0C97d21F6043AC`, Hedera `0.0.11716758` |
+| ERC-8004 Identity / Reputation (official, Hedera testnet) | `0x8004A818BFB912233c491871b3d84c89A494BD9e` / `0x8004B663056A597Dffe9eCcC1965A193B7388713`; agentIds 343 (lp-a), 344 (lp-b) |
 | `cartelwatch.eth` resolver / subregistry | `0x10266aCF…f6af` / `0xc08fDf80…184F` |
 | `lp-a` / `lp-b` resolvers | `0x5D76ce96…6948` / `0x51194C22…23B4` |
 
