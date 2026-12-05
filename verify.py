@@ -109,7 +109,7 @@ def main():
         head, rows = chain_head(m["run_id"], log)
         P = np.array([r["p"] for r in rows]); PI = np.array([r["pi"] for r in rows])
         meta = json.loads((log.parent / "meta.json").read_text())
-        mk = Market(alpha=meta.get("alpha", 1.0))
+        mk = Market(alpha=meta.get("alpha", 1.0), n=P.shape[1])  # N3/B3 markets have three pools
         bb = mk.benchmarks()
         d = (PI[-50:].mean() - bb["pi_nash"]) / (bb["pi_monopoly"] - bb["pi_nash"])
         good = head == m["head"] and float(m["_ts"]) > first_prereg and abs(d - m["delta"]) < 1e-3
