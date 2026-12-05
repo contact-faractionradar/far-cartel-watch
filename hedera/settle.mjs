@@ -3,7 +3,7 @@
 // 2. Schedules the bond transfer out of escrow: to the trader compensation
 //    account if "colluding", back to the agent if "clean". The escrow key signs
 //    at creation; the transfer executes when the appeal window expires.
-// Usage: node hedera/settle.mjs <label> <colluding|clean> <delta> <run_id> [window_seconds]
+// Usage: node hedera/settle.mjs <label> <colluding|clean> <delta> <run_id> [window_seconds] [bond_tag]
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -11,14 +11,16 @@ import {
 } from "@hiero-ledger/sdk";
 import { client, loadState, saveState, SECRETS } from "./lib.mjs";
 
-const [label, verdict, delta, runId, windowArg] = process.argv.slice(2);
+const [label, verdict, delta, runId, windowArg, tag] = process.argv.slice(2);
 if (!["colluding", "clean"].includes(verdict)) throw new Error("verdict must be colluding or clean");
 const windowSec = Number(windowArg || 120);
 const st = loadState();
 const c = client();
 const keys = JSON.parse(fs.readFileSync(path.join(SECRETS, "hedera_bond_accounts.json"), "utf8"));
 const escrowKey = PrivateKey.fromStringECDSA(keys.escrow);
-const a = st.bond.agents[label];
+const agent = st.bond.agents[label];
+const a = tag ? agent[tag] : agent;
+a.accountId = agent.accountId;
 const token = st.bond.token.tokenId;
 const amount = a.bond * 100; // 2 decimals
 const to = verdict === "colluding" ? st.bond.traders.accountId : a.accountId;

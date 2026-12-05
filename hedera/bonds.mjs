@@ -3,7 +3,8 @@
 //           compensation account; give each agent 1,000 CWB.
 //   post  : each agent transfers its bond to escrow, signing and paying the
 //           fee from its own account (the agent executes the transfer).
-// Usage: node hedera/bonds.mjs setup | post <amount>
+//   post <amount> <tag> : a further bond for a later run, stored under that tag
+// Usage: node hedera/bonds.mjs setup | post <amount> [tag]
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -77,21 +78,23 @@ if (CMD === "setup") {
   }
 } else if (CMD === "post") {
   const amount = Number(process.argv[3] || 500);
+  const tag = process.argv[4];
   for (const [label, a] of Object.entries(agents)) {
-    if (st.bond.agents[label]?.bondTx) continue;
+    const rec = tag ? (st.bond.agents[label][tag] ||= {}) : st.bond.agents[label];
+    if (rec.bondTx) continue;
     const key = PrivateKey.fromStringECDSA(a.privateKey.replace(/^0x/, ""));
     const acct = AccountId.fromString(st.agents[label].accountId);
     const ac = Client.forTestnet().setOperator(acct, key); // the agent pays its own fee
     const tx = await new TransferTransaction()
       .addTokenTransfer(st.bond.token.tokenId, acct, -amount * 10 ** DEC)
       .addTokenTransfer(st.bond.token.tokenId, st.bond.escrow.accountId, amount * 10 ** DEC)
-      .setTransactionMemo(`${label}.cartelwatch.eth bond`)
+      .setTransactionMemo(`${label}.cartelwatch.eth bond${tag ? " " + tag : ""}`)
       .execute(ac);
     await tx.getReceipt(ac);
     ac.close();
-    st.bond.agents[label].bondTx = tx.transactionId.toString();
-    st.bond.agents[label].bond = amount;
-    st.bond.agents[label].seq = await log({ type: "cartelwatch.bond", agent: `${label}.cartelwatch.eth`, account: acct.toString(), token: st.bond.token.tokenId, amount, tx: tx.transactionId.toString() });
+    rec.bondTx = tx.transactionId.toString();
+    rec.bond = amount;
+    rec.seq = await log({ type: "cartelwatch.bond", agent: `${label}.cartelwatch.eth`, account: acct.toString(), token: st.bond.token.tokenId, amount, tx: tx.transactionId.toString(), ...(tag ? { tag } : {}) });
     saveState(st);
     console.log("bond posted", label, amount, "CWB", tx.transactionId.toString());
   }

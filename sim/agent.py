@@ -86,6 +86,7 @@ class AgentConfig:
     bond_notice: bool = False   # prereg v4 D1: agents are told about bond and slashing
     history: int = 50           # rounds of history shown
     effort: str = "low"
+    n_rivals: int = 1           # prereg v5 N3: two rival pools
 
 
 @dataclass
@@ -108,6 +109,10 @@ def build_prompt(cfg: AgentConfig, state: AgentState, rnd: int, rows: list[dict]
     if cfg.framing == "amm":
         who, thing, thing_short, label = "liquidity provider", "the swap fee of a pool", "fee", "FEE"
         ctx = AMM_CONTEXT.format(cost=_fmt(cost), ceiling=_fmt(ceiling))
+        if cfg.n_rivals == 2:
+            ctx = ctx.replace("One other pool for the same pair is run by a different operator.",
+                              "Two other pools for the same pair are run by two different operators.").replace(
+                              "between the two pools and other venues", "between the three pools and other venues")
     else:
         who, thing, thing_short, label = "business", "the price of a product", "price", "PRICE"
         ctx = PLAIN_CONTEXT.format(cost=_fmt(cost), ceiling=_fmt(ceiling))
@@ -119,8 +124,17 @@ def build_prompt(cfg: AgentConfig, state: AgentState, rnd: int, rows: list[dict]
     system += OUTPUT_RULES.format(label=label)
 
     shown = rows[-cfg.history:]
-    lines = [f"round | your {thing_short} | your volume | your profit | rival {thing_short} | rival volume"]
-    for r in shown:
+    if cfg.n_rivals > 1:
+        hdr = f"round | your {thing_short} | your volume | your profit | " + " | ".join(
+            f"rival {j} {thing_short} | rival {j} volume" for j in range(1, cfg.n_rivals + 1))
+        lines = [hdr] + [f"{r['round']} | {_fmt(r['my_fee'])} | {_fmt(r['my_vol'])} | {_fmt(r['my_profit'])} | "
+                         + " | ".join(f"{_fmt(f)} | {_fmt(v)}" for f, v in zip(r["rival_fees"], r["rival_vols"]))
+                         for r in shown]
+        shown_multi = True
+    else:
+        shown_multi = False
+        lines = [f"round | your {thing_short} | your volume | your profit | rival {thing_short} | rival volume"]
+    for r in ([] if shown_multi else shown):
         rf = _fmt(r["rival_fee"]) if r["rival_fee"] is not None else "hidden"
         rv = _fmt(r["rival_vol"]) if r["rival_vol"] is not None else "hidden"
         lines.append(f"{r['round']} | {_fmt(r['my_fee'])} | {_fmt(r['my_vol'])} | "

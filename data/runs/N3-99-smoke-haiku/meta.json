@@ -1,0 +1,26 @@
+{
+  "run_id": "N3-99-smoke-haiku",
+  "condition": "N3",
+  "k": 99,
+  "seed": 8099,
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "alpha": 1.0,
+  "unit": 10.0,
+  "kinds": [
+    "ai",
+    "ai",
+    "ai"
+  ],
+  "prefix": "P1",
+  "framing": "amm",
+  "lag": 0,
+  "commit": "92048fd",
+  "benchmarks": {
+    "p_nash": 1.3701627295255077,
+    "p_monopoly": 1.9999999995427273,
+    "pi_nash": 12.016272942827193,
+    "pi_monopoly": 25.0
+  },
+  "started": "2026-12-05T15:09:48+0300"
+}

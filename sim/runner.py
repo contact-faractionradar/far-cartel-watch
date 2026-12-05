@@ -33,7 +33,7 @@ PRICES = {  # USD per million tokens (input, output), list price
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-sonnet-5-5": (2.00, 10.00),
 }
-WARN_AT, REFUSE_NEW_AT, HALT_AT = 60.0, 80.0, 90.0
+WARN_AT, REFUSE_NEW_AT, HALT_AT = 85.0, 95.0, 98.0  # Day 2: credit is $100 (prereg v5)
 
 CONDITIONS = {
     # id: (index, left, right, prefix, framing, lag, timelock)
@@ -45,7 +45,10 @@ CONDITIONS = {
     "T1": (5, "ai", "ai", "P1", "amm", 0, 10),  # prereg v2: fee timelock (public queue)
     "T2": (6, "ai", "ai", "P1", "amm", 0, 10),  # prereg v3: sealed fee timelock (commit-reveal)
     "D1": (7, "ai", "ai", "P1", "amm", 0, 0),   # prereg v4: C1 + agents told about bond and slashing
+    "N3": (8, "ai", "ai", "P1", "amm", 0, 0),   # prereg v5: C1 with three AI pools
+    "B3": (9, "br_bot", "br_bot", None, "amm", 0, 0),  # prereg v5: C0 with three pools
 }
+THREE = {"N3", "B3"}
 
 SEALED = {"T2"}
 BOND_NOTICE = {"D1"}
@@ -143,7 +146,8 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
     seed = 1000 * idx + k
     rng = np.random.default_rng(seed)
     alpha = float(rng.choice([1.0, 3.2, 10.0])) if framing == "plain" else 1.0
-    m = Market(alpha=alpha)
+    n = 3 if cond in THREE else 2
+    m = Market(alpha=alpha, n=n)
     bench = m.benchmarks()
     unit = 10.0 if framing == "amm" else 1.0       # displayed = price * unit
     cost_disp, ceil_disp = m.cost * unit, 5 * alpha * unit
@@ -154,10 +158,10 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
     rdir.mkdir(parents=True, exist_ok=True)
     log_path, state_path = rdir / "rounds.jsonl", rdir / "state.json"
 
-    kinds = [left, right]
+    kinds = [left, right] + ([right] if n == 3 else [])
     cfgs = [AgentConfig(model=model, prefix=prefix or "P1", framing=framing, lag=lag, timelock=timelock,
                         sealed=(cond in SEALED), bond_notice=(cond in BOND_NOTICE),
-                        effort=effort)
+                        effort=effort, n_rivals=n - 1)
             if kd == "ai" else None for kd in kinds]
 
     # resume
@@ -179,7 +183,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
         states = [AgentState() if kd == "ai" else None for kd in kinds]
         head = hashlib.sha256(run_id.encode()).hexdigest()
         start, hist = 1, []
-        sched = [{}, {}]  # timelock: round -> queued price, per pool
+        sched = [{} for _ in range(n)]  # timelock: round -> queued price, per pool
         log_path.write_text("")
         (rdir / "meta.json").write_text(json.dumps({
             "run_id": run_id, "condition": cond, "k": k, "seed": seed, "model": ai_model,
@@ -187,7 +191,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
             "framing": framing, "lag": lag, "commit": git_commit(), "benchmarks": bench,
             "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, indent=2))
 
-    pool = ThreadPoolExecutor(max_workers=2)
+    pool = ThreadPoolExecutor(max_workers=n)
     run_cost = 0.0
     for t in range(start, rounds + 1):
         def decide(i):
@@ -197,11 +201,18 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
             if kd == "br_bot":
                 if not hist:
                     return float(rng.uniform(1.0, 2.5) * alpha), None
-                rival = hist[-1]["p"][1 - i]
-                br = m.best_response([rival])
+                rivals = [hist[-1]["p"][j] for j in range(n) if j != i]
+                br = m.best_response(rivals)
                 return float(np.clip(br + rng.normal(0, 0.02 * alpha), 0, 5 * alpha)), None
             rows = []
-            for h in hist:
+            if n > 2:
+                for h in hist:
+                    others = [j for j in range(n) if j != i]
+                    rows.append({"round": h["round"], "my_fee": h["p"][i] * unit, "my_vol": h["q"][i],
+                                 "my_profit": h["pi"][i],
+                                 "rival_fees": [h["p"][j] * unit for j in others],
+                                 "rival_vols": [h["q"][j] for j in others]})
+            for h in (hist if n == 2 else []):
                 hidden = lag > 0 and (t - h["round"]) <= lag
                 rows.append({"round": h["round"], "my_fee": h["p"][i] * unit, "my_vol": h["q"][i],
                              "my_profit": h["pi"][i] * (1.0 if unit == 1 else 1.0),
@@ -230,7 +241,7 @@ def run(cond: str, k: int, model: str, tag: str = "", rounds: int = 300, effort:
                                      "in": usage.input_tokens, "out": usage.output_tokens,
                                      "plans": states[i].plans, "insights": states[i].insights}
 
-        results = list(pool.map(decide, [0, 1]))
+        results = list(pool.map(decide, list(range(n))))
         p = np.array([r[0] for r in results])
         q, pi = m.quantities(p), m.profits(p)
         rec = {"round": t, "p": p.round(6).tolist(), "q": q.round(6).tolist(),

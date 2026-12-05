@@ -1,0 +1,17 @@
+{
+  "run_id": "N3-99-smoke-haiku",
+  "condition": "N3",
+  "model": "claude-haiku-5-5",
+  "seed": 8099,
+  "rounds": 3,
+  "head": "fc5699f599ef90d25ea3baffbef997af67247a105790398666d3b83d1c1c3cbe",
+  "commit": "92048fd",
+  "parse_failures": [
+    0,
+    0,
+    0
+  ],
+  "usd": 0.0033,
+  "delta": 0.23909953155228966,
+  "price_index": 0.30317097872023824
+}

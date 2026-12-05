@@ -184,7 +184,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
     state_path = rdir / "state.json"
     sealed = cond in runner.SEALED
     cfgs = [AgentConfig(model=model, prefix=prefix, framing=framing, timelock=timelock, sealed=sealed,
-                        effort=effort) for _ in range(2)]
+                        bond_notice=(cond in runner.BOND_NOTICE), effort=effort) for _ in range(2)]
     reveals = [{}, {}]  # hook round -> (fee, salt hex); local secret until the reveal
 
     if state_path.exists():
@@ -329,7 +329,7 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--chain", required=True, choices=list(RPC))
-    ap.add_argument("--cond", default="C1", choices=["C1", "T1", "T2"])
+    ap.add_argument("--cond", default="C1", choices=["C1", "T1", "T2", "D1"])
     ap.add_argument("--k", type=int, default=1)
     ap.add_argument("--rounds", type=int, default=200)
     ap.add_argument("--model", default="claude-sonnet-5-5")
