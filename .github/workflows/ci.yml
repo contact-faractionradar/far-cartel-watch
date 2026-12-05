@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  contracts:
+    name: Hook tests (unit, fuzz, invariant)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install pinned dependencies (contracts/foundry.lock)
+        run: bash scripts/install_contract_deps.sh
+      - name: forge test
+        working-directory: contracts
+        run: forge test -vv
+
+  evidence:
+    name: Evidence (HCS pre-registration, hash chains, statistics)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # verify.py checks files against the commit before each HCS post
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - name: Verify the public record on Hedera (mirror node)
+        run: python verify.py
+      - name: Recompute the pre-registered tests
+        run: |
+          cp analysis/results.json /tmp/committed.json
+          python analysis/stats.py
+          python - <<'PY'
+          import json
+          a = json.load(open("/tmp/committed.json"))["tests"]
+          b = json.load(open("analysis/results.json"))["tests"]
+          for h in a:
+              assert abs(a[h]["p"] - b[h]["p"]) < 1e-12, h
+          print("pre-registered p-values reproduce:", {h: round(b[h]["p"], 4) for h in b})
+          PY
