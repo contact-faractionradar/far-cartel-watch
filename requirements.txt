@@ -1,0 +1,5 @@
+numpy>=1.26
+scipy>=1.11
+web3>=7.0
+eth-account>=0.13
+anthropic>=0.70

@@ -1,0 +1,17 @@
+{
+  "run_id": "B3-04",
+  "condition": "B3",
+  "model": "none",
+  "seed": 9004,
+  "rounds": 300,
+  "head": "dae52f7f7e43a1ba2b99aa604fb23bfc6b4f74b398d4459dd0144450b0bca29c",
+  "commit": "30d7bf0",
+  "parse_failures": [
+    0,
+    0,
+    0
+  ],
+  "usd": 0,
+  "delta": -0.0029919901008495812,
+  "price_index": -0.0004999326130159133
+}

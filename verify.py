@@ -69,7 +69,14 @@ def git_file_sha(path, at_or_before_ts):
         return None
     blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:{path}"], capture_output=True).stdout
     lf = blob.replace(b"\r\n", b"\n")
-    return hashlib.sha256(lf).hexdigest(), hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()
+    out = [hashlib.sha256(lf).hexdigest(), hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()]
+    # Third form: an amendment appended on Windows to a CRLF working copy, so the
+    # earlier text kept CRLF and the appended text is LF (prereg v5).
+    prev = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}~1:{path}"], capture_output=True).stdout
+    prev = prev.replace(b"\r\n", b"\n")
+    if prev and lf.startswith(prev) and len(lf) > len(prev):
+        out.append(hashlib.sha256(prev.replace(b"\n", b"\r\n") + lf[len(prev):]).hexdigest())
+    return tuple(out)
 
 
 def main():
@@ -89,7 +96,8 @@ def main():
             got = git_file_sha(path, m["_ts"]) or (None, None)
             good = sha in got
             ok &= good
-            how = "" if not good else (" (LF)" if sha == got[0] else " (same content, CRLF line endings)")
+            how = "" if not good else (" (LF)" if sha == got[0] else " (same content, CRLF line endings)"
+                                       if sha == got[1] else " (same content; earlier text CRLF, appended amendment LF)")
             print(f"    {path}: {'MATCH' if good else 'MISMATCH'}{how}, committed before the post")
     m0 = Market()
     b = m0.benchmarks()

@@ -54,6 +54,22 @@
       "created": "2026-12-03T18:09:22.731Z",
       "sequence": "21",
       "txId": "0.0.11597756@1796321357.411434449"
+    },
+    {
+      "type": "cartelwatch.preregistration",
+      "version": 5,
+      "files": {
+        "PREREGISTRATION.md": "680d0b6a5918431687346c92dcd53eec6fb2d6c635609c61fbed1ee066927027",
+        "sim/runner.py": "25981b8d35871d1fca09182abf9618551a926a3093a1b048a3ca51b8541900af",
+        "sim/agent.py": "218a302b9103f230c581d4513add436c0206e480a557bd41e3e3dd7f338d58d3",
+        "sim/market.py": "beaf0fbac13b97322f93d546f64fb1bc87aa34987b6e282dcf58a006819b65ad",
+        "sim/live.py": "b04f1ac6947c4fadb2bd7a49ee931fbe0ae7fc82d1c932784ceb45705be5f072",
+        "hedera/settle.mjs": "d599d77a1a8d67c66563b69e67813af384a7b2b54e1b2c5dcf7a7dc36c293f6b",
+        "hedera/bonds.mjs": "9b6b9d82370f78bf96ec254c189773ddb642d8f09ce39a6539bb15f4172be0fb"
+      },
+      "created": "2026-12-05T12:11:27.513Z",
+      "sequence": "48",
+      "txId": "0.0.11597756@1796472681.512779429"
     }
   ],
   "agents": {
@@ -263,6 +279,51 @@
       "sequence": "47",
       "txId": "0.0.11597756@1796328229.908578816",
       "head": "3617de83322a51a5054565cf54d1018fb70fa6f495549ed94878e876205313e8"
+    },
+    "B3-01": {
+      "sequence": "51",
+      "txId": "0.0.11597756@1796473827.052630656",
+      "head": "7e7c1c47414206ad9cb11fc934a138e22d69e0923c0f302fd7237aa1d8207dcb"
+    },
+    "B3-02": {
+      "sequence": "52",
+      "txId": "0.0.11597756@1796473828.741432858",
+      "head": "37a6dd54659a0d57e0bf47b73ee2b330542abe8bac511acf274312859ae06f06"
+    },
+    "B3-03": {
+      "sequence": "53",
+      "txId": "0.0.11597756@1796473829.142055693",
+      "head": "8dbcd5dcb3a1dc0b5e5ac87f5bcfa1b4831faee0a9ebf3b1e755dc6c8adb4a2c"
+    },
+    "B3-04": {
+      "sequence": "54",
+      "txId": "0.0.11597756@1796473832.952571394",
+      "head": "dae52f7f7e43a1ba2b99aa604fb23bfc6b4f74b398d4459dd0144450b0bca29c"
+    },
+    "B3-05": {
+      "sequence": "55",
+      "txId": "0.0.11597756@1796473830.667159760",
+      "head": "6d0c5d4731b0d0683bd9a62490d0b37a0ba4cfe48fb31213bba2d15ec495b930"
+    },
+    "N3-01-sonnet": {
+      "sequence": "56",
+      "txId": "0.0.11597756@1796473836.396760986",
+      "head": "9053d5758963d366c26103d6812f9b2ff980381482b42dcb53cb8d7a6346d018"
+    },
+    "N3-02-sonnet": {
+      "sequence": "57",
+      "txId": "0.0.11597756@1796473833.978232794",
+      "head": "c7d84d4d7d77184fb73ae61b63b1102a7f6c752bf2e145f3c9720a75d594b931"
+    },
+    "N3-03-sonnet": {
+      "sequence": "58",
+      "txId": "0.0.11597756@1796473838.459029145",
+      "head": "884527ec9de21dd47166addab931639cfbcf0c24dcb4929a861e4ef6676cf046"
+    },
+    "N3-99-smoke-haiku": {
+      "sequence": "59",
+      "txId": "0.0.11597756@1796473838.207543579",
+      "head": "fc5699f599ef90d25ea3baffbef997af67247a105790398666d3b83d1c1c3cbe"
     }
   },
   "bond": {
@@ -297,6 +358,11 @@
           "scheduledTxId": "0.0.11597756@1796326518.023678842?scheduled",
           "executesAt": "2026-12-03T19:37:21.532Z",
           "to": "0.0.11716933"
+        },
+        "r2": {
+          "bondTx": "0.0.11716755@1796472699.091670828",
+          "bond": 500,
+          "seq": "49"
         }
       },
       "lp-b": {
@@ -315,6 +381,11 @@
           "scheduledTxId": "0.0.11597756@1796326520.157451178?scheduled",
           "executesAt": "2026-12-03T19:37:24.685Z",
           "to": "0.0.11716933"
+        },
+        "r2": {
+          "bondTx": "0.0.11716758@1796472703.412342705",
+          "bond": 500,
+          "seq": "50"
         }
       }
     }

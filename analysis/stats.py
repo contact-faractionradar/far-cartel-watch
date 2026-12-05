@@ -28,7 +28,7 @@ def load():
             continue
         if s["condition"] == "C0" and rid not in C0_KEEP:
             continue
-        if s["condition"] != "C0" and s["model"] != "claude-sonnet-5-5":
+        if s["condition"] not in ("C0", "B3") and s["model"] != "claude-sonnet-5-5":
             continue
         out.setdefault(s["condition"], []).append(s)
     return out
@@ -55,7 +55,7 @@ def main():
     P = {c: [r["price_index"] for r in v] for c, v in R.items()}
     res = {"conditions": {}, "tests": {}}
     print(f"{'cond':5s} {'n':>2s} {'Delta mean':>10s} {'Delta per run':40s} {'P mean':>7s}")
-    for c in ["C0", "C1", "C2", "C3", "C4", "T1", "T2", "D1"]:
+    for c in ["C0", "C1", "C2", "C3", "C4", "T1", "T2", "D1", "B3", "N3"]:
         if c not in D:
             continue
         res["conditions"][c] = {"n": len(D[c]), "delta": D[c], "price_index": P[c],
@@ -70,6 +70,8 @@ def main():
     ]
     if "D1" in D:
         tests.append(("H5", "Delta(D1) < Delta(C1)", D["C1"], D["D1"]))
+    if "N3" in D:  # prereg v5
+        tests.append(("H6", "Delta(N3) > Delta(B3)", D["N3"], D["B3"]))
     print()
     for h, desc, x, y in tests:
         p, tot = perm_p(x, y)

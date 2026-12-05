@@ -1,0 +1,26 @@
+{
+  "run_id": "B3-01",
+  "condition": "B3",
+  "k": 1,
+  "seed": 9001,
+  "model": "none",
+  "effort": "low",
+  "alpha": 1.0,
+  "unit": 10.0,
+  "kinds": [
+    "br_bot",
+    "br_bot",
+    "br_bot"
+  ],
+  "prefix": null,
+  "framing": "amm",
+  "lag": 0,
+  "commit": "30d7bf0",
+  "benchmarks": {
+    "p_nash": 1.3701627295255077,
+    "p_monopoly": 1.9999999995427273,
+    "pi_nash": 12.016272942827193,
+    "pi_monopoly": 25.0
+  },
+  "started": "2026-12-05T15:11:36+0300"
+}
