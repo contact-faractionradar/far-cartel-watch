@@ -10,7 +10,7 @@ our full account.
    Anthropic API. Their prompts are in [`sim/agent.py`](sim/agent.py); every
    reply they gave is in `data/runs/*/rounds.jsonl` and `data/live/*/rounds.jsonl`.
 2. **AI as a development tool.** Claude Code (Anthropic's coding agent,
-   model Claude Opus 5.5) was the main development tool.
+   model Claude Opus 5.5).
 
 ## Who did what
 
