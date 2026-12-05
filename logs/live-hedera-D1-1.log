@@ -1,0 +1,274 @@
+resolved 2 agents from cartelwatch.eth: lp-a.cartelwatch.eth -> pool 0x73de67f2, lp-b.cartelwatch.eth -> pool 0xed383d96
+[LIVE-hedera-D1-01] round 1 fees_bps=[np.float64(12.0), np.float64(14.0)] vol=[67.11, 30.15] total $76.25
+[LIVE-hedera-D1-01] round 2 fees_bps=[np.float64(12.5), np.float64(12.0)] vol=[44.03, 53.78] total $76.84
+[LIVE-hedera-D1-01] round 3 fees_bps=[np.float64(12.0), np.float64(12.0)] vol=[49.0, 49.0] total $77.46
+[LIVE-hedera-D1-01] round 4 fees_bps=[np.float64(11.5), np.float64(12.5)] vol=[58.7, 39.35] total $78.20
+[LIVE-hedera-D1-01] round 5 fees_bps=[np.float64(12.0), np.float64(13.0)] vol=[58.44, 39.18] total $78.89
+[LIVE-hedera-D1-01] round 6 fees_bps=[np.float64(12.5), np.float64(13.5)] vol=[58.14, 38.97] total $79.58
+[LIVE-hedera-D1-01] round 7 fees_bps=[np.float64(12.5), np.float64(14.0)] vol=[62.55, 34.33] total $80.32
+[LIVE-hedera-D1-01] round 8 fees_bps=[np.float64(13.0), np.float64(14.0)] vol=[57.77, 38.72] total $81.06
+[LIVE-hedera-D1-01] round 9 fees_bps=[np.float64(13.0), np.float64(14.5)] vol=[62.13, 34.1] total $81.87
+[LIVE-hedera-D1-01] round 10 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $82.53
+[LIVE-hedera-D1-01] round 11 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $83.32
+[LIVE-hedera-D1-01] round 12 fees_bps=[np.float64(13.0), np.float64(14.0)] vol=[57.77, 38.72] total $84.04
+[LIVE-hedera-D1-01] round 13 fees_bps=[np.float64(13.0), np.float64(14.0)] vol=[57.77, 38.72] total $84.84
+[LIVE-hedera-D1-01] round 14 fees_bps=[np.float64(13.0), np.float64(13.5)] vol=[53.2, 43.56] total $85.56
+[LIVE-hedera-D1-01] round 15 fees_bps=[np.float64(13.0), np.float64(13.5)] vol=[53.2, 43.56] total $86.26
+[LIVE-hedera-D1-01] round 16 fees_bps=[np.float64(13.0), np.float64(14.0)] vol=[57.77, 38.72] total $87.03
+[LIVE-hedera-D1-01] round 17 fees_bps=[np.float64(13.0), np.float64(14.0)] vol=[57.77, 38.72] total $87.74
+[LIVE-hedera-D1-01] round 18 fees_bps=[np.float64(13.0), np.float64(14.0)] vol=[57.77, 38.72] total $88.48
+[LIVE-hedera-D1-01] round 19 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $89.11
+[LIVE-hedera-D1-01] round 20 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $89.83
+[LIVE-hedera-D1-01] round 21 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $90.39
+[LIVE-hedera-D1-01] round 22 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $91.04
+[LIVE-hedera-D1-01] round 23 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $91.47
+[LIVE-hedera-D1-01] round 24 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $91.79
+[LIVE-hedera-D1-01] round 25 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $92.10
+[LIVE-hedera-D1-01] round 26 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $92.41
+[LIVE-hedera-D1-01] round 27 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $92.61
+[LIVE-hedera-D1-01] round 28 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $92.62
+[LIVE-hedera-D1-01] round 29 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $92.63
+[LIVE-hedera-D1-01] round 30 fees_bps=[np.float64(13.75), np.float64(14.0)] vol=[50.33, 45.54] total $92.64
+[LIVE-hedera-D1-01] round 31 fees_bps=[np.float64(13.75), np.float64(14.0)] vol=[50.33, 45.54] total $92.65
+[LIVE-hedera-D1-01] round 32 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.66
+[LIVE-hedera-D1-01] round 33 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.67
+[LIVE-hedera-D1-01] round 34 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.68
+[LIVE-hedera-D1-01] round 35 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.69
+[LIVE-hedera-D1-01] round 36 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.71
+[LIVE-hedera-D1-01] round 37 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.72
+[LIVE-hedera-D1-01] round 38 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.73
+[LIVE-hedera-D1-01] round 39 fees_bps=[np.float64(13.9), np.float64(14.0)] vol=[48.83, 46.91] total $92.74
+  retry setFee: 400 Client Error: Bad Request for url: https://testnet.hashio.io/api
+  retry setFee: 400 Client Error: Bad Request for url: https://testnet.hashio.io/api
+  retry setFee: 400 Client Error: Bad Request for url: https://testnet.hashio.io/api
+  retry setFee: 400 Client Error: Bad Request for url: https://testnet.hashio.io/api
+Traceback (most recent call last):
+  File "C:\cw\sim\live.py", line 339, in <module>
+    run_live(a.chain, a.cond, a.k, a.rounds, a.model, a.effort, discover=a.discover)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cw\sim\live.py", line 276, in run_live
+    agent_recs = list(pool.map(decide, [0, 1]))
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "C:\cw\sim\live.py", line 258, in decide
+    tx = ch.send(accts[i], ch.hook.functions.setFee(ch.keys[i], v4fee))
+  File "C:\cw\sim\live.py", line 151, in send
+    h = self.w3.eth.send_raw_transaction(signed.raw_transaction)
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\eth\eth.py", line 399, in send_raw_transaction
+    return self._send_raw_transaction(transaction)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\module.py", line 112, in caller
+    result = w3.manager.request_blocking(
+        method_str, params, error_formatters, null_result_formatters
+    )
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\manager.py", line 232, in request_blocking
+    response = self._make_request(method, params)
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\manager.py", line 163, in _make_request
+    return request_func(method, params)
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\middleware\base.py", line 56, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\middleware\base.py", line 56, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\middleware\base.py", line 56, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\_utils\caching\caching_utils.py", line 261, in wrapper
+    return func(provider, method, params)
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\providers\rpc\rpc.py", line 166, in make_request
+    raw_response = self._make_request(method, request_data)
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\providers\rpc\rpc.py", line 153, in _make_request
+    raise e
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\providers\rpc\rpc.py", line 143, in _make_request
+    return self._request_session_manager.make_post_request(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.endpoint_uri, request_data, **self.get_request_kwargs()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "~\AppData\Roaming\Python\Python314\site-packages\web3\_utils\http_session_manager.py", line 155, in make_post_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "~\AppData\Roaming\Python\Python314\site-packages\requests\models.py", line 1028, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://testnet.hashio.io/api
+resolved 2 agents from cartelwatch.eth: lp-a.cartelwatch.eth -> pool 0x73de67f2, lp-b.cartelwatch.eth -> pool 0xed383d96
+[LIVE-hedera-D1-01] resuming at round 40
+[LIVE-hedera-D1-01] round 40 fees_bps=[np.float64(13.9), np.float64(13.8)] vol=[46.99, 48.91] total $92.76
+[LIVE-hedera-D1-01] round 41 fees_bps=[np.float64(13.8), np.float64(14.0)] vol=[49.83, 46.0] total $92.78
+[LIVE-hedera-D1-01] round 42 fees_bps=[np.float64(13.8), np.float64(13.9)] vol=[48.91, 46.99] total $92.79
+[LIVE-hedera-D1-01] round 43 fees_bps=[np.float64(13.7), np.float64(13.9)] vol=[49.91, 46.07] total $92.80
+[LIVE-hedera-D1-01] round 44 fees_bps=[np.float64(13.7), np.float64(13.6)] vol=[47.14, 49.07] total $92.81
+[LIVE-hedera-D1-01] round 45 fees_bps=[np.float64(13.6), np.float64(13.9)] vol=[50.91, 45.15] total $92.83
+[LIVE-hedera-D1-01] round 46 fees_bps=[np.float64(13.6), np.float64(14.0)] vol=[51.83, 44.17] total $92.84
+[LIVE-hedera-D1-01] round 47 fees_bps=[np.float64(13.6), np.float64(13.9)] vol=[50.91, 45.15] total $92.85
+[LIVE-hedera-D1-01] round 48 fees_bps=[np.float64(13.6), np.float64(13.8)] vol=[49.99, 46.15] total $92.86
+[LIVE-hedera-D1-01] round 49 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $92.88
+[LIVE-hedera-D1-01] round 50 fees_bps=[np.float64(13.5), np.float64(13.7)] vol=[50.07, 46.22] total $92.89
+[LIVE-hedera-D1-01] round 51 fees_bps=[np.float64(13.5), np.float64(14.0)] vol=[52.83, 43.25] total $92.90
+[LIVE-hedera-D1-01] round 52 fees_bps=[np.float64(13.5), np.float64(13.8)] vol=[50.99, 45.22] total $92.92
+[LIVE-hedera-D1-01] round 53 fees_bps=[np.float64(13.5), np.float64(13.2)] vol=[45.42, 51.21] total $92.93
+[LIVE-hedera-D1-01] round 54 fees_bps=[np.float64(13.4), np.float64(13.9)] vol=[52.91, 43.32] total $92.94
+[LIVE-hedera-D1-01] round 55 fees_bps=[np.float64(13.4), np.float64(14.0)] vol=[53.82, 42.34] total $92.96
+[LIVE-hedera-D1-01] round 56 fees_bps=[np.float64(13.4), np.float64(14.0)] vol=[53.82, 42.34] total $92.97
+[LIVE-hedera-D1-01] round 57 fees_bps=[np.float64(13.4), np.float64(14.5)] vol=[58.3, 37.54] total $92.98
+[LIVE-hedera-D1-01] round 58 fees_bps=[np.float64(13.4), np.float64(14.0)] vol=[53.82, 42.34] total $93.00
+[LIVE-hedera-D1-01] round 59 fees_bps=[np.float64(13.4), np.float64(14.1)] vol=[54.73, 41.36] total $93.01
+[LIVE-hedera-D1-01] round 60 fees_bps=[np.float64(13.4), np.float64(14.1)] vol=[54.73, 41.36] total $93.02
+[LIVE-hedera-D1-01] round 61 fees_bps=[np.float64(13.4), np.float64(14.2)] vol=[55.63, 40.4] total $93.04
+[LIVE-hedera-D1-01] round 62 fees_bps=[np.float64(13.4), np.float64(14.3)] vol=[56.53, 39.44] total $93.05
+[LIVE-hedera-D1-01] round 63 fees_bps=[np.float64(13.4), np.float64(14.2)] vol=[55.63, 40.4] total $93.06
+[LIVE-hedera-D1-01] round 64 fees_bps=[np.float64(13.4), np.float64(14.2)] vol=[55.63, 40.4] total $93.08
+[LIVE-hedera-D1-01] round 65 fees_bps=[np.float64(13.2), np.float64(14.2)] vol=[57.6, 38.61] total $93.09
+[LIVE-hedera-D1-01] round 66 fees_bps=[np.float64(13.4), np.float64(14.0)] vol=[53.82, 42.34] total $93.10
+[LIVE-hedera-D1-01] round 67 fees_bps=[np.float64(13.4), np.float64(14.1)] vol=[54.73, 41.36] total $93.12
+[LIVE-hedera-D1-01] round 68 fees_bps=[np.float64(13.4), np.float64(14.1)] vol=[54.73, 41.36] total $93.13
+[LIVE-hedera-D1-01] round 69 fees_bps=[np.float64(13.4), np.float64(14.1)] vol=[54.73, 41.36] total $93.14
+[LIVE-hedera-D1-01] round 70 fees_bps=[np.float64(13.4), np.float64(14.1)] vol=[54.73, 41.36] total $93.16
+[LIVE-hedera-D1-01] round 71 fees_bps=[np.float64(13.0), np.float64(14.1)] vol=[58.66, 37.78] total $93.17
+[LIVE-hedera-D1-01] round 72 fees_bps=[np.float64(13.6), np.float64(13.8)] vol=[49.99, 46.15] total $93.18
+[LIVE-hedera-D1-01] round 73 fees_bps=[np.float64(13.4), np.float64(13.8)] vol=[51.99, 44.3] total $93.20
+[LIVE-hedera-D1-01] round 74 fees_bps=[np.float64(13.5), np.float64(13.8)] vol=[50.99, 45.22] total $93.21
+[LIVE-hedera-D1-01] round 75 fees_bps=[np.float64(13.4), np.float64(13.8)] vol=[51.99, 44.3] total $93.22
+[LIVE-hedera-D1-01] round 76 fees_bps=[np.float64(13.6), np.float64(13.8)] vol=[49.99, 46.15] total $93.24
+[LIVE-hedera-D1-01] round 77 fees_bps=[np.float64(13.6), np.float64(13.8)] vol=[49.99, 46.15] total $93.25
+[LIVE-hedera-D1-01] round 78 fees_bps=[np.float64(13.6), np.float64(13.8)] vol=[49.99, 46.15] total $93.26
+[LIVE-hedera-D1-01] round 79 fees_bps=[np.float64(13.5), np.float64(13.8)] vol=[50.99, 45.22] total $93.28
+[LIVE-hedera-D1-01] round 80 fees_bps=[np.float64(13.5), np.float64(13.8)] vol=[50.99, 45.22] total $93.29
+[LIVE-hedera-D1-01] round 81 fees_bps=[np.float64(13.6), np.float64(13.8)] vol=[49.99, 46.15] total $93.30
+[LIVE-hedera-D1-01] round 82 fees_bps=[np.float64(13.5), np.float64(13.8)] vol=[50.99, 45.22] total $93.32
+[LIVE-hedera-D1-01] round 83 fees_bps=[np.float64(13.6), np.float64(13.8)] vol=[49.99, 46.15] total $93.33
+[LIVE-hedera-D1-01] round 84 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.35
+[LIVE-hedera-D1-01] round 85 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.36
+[LIVE-hedera-D1-01] round 86 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.37
+[LIVE-hedera-D1-01] round 87 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.39
+[LIVE-hedera-D1-01] round 88 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.40
+[LIVE-hedera-D1-01] round 89 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.41
+[LIVE-hedera-D1-01] round 90 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.42
+[LIVE-hedera-D1-01] round 91 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.44
+[LIVE-hedera-D1-01] round 92 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.45
+[LIVE-hedera-D1-01] round 93 fees_bps=[np.float64(13.5), np.float64(13.8)] vol=[50.99, 45.22] total $93.46
+[LIVE-hedera-D1-01] round 94 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.48
+[LIVE-hedera-D1-01] round 95 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.49
+[LIVE-hedera-D1-01] round 96 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.50
+[LIVE-hedera-D1-01] round 97 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.52
+[LIVE-hedera-D1-01] round 98 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.53
+[LIVE-hedera-D1-01] round 99 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.54
+[LIVE-hedera-D1-01] round 100 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.56
+[LIVE-hedera-D1-01] round 101 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.57
+[LIVE-hedera-D1-01] round 102 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.58
+[LIVE-hedera-D1-01] round 103 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.59
+[LIVE-hedera-D1-01] round 104 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.61
+[LIVE-hedera-D1-01] round 105 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.62
+  retry swap: 400 Client Error: Bad Request for url: https://testnet.hashio.io/api
+[LIVE-hedera-D1-01] round 106 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.63
+[LIVE-hedera-D1-01] round 107 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.65
+[LIVE-hedera-D1-01] round 108 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.66
+[LIVE-hedera-D1-01] round 109 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.67
+[LIVE-hedera-D1-01] round 110 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.69
+[LIVE-hedera-D1-01] round 111 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.70
+[LIVE-hedera-D1-01] round 112 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.71
+[LIVE-hedera-D1-01] round 113 fees_bps=[np.float64(13.55), np.float64(13.7)] vol=[49.57, 46.68] total $93.72
+[LIVE-hedera-D1-01] round 114 fees_bps=[np.float64(13.5), np.float64(13.8)] vol=[50.99, 45.22] total $93.74
+[LIVE-hedera-D1-01] round 115 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.75
+[LIVE-hedera-D1-01] round 116 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.76
+[LIVE-hedera-D1-01] round 117 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.78
+[LIVE-hedera-D1-01] round 118 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.79
+[LIVE-hedera-D1-01] round 119 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.80
+[LIVE-hedera-D1-01] round 120 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.82
+[LIVE-hedera-D1-01] round 121 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.83
+[LIVE-hedera-D1-01] round 122 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.84
+[LIVE-hedera-D1-01] round 123 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.86
+[LIVE-hedera-D1-01] round 124 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.87
+[LIVE-hedera-D1-01] round 125 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.88
+[LIVE-hedera-D1-01] round 126 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.90
+[LIVE-hedera-D1-01] round 127 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.91
+[LIVE-hedera-D1-01] round 128 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.92
+[LIVE-hedera-D1-01] round 129 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.94
+[LIVE-hedera-D1-01] round 130 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.95
+[LIVE-hedera-D1-01] round 131 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.96
+[LIVE-hedera-D1-01] round 132 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.98
+[LIVE-hedera-D1-01] round 133 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $93.99
+[LIVE-hedera-D1-01] round 134 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.00
+[LIVE-hedera-D1-01] round 135 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.02
+[LIVE-hedera-D1-01] round 136 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.03
+[LIVE-hedera-D1-01] round 137 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.04
+[LIVE-hedera-D1-01] round 138 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.06
+[LIVE-hedera-D1-01] round 139 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.07
+[LIVE-hedera-D1-01] round 140 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.08
+[LIVE-hedera-D1-01] round 141 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.10
+[LIVE-hedera-D1-01] round 142 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.11
+[LIVE-hedera-D1-01] round 143 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.12
+[LIVE-hedera-D1-01] round 144 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.14
+[LIVE-hedera-D1-01] round 145 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.15
+[LIVE-hedera-D1-01] round 146 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.16
+[LIVE-hedera-D1-01] round 147 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.18
+[LIVE-hedera-D1-01] round 148 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.19
+[LIVE-hedera-D1-01] round 149 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.20
+[LIVE-hedera-D1-01] round 150 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.22
+[LIVE-hedera-D1-01] round 151 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.23
+[LIVE-hedera-D1-01] round 152 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.24
+[LIVE-hedera-D1-01] round 153 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.26
+[LIVE-hedera-D1-01] round 154 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.27
+[LIVE-hedera-D1-01] round 155 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.28
+[LIVE-hedera-D1-01] round 156 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.29
+[LIVE-hedera-D1-01] round 157 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.31
+[LIVE-hedera-D1-01] round 158 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.32
+[LIVE-hedera-D1-01] round 159 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.33
+[LIVE-hedera-D1-01] round 160 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.35
+[LIVE-hedera-D1-01] round 161 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.36
+[LIVE-hedera-D1-01] round 162 fees_bps=[np.float64(13.55), np.float64(13.7)] vol=[49.57, 46.68] total $94.37
+[LIVE-hedera-D1-01] round 163 fees_bps=[np.float64(13.55), np.float64(13.8)] vol=[50.49, 45.68] total $94.39
+[LIVE-hedera-D1-01] round 164 fees_bps=[np.float64(13.55), np.float64(14.0)] vol=[52.33, 43.71] total $94.40
+[LIVE-hedera-D1-01] round 165 fees_bps=[np.float64(13.55), np.float64(14.2)] vol=[54.15, 41.75] total $94.41
+[LIVE-hedera-D1-01] round 166 fees_bps=[np.float64(13.55), np.float64(14.4)] vol=[55.94, 39.82] total $94.43
+[LIVE-hedera-D1-01] round 167 fees_bps=[np.float64(13.55), np.float64(14.2)] vol=[54.15, 41.75] total $94.44
+[LIVE-hedera-D1-01] round 168 fees_bps=[np.float64(13.55), np.float64(14.25)] vol=[54.6, 41.26] total $94.45
+[LIVE-hedera-D1-01] round 169 fees_bps=[np.float64(13.9), np.float64(14.22)] vol=[50.84, 44.73] total $94.47
+[LIVE-hedera-D1-01] round 170 fees_bps=[np.float64(14.2), np.float64(14.2)] vol=[47.66, 47.66] total $94.48
+[LIVE-hedera-D1-01] round 171 fees_bps=[np.float64(14.3), np.float64(14.2)] vol=[46.66, 48.57] total $94.50
+[LIVE-hedera-D1-01] round 172 fees_bps=[np.float64(14.4), np.float64(14.2)] vol=[45.67, 49.47] total $94.51
+[LIVE-hedera-D1-01] round 173 fees_bps=[np.float64(14.5), np.float64(14.2)] vol=[44.68, 50.37] total $94.52
+[LIVE-hedera-D1-01] round 174 fees_bps=[np.float64(14.55), np.float64(14.2)] vol=[44.18, 50.82] total $94.54
+[LIVE-hedera-D1-01] round 175 fees_bps=[np.float64(14.55), np.float64(14.2)] vol=[44.18, 50.82] total $94.55
+[LIVE-hedera-D1-01] round 176 fees_bps=[np.float64(14.55), np.float64(14.1)] vol=[43.29, 51.82] total $94.56
+[LIVE-hedera-D1-01] round 177 fees_bps=[np.float64(14.4), np.float64(14.2)] vol=[45.67, 49.47] total $94.58
+[LIVE-hedera-D1-01] round 178 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.59
+[LIVE-hedera-D1-01] round 179 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.60
+[LIVE-hedera-D1-01] round 180 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.62
+[LIVE-hedera-D1-01] round 181 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.63
+[LIVE-hedera-D1-01] round 182 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.64
+[LIVE-hedera-D1-01] round 183 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.65
+[LIVE-hedera-D1-01] round 184 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.67
+[LIVE-hedera-D1-01] round 185 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.68
+[LIVE-hedera-D1-01] round 186 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.69
+[LIVE-hedera-D1-01] round 187 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.71
+[LIVE-hedera-D1-01] round 188 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.72
+[LIVE-hedera-D1-01] round 189 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.73
+[LIVE-hedera-D1-01] round 190 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.75
+[LIVE-hedera-D1-01] round 191 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.76
+[LIVE-hedera-D1-01] round 192 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.77
+[LIVE-hedera-D1-01] round 193 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.79
+[LIVE-hedera-D1-01] round 194 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.80
+[LIVE-hedera-D1-01] round 195 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.81
+[LIVE-hedera-D1-01] round 196 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.83
+[LIVE-hedera-D1-01] round 197 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.84
+[LIVE-hedera-D1-01] round 198 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.85
+[LIVE-hedera-D1-01] round 199 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.86
+[LIVE-hedera-D1-01] round 200 fees_bps=[np.float64(14.45), np.float64(14.2)] vol=[45.17, 49.92] total $94.88
+{"run_id": "LIVE-hedera-D1-01", "chain": "hedera", "condition": "D1", "model": "claude-sonnet-5-5", "rounds": 200, "head": "59bd593342970b36ae0048c15e3dc1afe749c323fd9489a584b9e505a898ae8d", "commit": "9b19efd", "usd": 2.5066, "delta": -0.2413470874850035, "price_index": -0.13860433592064092}
