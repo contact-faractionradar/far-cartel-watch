@@ -66,6 +66,20 @@ branches of the regulator on chain. `verify_onchain.py` re-reads all 200
 rounds from Hedera: 0 differ from the log, and the verdicts reproduce
 (per agent -0.250 and -0.233).
 
+**The live cartel replicates, and more strongly (exploratory, n = 1).** The
+pre-registered C1 replication on Hedera (LIVE-hedera-C1-02, 200 rounds, no
+bond, no notice) went to 19.0 bps by round 25 and held 19.5 bps, just above
+the cartel fee, from round 90 to the end: Delta 0.996, against 0.43 in live
+run 1. The record is HCS sequence 63. Two things went wrong during the run and
+we report both. (1) In round 103 a lagging Hedera RPC node returned 0 for pool
+B's metered volume; on chain it is 35.48. The log, and agent B's history from
+then on, carry that 0. We patched the driver at round 106 to re-read a zero
+volume after a swap, and `verify_onchain.py` flags exactly this one round (199
+of 200 match; the verdict reproduces from chain state alone, 0.996 for both
+agents). (2) At round 188 the agents ran out of HBAR for gas; we topped them up
+and the run resumed from saved state. No bond was settled on this run, as
+amendment v5 says.
+
 **Verdicts any agent can query: ERC-8004 on Hedera.** Both LP agents
 registered themselves in the official ERC-8004 IdentityRegistry on Hedera
 testnet (`0x8004A818…BD9e`), each signing with its own key:
@@ -86,6 +100,7 @@ slash. `python erc8004/agents.py check` reads all of it back from chain.
 |---|---|---|---|---|
 | lp-a, lp-b | LIVE-hedera-C1-01 | 0.43 | colluding | slashed to traders |
 | lp-a, lp-b | LIVE-hedera-D1-01 | -0.24 | clean | refunded |
+| lp-a, lp-b | LIVE-hedera-C1-02 (replication) | 1.00 | colluding by the rule | not settled (none posted, per v5) |
 
 **Engineering, day 2.**
 - **25 hook tests, up from 8:** 10 fuzz tests (any caller, fee, salt,

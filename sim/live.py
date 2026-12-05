@@ -293,6 +293,14 @@ def run_live(chain_name, cond, k, rounds, model, effort, timelock_override=None,
             swaps.append(h)
         vol = [ch.read(ch.hook.functions.volume(pid[i], hook_round)) / UNIT_TOKENS
                for i in range(2)]
+        # A lagging RPC node can return 0 for a pool we just swapped through
+        # (LIVE-hedera-C1-02 round 103). Re-read until the meter shows the swap.
+        for i in range(2):
+            for _ in range(20):
+                if vol[i] > 0 or int(q[i] * UNIT_TOKENS) == 0:
+                    break
+                time.sleep(2)
+                vol[i] = ch.read(ch.hook.functions.volume(pid[i], hook_round)) / UNIT_TOKENS
         qv = np.array(vol)
         pi = (p - m.cost) * qv
         adv = ch.send(reg, ch.hook.functions.advanceRound())
