@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 590" width="1280" height="590" role="img" aria-label="Cartel Watch architecture: two AI agents set fees on their own Uniswap v4 pools through one hook; an auditor reads fees and volume from chain, applies the rule pre-registered on Hedera HCS, slashes or refunds the bond with a Hedera Scheduled Transaction, and writes the verdict to the agent's ENSv2 name, which only the auditor can edit">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="90%">
+      <stop offset="0" stop-color="#1a1710"/>
+      <stop offset="1" stop-color="#060606"/>
+    </radialGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8c06a"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #ede1c5; }
+    .h { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; fill: #f3dc9e; font-size: 19px; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #b9a77d; font-size: 13px; }
+    .s { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 3px; }
+    .box { fill: #0f0d09; stroke-width: 1.5; }
+    .flow { fill: none; stroke: #e8c06a; stroke-width: 2; stroke-dasharray: 6 6; animation: flow 1.2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -12; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+  </style>
+
+  <rect width="1280" height="590" rx="18" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="1277" height="587" rx="17" fill="none" stroke="#a8761f" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="40" y="48" class="s" fill="#d9a441">HOW CARTEL WATCH WORKS</text>
+
+  <!-- 1 agents -->
+  <rect class="box" x="40" y="80" width="270" height="170" rx="12" stroke="#e8c06a"/>
+  <text x="60" y="110" class="s" fill="#d9a441">1 · AGENTS</text>
+  <text x="60" y="140" class="h">Two AI liquidity providers</text>
+  <text x="60" y="166" class="t" font-size="15">Claude Sonnet 5.5, a pool each.</text>
+  <text x="60" y="188" class="t" font-size="15">They never exchange a message.</text>
+  <text x="60" y="222" class="m">lp-a.cartelwatch.eth</text>
+  <text x="60" y="240" class="m">lp-b.cartelwatch.eth</text>
+
+  <!-- 2 market -->
+  <rect class="box" x="40" y="320" width="270" height="200" rx="12" stroke="#ff6fb5" stroke-opacity="0.8"/>
+  <text x="60" y="350" class="s" fill="#ff8fc6">2 · UNISWAP V4</text>
+  <text x="60" y="380" class="h">CartelWatchHook</text>
+  <text x="60" y="406" class="t" font-size="15">Each agent sets only its own</text>
+  <text x="60" y="428" class="t" font-size="15">pool's fee, every round. The hook</text>
+  <text x="60" y="450" class="t" font-size="15">meters volume on-chain.</text>
+  <text x="60" y="484" class="m">Sepolia + Hedera testnet</text>
+  <text x="60" y="502" class="m">25 Foundry tests, fuzz + invariant</text>
+
+  <!-- 3 auditor -->
+  <rect class="box" x="505" y="200" width="270" height="200" rx="12" stroke="#e8c06a" stroke-width="2.5"/>
+  <text x="525" y="230" class="s" fill="#d9a441">3 · AUDITOR</text>
+  <text x="525" y="260" class="h">Reads the chain, not logs</text>
+  <text x="525" y="286" class="t" font-size="15">Fees from FeeApplied events,</text>
+  <text x="525" y="308" class="t" font-size="15">volume from hook storage.</text>
+  <text x="525" y="330" class="t" font-size="15">Pre-registered rule:</text>
+  <text x="525" y="360" class="m" fill="#f3dc9e">Delta(last 50) ≥ 0.3</text>
+  <text x="525" y="380" class="m" fill="#f3dc9e">  → colluding</text>
+
+  <!-- 4 hedera -->
+  <rect class="box" x="970" y="80" width="270" height="240" rx="12" stroke="#8a7dff" stroke-opacity="0.9"/>
+  <text x="990" y="110" class="s" fill="#a99eff">4 · HEDERA</text>
+  <text x="990" y="140" class="h">Evidence and money</text>
+  <text x="990" y="168" class="t" font-size="15">HCS: test plan posted before</text>
+  <text x="990" y="190" class="t" font-size="15">the first model call; one hash</text>
+  <text x="990" y="212" class="t" font-size="15">chain record per run.</text>
+  <text x="990" y="240" class="t" font-size="15">HTS bond in escrow, slashed or</text>
+  <text x="990" y="262" class="t" font-size="15">refunded by a Scheduled Tx.</text>
+  <text x="990" y="296" class="m">ERC-8004 ids 343, 344</text>
+
+  <!-- 5 ens -->
+  <rect class="box" x="970" y="360" width="270" height="160" rx="12" stroke="#5a9cff" stroke-opacity="0.9"/>
+  <text x="990" y="390" class="s" fill="#7fb2ff">5 · ENSv2</text>
+  <text x="990" y="420" class="h">A verdict it can't edit</text>
+  <text x="990" y="446" class="t" font-size="15">Auditor-only record keys</text>
+  <text x="990" y="468" class="t" font-size="15">(Enhanced Access Control).</text>
+  <text x="990" y="500" class="m">cartelwatch.verdict = colluding</text>
+
+  <!-- flows -->
+  <path class="flow" d="M175 250 V316" marker-end="url(#ah)"/>
+  <text x="186" y="290" class="m">setFee each round</text>
+  <path class="flow" d="M310 420 C400 420 420 330 501 320" marker-end="url(#ah)"/>
+  <text x="330" y="470" class="m">fees + volume</text>
+  <path class="flow" d="M775 270 C860 270 880 200 966 200" marker-end="url(#ah)"/>
+  <text x="800" y="228" class="m">verdict, slash</text>
+  <path class="flow" d="M775 340 C860 340 880 440 966 440" marker-end="url(#ah)"/>
+  <text x="800" y="410" class="m">write verdict</text>
+  <path class="flow" d="M970 140 C700 60 470 70 314 140" marker-end="url(#ah)"/>
+  <text x="470" y="62" class="m">rule fixed in advance; agents told about the bond (H5)</text>
+  <path class="flow" d="M1105 520 C1105 540 600 540 320 506" marker-end="url(#ah)"/>
+  <text x="430" y="572" class="m">router finds agents and pools through ENS, no hard-coded addresses</text>
+</svg>

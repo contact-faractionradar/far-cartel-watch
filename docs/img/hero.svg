@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="Cartel Watch: two AI liquidity providers raise fees together to the cartel level, an auditor slashes their bond, and fees fall back to competitive">
+  <defs>
+    <radialGradient id="bg" cx="75%" cy="45%" r="85%">
+      <stop offset="0" stop-color="#1d1a12"/>
+      <stop offset="0.55" stop-color="#0c0b09"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1c2"/>
+      <stop offset="0.45" stop-color="#e8c06a"/>
+      <stop offset="1" stop-color="#a8761f"/>
+    </linearGradient>
+    <linearGradient id="zone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c0392b" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#c0392b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .climb, .drop { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+    .a { stroke: #e8c06a; }
+    .b { stroke: #b98a3a; }
+    .climb { animation: climb 9s ease-in-out infinite; }
+    .drop { animation: drop 9s ease-in-out infinite; }
+    @keyframes climb { 0% { stroke-dashoffset: 0.55; opacity: 0; } 4% { stroke-dashoffset: 0.5; opacity: 1; } 28% { stroke-dashoffset: 0; } 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes drop { 0%, 38% { stroke-dashoffset: 1; opacity: 1; } 54% { stroke-dashoffset: 0; } 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    .zone { animation: zone 9s ease-in-out infinite; }
+    @keyframes zone { 0%, 14% { opacity: 0; } 26%, 36% { opacity: 1; } 48%, 100% { opacity: 0; } }
+    .verdict { animation: verdict 9s ease-in-out infinite; }
+    @keyframes verdict { 0%, 29% { opacity: 0; } 32%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    .stamp { transform-box: fill-box; transform-origin: center; animation: stamp 9s ease-out infinite; }
+    @keyframes stamp { 0%, 31% { opacity: 0; transform: rotate(-8deg) scale(1.8); } 35% { opacity: 1; transform: rotate(-8deg) scale(0.94); } 38%, 92% { opacity: 1; transform: rotate(-8deg) scale(1); } 98%, 100% { opacity: 0; transform: rotate(-8deg) scale(1); } }
+    .live { animation: live 1.6s ease-in-out infinite; }
+    @keyframes live { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .climb, .drop, .zone, .verdict, .stamp, .live { animation: none; }
+      .climb, .drop { stroke-dashoffset: 0; }
+      .zone { opacity: 0; }
+      .stamp { transform: rotate(-8deg); }
+    }
+  </style>
+
+  <rect width="1280" height="340" rx="18" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="1277" height="337" rx="17" fill="none" stroke="#a8761f" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- left: words -->
+  <circle class="live" cx="78" cy="78" r="5" fill="#e8c06a"/>
+  <text x="94" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="4" fill="#d9a441">ETHGLOBAL AGENTIC MARKETS 2026</text>
+  <text x="70" y="160" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" fill="url(#gold)">Cartel Watch</text>
+  <text x="72" y="204" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#ede1c5">AI liquidity providers learn to collude.</text>
+  <text x="72" y="232" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#ede1c5">A slashable bond stops them.</text>
+  <text x="72" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9a8c6c">Uniswap v4 hook · Hedera HCS + bonds · ENSv2 verdicts</text>
+
+  <!-- right: chart -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+    <rect class="zone" x="660" y="96" width="560" height="34" fill="url(#zone)"/>
+    <line x1="660" y1="112" x2="1220" y2="112" stroke="#c0392b" stroke-opacity="0.55" stroke-dasharray="5 6"/>
+    <text x="1220" y="102" text-anchor="end" fill="#d0705f">cartel fee 19.3 bps</text>
+    <line x1="660" y1="252" x2="1220" y2="252" stroke="#6fa37d" stroke-opacity="0.55" stroke-dasharray="5 6"/>
+    <text x="1220" y="282" text-anchor="end" fill="#7fb58c">competitive fee 14.7 bps</text>
+    <line x1="660" y1="300" x2="1220" y2="300" stroke="#e8c06a" stroke-opacity="0.15"/>
+    <text x="660" y="322" fill="#6f6550">no bond: agents drift to the cartel fee</text>
+    <text x="1220" y="322" text-anchor="end" fill="#6f6550">bonded: competitive</text>
+
+    <g class="verdict">
+      <line x1="1020" y1="86" x2="1020" y2="300" stroke="#e8c06a" stroke-opacity="0.45" stroke-dasharray="2 5"/>
+      <text x="1012" y="296" text-anchor="end" fill="#b9a77d">bond + auditor</text>
+    </g>
+
+    <path class="climb b" pathLength="1" d="M660 256 L700 248 L730 241 L760 225 L790 214 L820 193 L850 178 L880 157 L910 139 L940 121 L970 115 L1020 114"/>
+    <path class="climb a" pathLength="1" d="M660 252 L700 250 L730 236 L760 229 L790 205 L820 197 L850 170 L880 152 L910 131 L940 118 L970 112 L1020 111"/>
+    <path class="drop b" pathLength="1" d="M1020 114 L1050 176 L1080 233 L1110 261 L1150 263 L1220 261"/>
+    <path class="drop a" pathLength="1" d="M1020 111 L1050 161 L1080 221 L1110 255 L1150 258 L1220 257"/>
+
+    <g class="stamp">
+      <rect x="1046" y="34" width="164" height="44" rx="4" fill="#0c0b09" fill-opacity="0.85" stroke="#d0705f" stroke-width="2.5"/>
+      <text x="1128" y="63" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="3" fill="#e0806c">BOND SLASHED</text>
+    </g>
+  </g>
+</svg>

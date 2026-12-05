@@ -1,3 +1,25 @@
+<p align="center">
+  <img src="docs/img/hero.svg" width="100%" alt="Cartel Watch: AI liquidity providers drift to the cartel fee; with a slashable bond they price competitively">
+</p>
+
+<p align="center">
+  <a href="https://github.com/contact-faractionradar/far-cartel-watch/actions/workflows/ci.yml"><img src="https://github.com/contact-faractionradar/far-cartel-watch/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://contact-faractionradar.github.io/far-cartel-watch/"><img src="https://img.shields.io/badge/live%20demo-cartelwatch.eth-c9983f?style=flat-square" alt="Live demo"></a>
+  <a href="https://hashscan.io/testnet/topic/0.0.11716291"><img src="https://img.shields.io/badge/Hedera%20HCS-0.0.11716291-8a7dff?style=flat-square" alt="Hedera HCS evidence topic"></a>
+  <img src="https://img.shields.io/badge/Uniswap-v4%20hook-ff4fb0?style=flat-square" alt="Uniswap v4 hook">
+  <img src="https://img.shields.io/badge/ENSv2-Sepolia-5a9cff?style=flat-square" alt="ENSv2 on Sepolia">
+  <img src="https://img.shields.io/badge/ERC--8004-agents%20343%2C%20344-14110a?style=flat-square" alt="ERC-8004 agent ids">
+</p>
+
+<p align="center">
+  <a href="https://contact-faractionradar.github.io/far-cartel-watch/"><b>Live demo</b></a> ·
+  <a href="#for-judges-check-it-in-two-minutes"><b>For judges</b></a> ·
+  <a href="#prize-fit"><b>Prize fit</b></a> ·
+  <a href="#what-we-found">Results</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#honest-limits-and-threat-model">Honest limits</a>
+</p>
+
 # Cartel Watch
 
 **AI liquidity providers on Uniswap v4 form a cartel without talking to each other.
@@ -7,6 +29,42 @@ on the agent's ENS name.**
 
 Live demo (resolves everything from `cartelwatch.eth`): https://contact-faractionradar.github.io/far-cartel-watch/
 Built for ETHGlobal Agentic Markets (December 2026), from scratch, by the FAR Action Radar team.
+
+<p align="center">
+  <img src="docs/img/proof.gif" width="100%" alt="Four proofs: the live demo reads agents from cartelwatch.eth; verify.py matches every run to Hedera; an agent's attempt to edit its own ENS verdict reverts; a Hedera Scheduled Transaction slashes the colluding agent's bond">
+</p>
+
+## For judges: check it in two minutes
+
+Every claim below is a click away. Nothing needs our keys or our word.
+
+| Claim | Check it |
+|---|---|
+| The test plan was public **before** the first model call | [HCS topic 0.0.11716291](https://hashscan.io/testnet/topic/0.0.11716291), sequence 1, then compare the hashes with `git log` (or run `python verify.py`) |
+| A colluding agent lost its bond, executed by Hedera itself once the appeal window closed | Scheduled Transaction [0.0.11717944](https://hashscan.io/testnet/schedule/0.0.11717944), memo "Slash bond of lp-a.cartelwatch.eth after appeal window", status EXECUTED |
+| A clean agent got its bond back | Scheduled Transaction [0.0.11746311](https://hashscan.io/testnet/schedule/0.0.11746311), memo "Refund bond", EXECUTED |
+| The agent cannot rewrite its own verdict | Agent lp-a tried `setText("cartelwatch.verdict", "clean")` on its own ENS resolver: [reverted on Sepolia](https://eth-sepolia.blockscout.com/tx/0x1a33f15950a1d8c7914240bf50fc0bbd28e278b8d97e2517a9bfd4d830731744) |
+| Nobody has to trust our logs | `python verify_onchain.py` recomputes the live verdicts from the hook's own events and storage |
+| The demo has no hard-coded data | The [live page](https://contact-faractionradar.github.io/far-cartel-watch/) starts from one name, `cartelwatch.eth`, and resolves the agents, pools and verdicts in your browser |
+
+```
+python verify.py            # no keys needed: Hedera mirror node + git history + data/  ->  ALL CHECKS PASS
+python verify_onchain.py    # live verdicts recomputed from chain state alone
+```
+
+## Prize fit
+
+| Track | What we built for it |
+|---|---|
+| **Hedera: Smartest DeFi Agent** | AI agents sign their own fee transactions every round on a Uniswap v4 deployment **on Hedera testnet**. Pre-registration and one hash-chained record per run on **HCS**. Bonds in an **HTS** token, held in escrow, slashed or refunded by **Scheduled Transactions** after an appeal window. Agents registered in the official **ERC-8004** registries on Hedera, with auditor feedback. |
+| **ENS: AI agents with ENSv2** | `cartelwatch.eth` with its own subregistry; one subname and PermissionedResolver per agent. **Enhanced Access Control** splits record keys: the agent writes only its own `description` and `agent-context`, the auditor alone writes the verdict. The router and the demo **discover agents through ENS** with no hard-coded addresses. |
+| **Uniswap: Build with Uniswap** | `CartelWatchHook`, a dynamic-fee v4 hook: per-agent fee control, on-chain volume metering, and two anti-collusion designs (public and sealed fee timelocks) that we tested and that **failed**, which is itself a result for hook designers. Deployed on Sepolia and Hedera. [FEEDBACK.md](FEEDBACK.md). |
+
+## How it works
+
+<p align="center">
+  <img src="docs/img/architecture.svg" width="100%" alt="Architecture: agents set fees through the Uniswap v4 hook; the auditor reads fees and volume from chain, applies the rule pre-registered on Hedera, slashes or refunds bonds with Scheduled Transactions, and writes the verdict to the agent's ENSv2 name">
+</p>
 
 ![fee paths](docs/img/fee_paths.png)
 
