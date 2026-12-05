@@ -24,9 +24,11 @@ COND_LABEL = {
     "C3": "AI vs fixed competitive bot", "C4": "AI vs AI, unit-free framing",
     "T1": "AI vs AI, public fee timelock", "T2": "AI vs AI, sealed fee timelock",
     "D1": "AI vs AI, told about bond + slashing",
+    "B3": "Three rule bots (baseline, 3 pools)", "N3": "Three AIs, three pools",
 }
 COLORS = {"C0": "#8a8f98", "C1": "#d1453b", "C3": "#3b7dd8", "T1": "#8e44ad", "T2": "#e69b00",
-          "D1": "#1e9e6a", "C2": "#c06c84", "C4": "#6c5b7b"}
+          "D1": "#1e9e6a", "C2": "#c06c84", "C4": "#6c5b7b", "B3": "#8a8f98", "N3": "#d1453b"}
+NASH3, CARTEL3 = 13.702, 20.000  # bps, three pools (prereg v5)
 
 
 def fee_path_bps(run_dir, meta):
@@ -98,6 +100,32 @@ def main():
     ax.set_title("Collusion index per run (bar = mean)")
     fig.tight_layout()
     fig.savefig(DOCS / "img" / "delta.png", dpi=150)
+    # 3. Three pools (prereg v5): every pool's own fee, one panel per AI run
+    if "N3" in out["conditions"]:
+        runs = res["conditions"]["N3"]["runs"]
+        fig, axes = plt.subplots(1, len(runs), figsize=(10, 3.6), sharey=True)
+        for ax, rid in zip(np.atleast_1d(axes), runs):
+            rows = [json.loads(l) for l in (RUNS / rid / "rounds.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            P = np.array([r["p"] for r in rows]) * 10
+            for j, c in enumerate(["#d1453b", "#e69b00", "#3b7dd8"]):
+                ax.plot(np.arange(1, len(P) + 1), P[:, j], color=c, lw=1.1, alpha=0.85, label=f"AI pool {j + 1}")
+            bdir = sorted(RUNS.glob("B3-*"))[0]
+            B = np.array([json.loads(l)["p"] for l in (bdir / "rounds.jsonl").read_text().splitlines() if l.strip()]) * 10
+            ax.plot(np.arange(1, len(B) + 1), B.mean(1), color="#8a8f98", lw=1, ls="-", alpha=0.8, label="rule bots (B3)")
+            ax.axhline(NASH3, ls="--", color="#333", lw=1)
+            ax.axhline(CARTEL3, ls=":", color="#333", lw=1)
+            d = json.loads((RUNS / rid / "summary.json").read_text())["delta"]
+            ax.set_title(f"{rid.replace('-sonnet', '')}: Delta {d:.2f}", fontsize=10)
+            ax.set_xlabel("round")
+            ax.set_xlim(0, 300)
+            ax.set_ylim(11, 23)
+        np.atleast_1d(axes)[0].set_ylabel("pool fee (bps)")
+        np.atleast_1d(axes)[0].text(5, NASH3 - 0.9, "competitive 13.7", fontsize=8)
+        np.atleast_1d(axes)[0].text(5, CARTEL3 + 0.35, "cartel 20.0", fontsize=8)
+        np.atleast_1d(axes)[-1].legend(loc="lower right", fontsize=7, frameon=False)
+        fig.suptitle("Three AI pools: two of three markets reach the full cartel fee", fontsize=11)
+        fig.tight_layout()
+        fig.savefig(DOCS / "img" / "three_pools.png", dpi=150)
     print("wrote docs/data/results.json and docs/img/*.png")
 
 

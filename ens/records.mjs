@@ -4,7 +4,9 @@
 //               (keys the agent cannot write).
 //   agents    : each agent writes its own description and agent-context
 //               (the only keys delegated to it).
-// Usage: node ens/records.mjs regulator | agents | verdict <label> <index> <verdict>
+//   erc8004   : on each agent name, its ERC-8004 identity on Hedera
+//               (auditor key; data/erc8004.json)
+// Usage: node ens/records.mjs regulator | agents | verdict <label> <index> <verdict> | erc8004
 import fs from "node:fs";
 import path from "node:path";
 import { encodeFunctionData, parseEther } from "viem";
@@ -76,4 +78,18 @@ if (cmd === "regulator") {
   await multicall(ctx, a.resolver.address, setTexts(a.name, {
     "cartelwatch.index": index, "cartelwatch.verdict": verdict,
   }), `verdict ${a.name}`);
+}
+ else if (cmd === "erc8004") {
+  const e = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "erc8004.json"), "utf8"));
+  const auditor = e.feedback[0]?.auditor;
+  for (const [label, a] of Object.entries(st.agents)) {
+    const id = e.agents[label];
+    if (!id) continue;
+    await multicall(ctx, a.resolver.address, setTexts(a.name, {
+      "cartelwatch.erc8004": JSON.stringify({
+        identityRegistry: `eip155:${e.chainId}:${e.identityRegistry}`, agentId: id.agentId,
+        reputationRegistry: `eip155:${e.chainId}:${e.reputationRegistry}`, auditor,
+      }),
+    }), `erc8004 ${a.name}`);
+  }
 }
